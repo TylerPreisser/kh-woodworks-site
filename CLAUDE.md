@@ -2,12 +2,12 @@
 
 ## Project Identity
 
-**What this is:** A production-ready static HTML/CSS/JS website for KH Woodworks, a custom cabinetry and woodworking shop serving Hays, KS and surrounding areas. Deployed to GitHub Pages at `tylerpreisser.github.io/kh-woodworks-site`. Built from scratch to replace an older Wix site with a modern, fast, beautifully designed custom-built platform.
+**What this is:** A production-ready static HTML/CSS/JS website for KH Woodworks, a custom cabinetry and woodworking shop serving Hays, KS and surrounding areas. Hosted on Cloudflare Pages at `https://kh-woodworks.pages.dev/` (migrated from legacy GitHub Pages `tylerpreisser.github.io/kh-woodworks-site`). Built from scratch to replace an older Wix site with a modern, fast, beautifully designed custom-built platform.
 
 **Repository:** `TylerPreisser/kh-woodworks-site` (GitHub)  
-**Deployment:** GitHub Pages (automatic on push to main)  
-**Live URL:** `https://tylerpreisser.github.io/kh-woodworks-site/`  
-**Local path:** `/Users/tylerpreisser/Downloads/KH Woodworking/`
+**Deployment:** Cloudflare Pages project `kh-woodworks` via `_workspace/tools/deploy.sh` (`scripts/deploy-from-clean-checkout.sh`)  
+**Live URL:** `https://kh-woodworks.pages.dev/`  
+**Legacy URL:** `https://tylerpreisser.github.io/kh-woodworks-site/` (frozen; GitHub Actions disabled)
 
 **Tech Stack:** Vanilla HTML5 + CSS3 (no build tools, no frameworks, no npm)  
 **Last commit:** 2026-05-13 - "Lock mobile chrome and simplify footer" (Tyler Preisser)  
@@ -265,16 +265,17 @@ python3 -m http.server 8000
 
 ### Deploying
 
-GitHub Pages deploys automatically when you push to the repository:
+Deploys run locally via the Preisser Solutions launcher against a clean checkout of a `ci-local`-green commit on `origin/main`:
 
 ```bash
-cd "/Users/tylerpreisser/Downloads/KH Woodworking"
-git add .
-git commit -m "Your change description"
+cd ~/Desktop/Preisser\ Solutions/KH\ Woodworks/kh-woodworks-site
 git push origin main
+# Wait for ci-local status = success on the commit SHA, then:
+~/Desktop/Preisser\ Solutions/_workspace/tools/deploy.sh . <sha> --dry-run
+~/Desktop/Preisser\ Solutions/_workspace/tools/deploy.sh . <sha>
 ```
 
-Changes live within ~30 seconds at `tylerpreisser.github.io/kh-woodworks-site/`
+`scripts/deploy-from-clean-checkout.sh` stages only the public web files (`index.html`, `services.html`, `gallery.html`, `about.html`, `contact.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.ico`, `assets/`), deploys to Cloudflare Pages project `kh-woodworks`, and verifies live bytes at `https://kh-woodworks.pages.dev/`.
 
 ### Testing Checklist
 
@@ -504,11 +505,11 @@ All commits are focused, no junk commits.
 
 **Old Wix Site:** Located at `/Users/tylerpreisser/Downloads/www.khwoodworksco.com/` (complete scrape). This site is a modern replacement — cleaner design, faster, custom-built, same content strategy.
 
-**Real Domain:** Currently served from GitHub Pages URL (`tylerpreisser.github.io/kh-woodworks-site/`). If a custom domain (e.g., khwoodworks.com) is registered, update:
-1. GitHub Pages settings (add custom domain)
-2. Canonical URLs in page `<head>` tags
-3. robots.txt sitemap URL
-4. 404.html repo base path
+**Real Domain:** Currently served from Cloudflare Pages (`https://kh-woodworks.pages.dev/`). Legacy GitHub Pages (`tylerpreisser.github.io/kh-woodworks-site/`) is frozen. If a custom domain (e.g., `khwoodworksco.com`) is cut over to Cloudflare Pages, update:
+1. Cloudflare Pages custom domain + DNS
+2. Canonical / OG / JSON-LD URLs in page `<head>` tags
+3. `robots.txt` and `sitemap.xml` URLs
+4. `HOST` in `scripts/deploy-from-clean-checkout.sh`
 
 ---
 
@@ -516,11 +517,11 @@ All commits are focused, no junk commits.
 
 Before making changes:
 - [ ] Understand: No build tools, pure HTML/CSS/JS
-- [ ] Know: GitHub Pages serves from `/kh-woodworks-site/` repo base
+- [ ] Know: Cloudflare Pages serves from root `/` (project `kh-woodworks`)
 - [ ] Edit: HTML pages, `assets/styles.css`, `assets/site.js` directly
 - [ ] Images: Add to `assets/work/webp/`, always provide full + `-small` variants
 - [ ] Test: Responsive (320px, 768px, 1260px+), mobile menu, form, video
-- [ ] Deploy: `git push origin main`, live within 30 seconds
+- [ ] Deploy: Push to `origin/main`, confirm green `ci-local`, run `_workspace/tools/deploy.sh . <sha>`
 - [ ] 404 Handler: Update `404.html` knownPages map if adding new pages
 
 ---

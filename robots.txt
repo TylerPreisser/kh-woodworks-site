@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tylerpreisser.github.io/kh-woodworks-site/sitemap.xml
+Sitemap: https://kh-woodworks.pages.dev/sitemap.xml

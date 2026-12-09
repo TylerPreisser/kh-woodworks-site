@@ -22,7 +22,7 @@
       "quote": "contact.html"
     };
     var isGithubPages = /\.github\.io$/.test(location.hostname);
-    var base = isGithubPages || location.pathname.indexOf(repoBase) === 0 ? repoBase : "/";
+    var base = isGithubPages ? repoBase : "/";
     var relativePath = location.pathname.indexOf(repoBase) === 0
       ? location.pathname.slice(repoBase.length)
       : location.pathname.replace(/^\/+/, "");
@@ -33,7 +33,7 @@
 </script>
 </head>
 <body>
-<p><a href="/kh-woodworks-site/">Go to KH Woodworks</a></p>
-<p><a href="/kh-woodworks-site/contact.html">Request a quote</a></p>
+<p><a href="/">Go to KH Woodworks</a></p>
+<p><a href="/contact">Request a quote</a></p>
 </body>
 </html>
