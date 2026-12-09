@@ -6,7 +6,7 @@
   <title>KH Woodworks — Custom Cabinetry, Millwork &amp; Furniture | Catharine &amp; Hays, KS</title>
   <meta name="description" content="Family-owned custom cabinetry, architectural millwork, bathroom vanities, built-in furniture, fireplace mantels, commercial woodwork, and custom tables handcrafted in Catharine, KS for Hays and midwest Kansas." />
   <link rel="canonical" href="https://kh-woodworks.pages.dev/" />
-  <meta name="theme-color" content="#F9F8F5" />
+  <meta name="theme-color" content="#161412" />
   <meta property="og:title" content="KH Woodworks — Custom Cabinetry, Millwork &amp; Furniture" />
   <meta property="og:description" content="Handmade custom cabinets, millwork, built-ins, mantels, and heirloom tables built to last a lifetime in Catharine, KS." />
   <meta property="og:type" content="website" />
@@ -172,11 +172,8 @@
     <section class="hero" data-hero aria-label="KH Woodworks custom cabinetry and craftsmanship">
       <div class="hero__stage">
         <img class="hero__fallback" src="assets/hero-poster.webp" srcset="assets/hero-poster-mobile.webp 640w, assets/hero-poster.webp 1280w" sizes="100vw" width="1280" height="720" fetchpriority="high" alt="Custom hardwood cabinetry and millwork handcrafted by KH Woodworks" />
-        <video class="hero__video" data-hero-video autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate" x-webkit-airplay="deny" poster="assets/hero-poster.webp" data-poster-mobile="assets/hero-poster-mobile.webp" data-poster-desktop="assets/hero-poster.webp" aria-hidden="true">
-          <source media="(min-width: 768px)" src="assets/hero-loop-mobile-1080.mp4" type="video/mp4" />
-          <source src="assets/hero-loop-720.mp4" type="video/mp4" />
-        </video>
-        <script>(function(){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var v=document.currentScript&&document.currentScript.previousElementSibling;if(!v||!v.play)return;var r=function(){if(!v.paused&&v.readyState>=2)v.classList.add("is-playing")};v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("autoplay","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.addEventListener("playing",r,{once:true});v.addEventListener("timeupdate",r,{once:true});var p=v.play();if(p&&p.then)p.then(r).catch(function(){});})();</script>
+        <video class="hero__video" data-hero-video autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate" x-webkit-airplay="deny" poster="assets/hero-poster.webp" data-poster-mobile="assets/hero-poster-mobile.webp" data-poster-desktop="assets/hero-poster.webp" data-src-desktop="assets/hero-loop-mobile-1080.mp4" data-src-mobile="assets/hero-loop-720.mp4" aria-hidden="true"></video>
+        <script>(function(){var v=document.currentScript&&document.currentScript.previousElementSibling;if(!v)return;var isWide=window.innerWidth>=768;v.setAttribute("poster",isWide?v.getAttribute("data-poster-desktop"):v.getAttribute("data-poster-mobile"));if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var src=isWide?v.getAttribute("data-src-desktop"):v.getAttribute("data-src-mobile");if(src&&!v.getAttribute("src")){v.src=src;}if(!v.play)return;var r=function(){if(!v.paused&&v.readyState>=2)v.classList.add("is-playing")};v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("autoplay","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.addEventListener("playing",r,{once:true});v.addEventListener("timeupdate",r,{once:true});var p=v.play();if(p&&p.then)p.then(r).catch(function(){});})();</script>
       </div>
 
       <div class="hero__scrim" aria-hidden="true"></div>

@@ -292,8 +292,17 @@
     if (heroVideo) {
       const mobilePoster = heroVideo.getAttribute("data-poster-mobile");
       const desktopPoster = heroVideo.getAttribute("data-poster-desktop");
-      const chosenPoster = window.innerWidth <= 640 ? mobilePoster : desktopPoster;
+      const chosenPoster = window.innerWidth < 768 ? mobilePoster : desktopPoster;
       if (chosenPoster) heroVideo.setAttribute("poster", chosenPoster);
+
+      const ensureVideoSrc = () => {
+        if (!heroVideo.getAttribute("src")) {
+          const src = window.innerWidth >= 768
+            ? heroVideo.getAttribute("data-src-desktop")
+            : heroVideo.getAttribute("data-src-mobile");
+          if (src) heroVideo.setAttribute("src", src);
+        }
+      };
 
       const markPlaying = () => {
         if (!heroVideo.paused && heroVideo.readyState >= 2) {
@@ -315,6 +324,7 @@
         heroVideo.pause();
         syncToggleUi(true);
       } else {
+        ensureVideoSrc();
         heroVideo.muted = true;
         heroVideo.defaultMuted = true;
         heroVideo.playsInline = true;
@@ -334,6 +344,7 @@
       if (videoToggle) {
         videoToggle.addEventListener("click", () => {
           if (heroVideo.paused) {
+            ensureVideoSrc();
             const p = heroVideo.play();
             if (p && typeof p.then === "function") {
               p.then(() => {

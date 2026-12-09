@@ -2775,6 +2775,7 @@ body.is-on-dark .mobile-dock__quote {
   .gallery-grid:not(.is-filtered) .gallery-card--wide {
     grid-column: span 6;
   }
+  .gallery-grid:not(.is-filtered) .gallery-card--lead .gallery-card__trigger,
   .gallery-grid:not(.is-filtered) .gallery-card--pair .gallery-card__trigger {
     aspect-ratio: 4 / 3;
     min-height: 0;
@@ -2836,6 +2837,7 @@ body.is-on-dark .mobile-dock__quote {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--wrap-pad);
     scrollbar-width: none;
     gap: 8px;
     margin-inline: calc(var(--wrap-pad) * -1);
@@ -2948,6 +2950,9 @@ body.is-on-dark .mobile-dock__quote {
     display: block;
     width: 124px;
     height: 34px;
+  }
+  .hero__kicker::before {
+    display: none;
   }
   .hero__cta-col {
     width: 100%;
