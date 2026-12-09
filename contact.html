@@ -17,6 +17,11 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 </head>
 <body data-nav-mode="light">
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="nav-veil" aria-hidden="true"></div>
 
@@ -63,7 +68,6 @@
         </div>
         <a class="nav-link" href="gallery.html">Gallery</a>
         <a class="nav-link" href="about.html">Our Story</a>
-        <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
       </div>
 
       <div class="nav-actions">
@@ -108,7 +112,7 @@
   </div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" data-ambient="plaster">
       <div class="wrap">
         <div class="page-hero__grid">
           <div>
@@ -124,7 +128,7 @@
       </div>
     </section>
 
-    <section class="contact-section" aria-label="Contact form and shop details">
+    <section class="contact-section" data-ambient="walnut-mist" aria-label="Contact form and shop details">
       <div class="wrap">
         <div class="contact-grid">
           <div class="contact-card">
@@ -188,7 +192,7 @@
           <aside class="contact-sidebar" aria-label="Direct contact information">
             <div class="contact-dark-card">
               <img class="contact-dark-card__logo" src="assets/kh-logo-light-sm.webp" width="420" height="196" alt="KH Woodworks" />
-              <h2>Talk directly with our Catharine shop.</h2>
+              <h2>Talk directly with us.</h2>
               <p>
                 If contacting us outside of our operating hours, you may expect to receive a call, text, or email response during our business hours on the following work day.
               </p>

@@ -25,20 +25,26 @@ Consolidate the winning strengths from all three concepts into **one unified, or
    - Typography: `Instrument Sans` display + `Inter` body (explicitly praised by owner).
    - Authentic remastered KH Woodworks full emblem restored in navbar and footer.
 2. **Signature Hybrid Navbar:**
-   - Floating frosted liquid-glass pill with photorealistic pale quarter-sawn oak grain texture (`assets/nav-wood-grain.webp`), real KH Woodworks logo, business-ready navigation with `Services` dropdown covering all 8 real offerings, direct `785-829-0504` phone link, and `Request a Quote` CTA.
-3. **Architectural Experiential Rhythm:**
-   - Full-viewport responsive cycling & slow-zooming architectural hero (`100svh` adapting cleanly across short laptop, ultrawide, tablet, and mobile viewports).
-   - Warm editorial statement + edge-to-edge 3-column architectural triptych (`View All Work`) with scroll-reactive aperture reveal & subtle parallax.
-   - "Built Around Your Space" asymmetric 7/5 + 5/7 photo bento grid.
+   - Floating frosted liquid-glass pill with photorealistic pale quarter-sawn oak grain texture (`assets/nav-wood-grain.webp`), real KH Woodworks logo, streamlined desktop navigation (`Services` dropdown covering all 8 real offerings, `Gallery`, `Our Story`), direct `785-829-0504` phone link, and `Request a Quote` CTA (duplicate `Contact` link removed per Walkthrough V2).
+3. **Architectural Experiential Rhythm & Living Ambient Stage:**
+   - Full-viewport responsive hero (`100vh` / `100dvh`, `max-height: none`) restoring the real muted KH Woodworks craftsmanship video loop (`assets/hero-loop-720.mp4` desktop + `assets/hero-loop-mobile-1080.mp4` mobile + instant WebP posters + `prefers-reduced-motion` static fallback), discreet bottom-left play/pause toggle, and architectural bottom-right scroll arrow (`↓`).
+   - Continuous GPU-composited `#ambientStage` (fixed backdrop + 3 smooth radial `.ambient-orb` light clouds) that interpolates RGB canvas and orb tones smoothly on scroll across sections (`plaster` -> `walnut-mist` -> `gallery-light` -> seamless dusk dissolve into `kiln-dusk` for Story -> `twilight` behind the luminous floating Contact card -> deep kiln footer), eliminating hard section cut lines.
+   - Warm concise editorial statement + edge-to-edge 3-column architectural triptych (`View All Work`) with scroll-reactive aperture reveal & subtle parallax.
+   - "Built Around Your Space" asymmetric 7/5 + 5/7 photo bento grid (clean solo heading without right-column filler).
    - Complete 8-offering "What We Build" showcase matching `khwoodworksco.com/my-products`.
-   - Deep-charcoal "No Shortcuts · Completely Custom · Built to Last a Lifetime" editorial story chapter grounded exclusively in verified `khwoodworksco.com` copy.
-   - Clean, direct Contact & Quote experience with no invented wizard steps.
+   - Deep-charcoal "Built right the first time." editorial story chapter pairing `craftsman-slab.webp` with `live-edge-river-table-sm.webp` inset, bold unquoted editorial statement (zero fake quotes or `<blockquote>`), and three verified commitment pillars.
+   - Clean, direct Contact & Quote experience ("Talk Directly With Us") with verified operating hours kept strictly on `contact.html` and the footer.
+   - Mobile-first thumb-zone quick action dock (`.mobile-dock`), single-row horizontal swipeable filter/jump rails, `>= 44px` touch targets, `16px+` form inputs, and accessible top mobile Lightbox navigation.
 4. **Strict Photographic & Copy Honesty (Exact Same-Angle Provenance Across All 25 Assets):**
-   - **Zero invented rooms, shifted camera perspectives, or added cabinetry anywhere:** Dropped `custom-door-trim.webp` entirely and re-cleaned all retouched photographs strictly in their exact original aspect ratios, rooms, and camera angles:
+   - **Zero invented rooms, shifted camera perspectives, or added cabinetry anywhere:** Dropped `custom-door-trim.webp` entirely and re-cleaned every retouched photograph strictly in its exact original aspect ratio, room, and camera angle:
      - `hickory-black-island.webp` (`864×1152`, exact original 3:4 framing & cabinets; removed only dangling range-hood electrical wires, ceiling smoke detector, and night window glare).
      - `green-island-kitchen.webp` (`864×1152`, exact original 3:4 framing & cabinets; removed only the white ceiling HVAC air vent and right-counter Keurig/pod clutter per owner request).
-     - `commercial-reception.webp` (`1152×864`, exact original 4:3 angle & desk geometry; removed only the trash bin, floor mat/cord, red doormat, fire extinguisher, wall decal text, and parked truck outside).
+     - `commercial-reception.webp` (`1152×864`, exact original 4:3 angle & desk geometry — verified real photo `#79` from `www.khwoodworksco.com/copy-of-kitchens-1`; removed only the trash bin, floor mat/cord, red doormat, fire extinguisher, wall decal text, and parked truck outside).
      - `window-builtins.webp` (`1344×756`, exact original 16:9 crop stopping at cabinet base with no added floor or stone; removed only yellow Marvin window stickers and exposed drywall TV electrical box, neatly painted inner fireplace drywall white with subtle flame).
-     - `live-edge-river-table.webp`, `dark-bath-vanity.webp`, `fireplace-mantel-white.webp`, `laundry-mudroom.webp`, `millwork-trim.webp`, `warm-oak-kitchen.webp`, `hidden-pantry.webp`, `pantry-pullout.webp` (same-angle, same-room conservative cleanup of distractions, wall tone, outlets, stickers, or countertop clutter).
-   - **Untouched originals (13 photos):** `banquette-table.webp`, `craftsman-slab.webp`, `craftsman-sawdust.webp`, `drawer-storage.webp`, `espresso-kitchen.webp`, `farmhouse-kitchen.webp`, `honey-oak-vanity.webp`, `oak-mantel-closeup.webp`, `oak-range-hood.webp`, `sink-pullout.webp`, `spice-pullout.webp`, `walnut-bar-pantry.webp`, `wood-kitchen.webp`.
-   - Every service, value claim, quote, phone number, email, operating hour, and service area must trace directly to `www.khwoodworksco.com` or owner-verified brand materials.
+     - `oak-mantel-closeup.webp` (`1024×1024`, exact 3/4 oblique angle from `ce69eaa:oak-mantel.webp`; cleaned plaster surround + warm natural flame).
+     - `hidden-pantry.webp` (`1024×1024`, exact 1:1 framing from `ce69eaa:hidden-appliance-cabinet.webp`; tidied interior shelving cleanly).
+     - `pantry-pullout.webp` (`1024×1024`, exact 1:1 framing from `ce69eaa:pantry-pullout-open.webp`; empty wood trays, clean left door edge).
+     - `banquette-table.webp` (`864×1152`, exact 3/4 vertical framing from `ce69eaa:commercial-table.webp`; lifted shadows only, zero invented pillows or windows).
+     - `live-edge-river-table.webp`, `dark-bath-vanity.webp`, `fireplace-mantel-white.webp`, `laundry-mudroom.webp`, `millwork-trim.webp`, `warm-oak-kitchen.webp` (same-angle, same-room conservative cleanup of distractions, wall tone, outlets, stickers, or countertop clutter).
+   - **Untouched originals (11 photos):** `craftsman-slab.webp`, `craftsman-sawdust.webp`, `drawer-storage.webp`, `espresso-kitchen.webp`, `farmhouse-kitchen.webp`, `honey-oak-vanity.webp`, `oak-range-hood.webp`, `sink-pullout.webp`, `spice-pullout.webp`, `walnut-bar-pantry.webp`, `wood-kitchen.webp`.
+   - Every service, value claim, phone number, email, operating hour, and service area traces directly to `www.khwoodworksco.com` or owner-verified brand materials. Zero invented quotation marks or `<blockquote>` attributions.

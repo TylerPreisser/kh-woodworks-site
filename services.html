@@ -17,6 +17,11 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 </head>
 <body data-nav-mode="light">
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="nav-veil" aria-hidden="true"></div>
 
@@ -63,7 +68,6 @@
         </div>
         <a class="nav-link" href="gallery.html">Gallery</a>
         <a class="nav-link" href="about.html">Our Story</a>
-        <a class="nav-link" href="contact.html">Contact</a>
       </div>
 
       <div class="nav-actions">
@@ -108,7 +112,7 @@
   </div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" data-ambient="plaster">
       <div class="wrap">
         <div class="page-hero__grid">
           <div>
@@ -143,10 +147,10 @@
       </div>
     </div>
 
-    <section class="wrap services-list" aria-label="Detailed KH Woodworks services">
+    <section class="wrap services-list" data-ambient="gallery-light" aria-label="Detailed KH Woodworks services">
       <article class="service-feature" id="kitchens" data-reveal>
         <div class="service-feature__media">
-          <img src="assets/showcase/green-island-kitchen.webp" srcset="assets/showcase/green-island-kitchen-sm.webp 540w, assets/showcase/green-island-kitchen.webp 864w" sizes="(max-width: 1023px) 100vw, 52vw" width="864" height="1152" fetchpriority="high" alt="Custom white kitchen cabinetry paired with a painted center island" style="object-position: center 54%;" />
+          <img src="assets/showcase/green-island-kitchen.webp" srcset="assets/showcase/green-island-kitchen-sm.webp 540w, assets/showcase/green-island-kitchen.webp 864w" sizes="(max-width: 1023px) 100vw, 52vw" width="864" height="1152" fetchpriority="high" alt="Custom white kitchen cabinetry paired with a painted center island" style="object-position: center 62%;" />
         </div>
         <div class="service-feature__body">
           <span class="kicker">01 / 08 · Kitchens</span>
@@ -321,11 +325,11 @@
       </article>
     </section>
 
-    <section class="closing-cta" aria-labelledby="svc-cta">
+    <section class="closing-cta" data-ambient="twilight" data-dark-section aria-labelledby="svc-cta">
       <div class="wrap">
         <div class="closing-cta__card" data-reveal>
           <div>
-            <span class="kicker">Have a Project in Mind?</span>
+            <span class="kicker">Talk Directly With Us</span>
             <h2 class="closing-cta__title" id="svc-cta">Tell us what you're envisioning.</h2>
             <p class="closing-cta__desc">Every project starts with a straightforward conversation about your space, ideas, and options. Call, text, or send your details today.</p>
             <div class="closing-cta__btns">
@@ -336,7 +340,7 @@
           <div class="closing-cta__details">
             <div><span class="detail-row__label">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504">785-829-0504</a></span></div>
             <div><span class="detail-row__label">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com">khwoodworksco@gmail.com</a></span></div>
-            <div><span class="detail-row__label">Hours</span><span class="detail-row__val">Mon – Saturday, 8:00 am – 7:00 pm</span><span class="detail-row__sub">Sunday Closed</span></div>
+            <div><span class="detail-row__label">Service Area</span><span class="detail-row__val">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
           </div>
         </div>
       </div>
@@ -394,6 +398,17 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-dock" data-mobile-dock role="region" aria-label="Quick contact actions">
+    <a class="mobile-dock__call" href="tel:7858290504">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+      <span>785-829-0504</span>
+    </a>
+    <a class="mobile-dock__quote" href="contact.html">
+      <span>Request a Quote</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </a>
+  </div>
 
   <script src="assets/app.js" defer></script>
 </body>
