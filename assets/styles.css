@@ -2026,7 +2026,7 @@ html.js-ready [data-aperture].is-visible img {
 
 /* Services Detailed Alternation */
 .services-list {
-  padding: clamp(32px, 5vw, 56px) 0 clamp(4rem, 7vw, 6rem);
+  padding-block: clamp(32px, 5vw, 56px) clamp(4rem, 7vw, 6rem);
   display: grid;
   gap: clamp(24px, 3vw, 36px);
 }
