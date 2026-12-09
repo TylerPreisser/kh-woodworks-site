@@ -1,4 +1,3 @@
-# Concept Review & Client Demo host (kh-woodworks.pages.dev).
-# Disallow indexing until KH Woodworks selects one final concept for production launch.
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://kh-woodworks.pages.dev/sitemap.xml

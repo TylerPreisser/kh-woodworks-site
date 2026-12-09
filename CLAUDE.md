@@ -1,6 +1,6 @@
-# KH Woodworks — Website Concept Review Studio & Site Repo
+# KH Woodworks — Unified Flagship Website
 
-Static HTML5/CSS3/vanilla-JS website repository for **KH Woodworks** (custom cabinetry, architectural millwork, built-ins, fireplace mantels, commercial spaces, and heirloom tables — Catharine & Hays, Kansas).
+Static HTML5/CSS3/vanilla-JS website for **KH Woodworks** (custom cabinetry, architectural millwork, bathroom vanities, built-in furniture, laundry/mudrooms, fireplace mantels, commercial spaces, and custom tables — Catharine & Hays, Kansas).
 
 - **GitHub:** `TylerPreisser/kh-woodworks-site` (public — never commit secrets, PII, invoices, or `graphify-out/`)
 - **Live Cloudflare Pages URL:** `https://kh-woodworks.pages.dev/` (project `kh-woodworks`)
@@ -9,27 +9,24 @@ Static HTML5/CSS3/vanilla-JS website repository for **KH Woodworks** (custom cab
 
 ## Architecture
 
-Root serves the **Concept Review & Demo Studio Hub** (`index.html`) linking three complete, independent 5-page website directions plus an interactive 10-photo Before/After Showcase Photo Lab (`assets/hub.css`, `assets/hub.js`) and a collapsible corner switcher (`assets/concept-switcher.js`; hidden persistently across page clicks with `?demo=1`):
+5 cohesive root pages (`index.html`, `services.html`, `gallery.html`, `about.html`, `contact.html`) powered by `assets/styles.css` and `assets/app.js`:
 
-1. **`concept-1/` — The Workshop Tile System (Duffer Golf Direction):** Crisp `#FFFFFF` / `#F4F4F1` canvas, `#1B4332` deep workshop forest accents, Barlow Condensed + Inter, floating liquid-glass pill navbar with wood-grain canvas texture, rotated Catharine shop seal, interactive Big-Box vs. KH Custom SVG joinery toggle, horizontal "Real Kansas Homes" snap strip, and spec ledger.
-   - Plan: `plans/CONCEPT-1-DUFFER-GOLF.md`
-2. **`concept-2/` — High Plains Editorial (Kansas Ringneck Classic Direction):** Warm `#F6F4EE` limestone canvas, `#151B17` deep timber + `#C68B2C` burnished brass, Archivo + Plus Jakarta Sans, sculpted frosted-glass navbar with Craft & Spaces dropdown, framed hero tile with animated Focus Card, sticky scroll-choreographed 3-pillar craft story, asymmetric 7/5 bento, 4-step process selector, and Western Kansas service area pills.
-   - Plan: `plans/CONCEPT-2-KANSAS-CLASSIC.md`
-3. **`concept-3/` — Architectural Atelier (Francl Architecture · J.H. Lynch · Apple Craft):** Gallery `#FFFFFF`, architectural stone `#F5F4F0`, obsidian `#0B0B0D`, oiled brass `#C8A26A`, Instrument Sans + Inter, 100vh swiping/crossfading Francl hero with top progress hairlines, adaptive obsidian navbar over dark chapters, full-screen `= MENU` overlay, J.H. Lynch editorial triptych, Apple-translated Joinery Loupe + 6-wood Finish Explorer, and guided 3-step Project Brief.
-   - Plan: `plans/CONCEPT-3-ARCHITECTURAL-APPLE.md`
+- **Original KH Woodworks Brand System (ADR-0002):** Warm architectural plaster (`#F9F8F5`), limestone (`#EFECE6`), kiln-dried charcoal (`#171614`), and oiled walnut (`#5C4433`) with `Instrument Sans` + `Inter`. Zero Duffer Golf tokens/fonts, zero yellow accents, zero dark/light theme toggle (ADR-0001).
+- **Signature Navbar:** Floating frosted liquid-glass pill fused with photorealistic quarter-sawn oak macro grain (`assets/nav-wood-grain.webp`), remastered authentic KH Woodworks full emblem (`assets/kh-logo-dark.webp` / `kh-logo-light.webp` + compact mobile lockup), `Services` dropdown covering all 8 real offerings, direct `785-829-0504` link, and `Request a Quote` CTA.
+- **Experiential Architectural Home (`index.html`):** Full-viewport adaptive cycling & zooming hero -> warm editorial manifesto + edge-to-edge 3-column architectural triptych (`View All Work`) -> asymmetric 7/5 + 5/7 "Built Around Your Space" bento -> complete 8-offering "What We Build" grid -> warm deep-charcoal "No Shortcuts / Built to Last a Lifetime" workshop story -> direct contact invitation.
+- **Plan & ADRs:** `plans/UNIFIED-FLAGSHIP-PLAN.md`, `DECISIONS/0001-design-direction-and-no-theme-toggle.md`, `DECISIONS/0002-unified-flagship-brand-and-honesty-standard.md`.
 
-## Architectural Rulings (Non-Negotiable)
+## Strict Honesty & Grounding Rules
 
-- **ADR-0001 (`DECISIONS/0001-design-direction-and-no-theme-toggle.md`):** Zero dark/light theme toggles anywhere across the Hub or Concepts 1–3. Each concept commits to one intentional visual palette. Enforced by `scripts/ci-steps.sh`.
-- **Showcase Photography (`assets/showcase/`):** 24 KH Woodworks portfolio images (17 AI-enhanced showcase photos — combining same-angle photo cleanups and portrait-to-widescreen/room-staged visualizations of real KH builds — plus 7 untouched shop/project originals, all web-optimized as WebP with `-sm.webp` variants) and 10 `assets/showcase/before/` originals for the Photo Lab.
-- **Verified Business Facts Only (Never Invent Testimonials, Pricing, or Street Addresses):**
-  - Family Owned, Est. 2020 · Catharine, KS
-  - Service Area: Hays, Ellis County, Victoria, Russell, Salina, Great Bend, WaKeeney & Western Kansas
-  - Phone (Call or Text): `785-829-0504` | Email: `khwoodworksco@gmail.com`
-  - Hours: Mon–Saturday 8:00 am – 7:00 pm | Sunday Closed (outside hours, reply next workday)
+- **Verified Business Facts Only (`www.khwoodworksco.com`):** Never invent universal construction specs, fake step-by-step processes, fake wood palettes, fake pricing, or testimonials.
+  - Family owned, Est. 2020 · Catharine, KS
+  - Service Area: Hays, Ellis County, Salina, Great Bend, WaKeeney & midwest Kansas
+  - Call or Text: `785-829-0504` | Email: `khwoodworksco@gmail.com`
+  - Hours: Mon–Saturday 8:00 am – 7:00 pm | Sunday Closed (outside hours, reply next business day)
   - Social: `@kh_woodworks_co` (Instagram), `KH Woodworks Co.` (Facebook)
+- **Honest Showcase Photography (`assets/showcase/`):** 25 real KH Woodworks portfolio images (conservative same-angle, same-room cleanups and untouched originals — never alter furniture/woodwork or move builds into invented rooms).
 
 ## Verification & Release
 
 - Run `scripts/ci-steps.sh` via `ci-local` on the exact commit SHA pushed to `origin/main`.
-- Stage/deploy only public web files (`index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.ico`, `assets/`, `concept-1/`, `concept-2/`, `concept-3/`) via `_workspace/tools/deploy.sh` — `CLAUDE.md`, `DECISIONS/`, `plans/`, and `scripts/` must return HTTP 404 on live Pages.
+- Stage/deploy only public web files (`index.html`, `services.html`, `gallery.html`, `about.html`, `contact.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.ico`, `assets/`) via `_workspace/tools/deploy.sh` — `CLAUDE.md`, `DECISIONS/`, `plans/`, and `scripts/` must return HTTP 404 on live Pages.
