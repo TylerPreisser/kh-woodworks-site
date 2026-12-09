@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Anatomy of Craft — KH Woodworks | Big-Box vs. Custom Standards &amp; Hardwood Guide</title>
+  <meta name="description" content="How KH Woodworks builds custom cabinetry without shortcuts: Grade-A plywood, dadoed carcasses, dovetail upper-tier drawers, custom stains, and a 4-step preparation guide." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-nav-mode="light">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Minimalist Architectural Navbar -->
+  <header class="site-header" data-site-header>
+    <div class="nav-bar">
+      <a class="brand-mark" href="index.html" aria-label="KH Woodworks Home">
+        <span class="brand-mark__planes" aria-hidden="true">
+          <img class="brand-mark__plane brand-mark__plane--light" src="../assets/kh-plane-light.webp" width="34" height="14" alt="" decoding="async" />
+          <img class="brand-mark__plane brand-mark__plane--dark" src="../assets/kh-plane-dark.webp" width="34" height="14" alt="" decoding="async" fetchpriority="high" />
+        </span>
+        <span class="brand-mark__name">KH Woodworks</span>
+      </a>
+
+      <div class="nav-center">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="work.html">Work</a>
+          <a href="craft.html" aria-current="page">Craft</a>
+          <a href="studio.html">Studio</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-inquire" href="inquire.html">Inquire</a>
+        <button class="menu-trigger" type="button" data-menu-open aria-expanded="false" aria-controls="arch-menu" aria-label="Open navigation menu">
+          <span class="menu-trigger__bars" aria-hidden="true"><span></span><span></span></span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Architectural Overlay Menu (#0B0B0D) -->
+  <div class="arch-menu" id="arch-menu" data-arch-menu aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="arch-menu__top">
+      <a class="arch-menu__brand" href="index.html">
+        <img src="../assets/kh-plane-light.webp" width="34" height="14" alt="" decoding="async" />
+        <span class="brand-mark__name">KH Woodworks</span>
+      </a>
+      <button class="arch-menu__close" type="button" data-menu-close aria-label="Close navigation menu">
+        <span>Close</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="arch-menu__body">
+      <nav class="arch-menu__nav" aria-label="Overlay navigation">
+        <a class="arch-menu__link" href="index.html" data-menu-link data-preview="green-island-kitchen" data-preview-title="Spruce Island &amp; Custom Kitchen" data-preview-meta="Kitchen Cabinetry · Hays, KS">
+          <span class="arch-menu__idx">01</span><span>Home</span>
+        </a>
+        <a class="arch-menu__link" href="work.html" data-menu-link data-preview="window-builtins" data-preview-title="Selected Work Index" data-preview-meta="18 Completed Kansas Spaces">
+          <span class="arch-menu__idx">02</span><span>Selected Work</span>
+        </a>
+        <a class="arch-menu__link" href="craft.html" aria-current="page" data-menu-link data-preview="pantry-pullout" data-preview-title="Anatomy of Craft" data-preview-meta="Dadoed Carcasses &amp; Hardwood Guide">
+          <span class="arch-menu__idx">03</span><span>Anatomy of Craft</span>
+        </a>
+        <a class="arch-menu__link" href="studio.html" data-menu-link data-preview="craftsman-slab" data-preview-title="The Catharine Studio" data-preview-meta="Family Owned · Est. 2020">
+          <span class="arch-menu__idx">04</span><span>The Catharine Studio</span>
+        </a>
+        <a class="arch-menu__link" href="inquire.html" data-menu-link data-preview="live-edge-river-table" data-preview-title="Start an Inquiry" data-preview-meta="Guided Project Brief · 785-829-0504">
+          <span class="arch-menu__idx">05</span><span>Start an Inquiry</span>
+        </a>
+      </nav>
+
+      <div class="arch-menu__preview" aria-hidden="true">
+        <div class="arch-menu__stage">
+          <img class="arch-menu__img" data-menu-preview-img="green-island-kitchen" src="../assets/showcase/green-island-kitchen.webp" srcset="../assets/showcase/green-island-kitchen-sm.webp 720w, ../assets/showcase/green-island-kitchen.webp 1344w" sizes="44vw" alt="" loading="lazy" decoding="async" />
+          <img class="arch-menu__img" data-menu-preview-img="window-builtins" src="../assets/showcase/window-builtins.webp" srcset="../assets/showcase/window-builtins-sm.webp 720w, ../assets/showcase/window-builtins.webp 1344w" sizes="44vw" alt="" loading="lazy" decoding="async" />
+          <img class="arch-menu__img is-active" data-menu-preview-img="pantry-pullout" src="../assets/showcase/pantry-pullout.webp" srcset="../assets/showcase/pantry-pullout-sm.webp 720w, ../assets/showcase/pantry-pullout.webp 1152w" sizes="44vw" alt="" loading="lazy" decoding="async" />
+          <img class="arch-menu__img arch-menu__img--portrait" data-menu-preview-img="craftsman-slab" src="../assets/showcase/craftsman-slab.webp" srcset="../assets/showcase/craftsman-slab-sm.webp 480w, ../assets/showcase/craftsman-slab.webp 1067w" sizes="44vw" alt="" loading="lazy" decoding="async" />
+          <img class="arch-menu__img" data-menu-preview-img="live-edge-river-table" src="../assets/showcase/live-edge-river-table.webp" srcset="../assets/showcase/live-edge-river-table-sm.webp 720w, ../assets/showcase/live-edge-river-table.webp 1344w" sizes="44vw" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="arch-menu__caption">
+          <strong data-menu-cap-title>Anatomy of Craft</strong>
+          <span data-menu-cap-meta>Dadoed Carcasses &amp; Hardwood Guide</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-menu__foot">
+      <div class="arch-menu__meta">
+        <span>Catharine, Kansas · Est. 2020</span>
+        <a href="tel:7858290504">Call or Text 785-829-0504</a>
+        <a href="mailto:khwoodworksco@gmail.com">khwoodworksco@gmail.com</a>
+      </div>
+      <div class="arch-menu__meta">
+        <span>Mon – Sat, 8:00 am – 7:00 pm · Sun Closed</span>
+        <a href="https://www.instagram.com/kh_woodworks_co/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/KHWoodworksCo/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="wrap">
+        <div class="page-intro__grid">
+          <div>
+            <span class="kicker kicker--walnut">Engineering &amp; Materials</span>
+            <h1>Built where you cannot see it.</h1>
+          </div>
+          <p class="page-intro__lead">Two cabinets can look similar on installation day. Five years later, the difference comes down to the core material, the joint geometry, the drawer boxes, and the hands that finished them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big-Box vs. Custom Engineering Comparison Matrix -->
+    <section class="comparison-section" aria-labelledby="compare-heading">
+      <div class="wrap">
+        <div class="comparison-head">
+          <div>
+            <span class="kicker kicker--walnut">Construction Standard</span>
+            <h2 id="compare-heading">KH Woodworks Custom vs. Big-Box Cabinets</h2>
+          </div>
+          <p>Every specification below reflects how we actually build inside our Catharine workshop compared against standard off-the-shelf retail boxes.</p>
+        </div>
+
+        <div class="spec-matrix" role="table" aria-label="Custom versus big-box construction comparison">
+          <div class="spec-matrix__row spec-matrix__row--head" role="row">
+            <span role="columnheader">Specification</span>
+            <span role="columnheader">KH Woodworks (Catharine, KS)</span>
+            <span role="columnheader">Typical Big-Box Retail</span>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Carcass Material</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Solid wood &amp; Grade-A plywood</strong>
+              Stable multi-ply hardwood cores that hold fasteners tightly and resist swelling around sinks, dishwashers, and humid Kansas seasons.
+            </div>
+            <div class="spec-matrix__box" role="cell">MDF or particle furniture board wrapped in thin vinyl laminate that degrades if exposed to moisture.</div>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Carcass Joinery</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Dadoed carcasses with glue &amp; hidden fasteners</strong>
+              Panels interlock mechanically inside precision-milled dado grooves so boxes stay square under heavy stone countertops.
+            </div>
+            <div class="spec-matrix__box" role="cell">Simple butt joints held together with staples, cam locks, or plastic corner clips.</div>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Drawer Construction</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Dovetail joinery on upper-tier drawers</strong>
+              Solid-wood drawer boxes and full-extension roll-outs engineered for heavy cast iron, dish stacks, and pantry staples.
+            </div>
+            <div class="spec-matrix__box" role="cell">Thin pinned boxes and standard side-mount hardware that racks out of alignment over time.</div>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Finishes &amp; Trim Profiles</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Custom stains, paint colors &amp; unlimited profiles</strong>
+              Fine woods including oak, walnut, hickory, cherry, ash, and maple finished in custom color matches—plus custom-milled trim profiles.
+            </div>
+            <div class="spec-matrix__box" role="cell">Fixed factory color cards and stock moldings that rarely match existing home trim.</div>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Room Fit &amp; Hearths</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Exact dimensions &amp; custom-scribed mantels</strong>
+              Built to your exact wall measurements without bulky filler strips—including custom-scribed mantel indentations tailored to rock and stone hearths.
+            </div>
+            <div class="spec-matrix__box" role="cell">Rigid 3-inch box increments filled with wide spacers; flat-backed stock mantels leave gaps against stone.</div>
+          </div>
+
+          <div class="spec-matrix__row" role="row">
+            <div class="spec-matrix__label" role="cell">Lead Times &amp; Service</div>
+            <div class="spec-matrix__custom" role="cell">
+              <strong>Fast local Hays-area lead times</strong>
+              You talk directly with the craftsmen building your cabinets. If anything needs adjustment, we are right down the road in Catharine.
+            </div>
+            <div class="spec-matrix__box" role="cell">Long national freight delays, damaged replacements, and call-center warranty claims.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="obsidian-chapter" data-dark-section aria-labelledby="craft-loupe-heading">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="kicker kicker--brass">Inside the Joinery</span>
+          <h2 id="craft-loupe-heading">Examine the details that outlast trends.</h2>
+        </div>
+
+        <div class="loupe" data-loupe>
+          <div class="loupe__tabs" role="tablist" aria-label="Joinery engineering studies">
+            <button class="loupe__tab" type="button" role="tab" id="craft-tab-dadoed" aria-controls="craft-loupe-panel" aria-selected="true" data-loupe-tab="dadoed">
+              <span class="loupe__tab-num">01</span>
+              <span class="loupe__tab-label">Dadoed Carcasses</span>
+            </button>
+            <button class="loupe__tab" type="button" role="tab" id="craft-tab-concealed" aria-controls="craft-loupe-panel" aria-selected="false" tabindex="-1" data-loupe-tab="concealed">
+              <span class="loupe__tab-num">02</span>
+              <span class="loupe__tab-label">Concealed Storage</span>
+            </button>
+            <button class="loupe__tab" type="button" role="tab" id="craft-tab-millwork" aria-controls="craft-loupe-panel" aria-selected="false" tabindex="-1" data-loupe-tab="millwork">
+              <span class="loupe__tab-num">03</span>
+              <span class="loupe__tab-label">Mitered Millwork</span>
+            </button>
+            <button class="loupe__tab" type="button" role="tab" id="craft-tab-liveedge" aria-controls="craft-loupe-panel" aria-selected="false" tabindex="-1" data-loupe-tab="liveedge">
+              <span class="loupe__tab-num">04</span>
+              <span class="loupe__tab-label">Heirloom Tables</span>
+            </button>
+          </div>
+
+          <div class="loupe__grid" id="craft-loupe-panel" role="tabpanel" aria-labelledby="craft-tab-dadoed">
+            <div class="loupe__stage">
+              <img class="loupe__img is-active" data-loupe-img="dadoed" src="../assets/showcase/pantry-pullout.webp" srcset="../assets/showcase/pantry-pullout-sm.webp 720w, ../assets/showcase/pantry-pullout.webp 1152w" sizes="(max-width: 1100px) 100vw, 56vw" width="1152" height="864" alt="Solid-wood roll-out drawers inside a Grade-A plywood pantry box" loading="lazy" decoding="async" />
+              <img class="loupe__img" data-loupe-img="concealed" src="../assets/showcase/hidden-pantry.webp" srcset="../assets/showcase/hidden-pantry-sm.webp 720w, ../assets/showcase/hidden-pantry.webp 1152w" sizes="(max-width: 1100px) 100vw, 56vw" width="1152" height="864" alt="Concealed walk-in pantry behind full-height cabinet doors" loading="lazy" decoding="async" />
+              <img class="loupe__img" data-loupe-img="millwork" src="../assets/showcase/custom-door-trim.webp" srcset="../assets/showcase/custom-door-trim-sm.webp 720w, ../assets/showcase/custom-door-trim.webp 1152w" sizes="(max-width: 1100px) 100vw, 56vw" width="1152" height="864" alt="Custom milled hardwood door casing, crown, and base trim" loading="lazy" decoding="async" />
+              <img class="loupe__img" data-loupe-img="liveedge" src="../assets/showcase/banquette-table.webp" srcset="../assets/showcase/banquette-table-sm.webp 720w, ../assets/showcase/banquette-table.webp 1152w" sizes="(max-width: 1100px) 100vw, 56vw" width="1152" height="864" alt="Solid hardwood pedestal dining table built to pair with custom corner banquette seating" loading="lazy" decoding="async" />
+            </div>
+
+            <div class="loupe__details" data-loupe-details>
+              <h3 class="loupe__title" data-loupe-title>Dadoed carcasses built to stay square for decades.</h3>
+              <p class="loupe__summary" data-loupe-summary>Mass-market cabinets rely on particle board, butt joints, and plastic corner clips. Every KH Woodworks carcass is machined from Grade-A hardwood plywood with interlocking dado joints, wood glue, and hidden fasteners—paired with solid-wood dovetail boxes on upper-tier drawers.</p>
+              <ul class="spec-list" data-loupe-specs>
+                <li><span class="spec-list__k">Carcass Core</span><span class="spec-list__v">Grade-A hardwood plywood &amp; solid wood frames</span></li>
+                <li><span class="spec-list__k">Box Joinery</span><span class="spec-list__v">Precision dadoed joints, glued with hidden fasteners</span></li>
+                <li><span class="spec-list__k">Drawer Boxes</span><span class="spec-list__v">Dovetail joinery on upper-tier solid-wood drawers</span></li>
+                <li><span class="spec-list__k">Hardware Fit</span><span class="spec-list__v">Full-extension soft-close roll-outs tuned in shop</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardwood & Finish Explorer -->
+        <div class="wood-study" data-wood-explorer>
+          <div class="wood-study__head">
+            <div>
+              <span class="kicker kicker--brass">Interactive Hardwood Study</span>
+              <h3>Explore wood character &amp; finish direction.</h3>
+            </div>
+
+            <div class="wood-swatches" role="group" aria-label="Select hardwood or finish">
+              <button class="wood-swatch" type="button" data-wood-swatch="white-oak" aria-pressed="true">
+                <span class="wood-swatch__dot swatch--white-oak" aria-hidden="true"></span>
+                <span class="wood-swatch__name">White Oak</span>
+              </button>
+              <button class="wood-swatch" type="button" data-wood-swatch="black-walnut" aria-pressed="false">
+                <span class="wood-swatch__dot swatch--black-walnut" aria-hidden="true"></span>
+                <span class="wood-swatch__name">Black Walnut</span>
+              </button>
+              <button class="wood-swatch" type="button" data-wood-swatch="rustic-hickory" aria-pressed="false">
+                <span class="wood-swatch__dot swatch--rustic-hickory" aria-hidden="true"></span>
+                <span class="wood-swatch__name">Rustic Hickory</span>
+              </button>
+              <button class="wood-swatch" type="button" data-wood-swatch="american-cherry" aria-pressed="false">
+                <span class="wood-swatch__dot swatch--american-cherry" aria-hidden="true"></span>
+                <span class="wood-swatch__name">American Cherry</span>
+              </button>
+              <button class="wood-swatch" type="button" data-wood-swatch="hard-maple" aria-pressed="false">
+                <span class="wood-swatch__dot swatch--hard-maple" aria-hidden="true"></span>
+                <span class="wood-swatch__name">Hard Maple</span>
+              </button>
+              <button class="wood-swatch" type="button" data-wood-swatch="painted-shaker" aria-pressed="false">
+                <span class="wood-swatch__dot swatch--painted-shaker" aria-hidden="true"></span>
+                <span class="wood-swatch__name">Painted Shaker</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wood-study__grid">
+            <div class="wood-study__stage">
+              <img class="wood-study__img is-active" data-wood-img="white-oak" src="../assets/showcase/oak-range-hood.webp" srcset="../assets/showcase/oak-range-hood-sm.webp 720w, ../assets/showcase/oak-range-hood.webp 1600w" sizes="(max-width: 1100px) 100vw, 58vw" width="1600" height="1067" alt="Close-up of straight-grained white oak custom range hood, crown molding, and upper cabinetry" loading="lazy" decoding="async" />
+              <img class="wood-study__img" data-wood-img="black-walnut" src="../assets/showcase/dark-bath-vanity.webp" srcset="../assets/showcase/dark-bath-vanity-sm.webp 720w, ../assets/showcase/dark-bath-vanity.webp 1152w" sizes="(max-width: 1100px) 100vw, 58vw" width="1152" height="864" alt="Deep stained walnut custom bathroom vanity and matching arched door" loading="lazy" decoding="async" />
+              <img class="wood-study__img" data-wood-img="rustic-hickory" src="../assets/showcase/honey-oak-vanity.webp" srcset="../assets/showcase/honey-oak-vanity-sm.webp 720w, ../assets/showcase/honey-oak-vanity.webp 1152w" sizes="(max-width: 1100px) 100vw, 58vw" width="1152" height="864" alt="Character-grade golden hardwood cabinetry showing expressive grain, knots, and slatted shelf" loading="lazy" decoding="async" />
+              <img class="wood-study__img" data-wood-img="american-cherry" src="../assets/showcase/wood-kitchen.webp" srcset="../assets/showcase/wood-kitchen-sm.webp 720w, ../assets/showcase/wood-kitchen.webp 1024w" sizes="(max-width: 1100px) 100vw, 58vw" width="1024" height="692" alt="Rich stained cherry-toned kitchen cabinetry" loading="lazy" decoding="async" />
+              <img class="wood-study__img" data-wood-img="hard-maple" src="../assets/showcase/laundry-mudroom.webp" srcset="../assets/showcase/laundry-mudroom-sm.webp 720w, ../assets/showcase/laundry-mudroom.webp 1152w" sizes="(max-width: 1100px) 100vw, 58vw" width="1152" height="864" alt="Custom hardwood laundry and mudroom cabinetry" loading="lazy" decoding="async" />
+              <img class="wood-study__img" data-wood-img="painted-shaker" src="../assets/showcase/fireplace-mantel-white.webp" srcset="../assets/showcase/fireplace-mantel-white-sm.webp 720w, ../assets/showcase/fireplace-mantel-white.webp 1344w" sizes="(max-width: 1100px) 100vw, 58vw" width="1344" height="756" alt="Custom sprayed architectural white painted fireplace mantel surround" loading="lazy" decoding="async" />
+            </div>
+
+            <div class="wood-study__info" data-wood-info>
+              <div>
+                <span class="wood-study__tone" data-wood-tone>Warm Sand · Linear Architectural Grain</span>
+                <h4 class="wood-study__species" data-wood-name>White Oak</h4>
+              </div>
+              <p class="wood-study__desc" data-wood-desc>Calm, straight-grained hardwood that bridges modern minimalism and timeless Kansas warmth. Finished in water-clear matte or lightly toned custom stains without yellowing.</p>
+              <div class="wood-study__meta">
+                <div class="wood-study__row">
+                  <span>Shop Finish</span>
+                  <strong data-wood-finish>Clear satin conversion varnish or custom soft-driftwood stain</strong>
+                </div>
+                <div class="wood-study__row">
+                  <span>Ideal Applications</span>
+                  <strong data-wood-spaces>Kitchen cabinetry, hearth built-ins, range hoods, and architectural vanities</strong>
+                </div>
+              </div>
+              <div>
+                <a class="arch-link arch-link--brass" href="inquire.html?wood=white-oak" data-wood-cta="inquire">Start a brief with this finish</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Preparation Guide -->
+    <section class="prep-section" aria-labelledby="prep-heading">
+      <div class="wrap">
+        <div class="comparison-head" style="margin-bottom: 0;">
+          <div>
+            <span class="kicker kicker--walnut">Before We Meet</span>
+            <h2 id="prep-heading">Four Steps to Prepare Your Project</h2>
+          </div>
+          <p>Bring your own architectural drawings, or start with rough dimensions and let our shop design around your room.</p>
+        </div>
+
+        <div class="prep-grid">
+          <article class="prep-step">
+            <span class="prep-step__num">01</span>
+            <h3>Measure &amp; Photograph</h3>
+            <p>Jot down rough wall widths, ceiling height, and appliance locations—plus a few daylight phone photos of the existing room or fireplace stone.</p>
+          </article>
+          <article class="prep-step">
+            <span class="prep-step__num">02</span>
+            <h3>Gather Visual Direction</h3>
+            <p>Save two or three inspiration photos showing door styles, stained versus painted tones, and daily storage headaches you want solved.</p>
+          </article>
+          <article class="prep-step">
+            <span class="prep-step__num">03</span>
+            <h3>Finalize Wood &amp; Joinery</h3>
+            <p>We walk through hardwood species, custom stain and paint matches, roll-out storage, and exact measurements together before milling begins.</p>
+          </article>
+          <article class="prep-step">
+            <span class="prep-step__num">04</span>
+            <h3>Catharine Build &amp; Install</h3>
+            <p>Your cabinetry or millwork is built without shortcuts in our Catharine shop and scribed cleanly into your home or commercial space.</p>
+          </article>
+        </div>
+
+        <div style="margin-top: 44px;">
+          <a class="arch-btn arch-btn--solid" href="inquire.html">Begin Your Guided Project Brief</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ultra-Clean Architectural Footer -->
+  <footer class="site-footer" data-dark-section>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-brand__lockup" href="index.html">
+            <img src="../assets/kh-plane-light.webp" width="32" height="13" alt="" loading="lazy" decoding="async" />
+            <span>KH Woodworks</span>
+          </a>
+          <p>Family-owned custom cabinetry, millwork, built-ins, fireplace mantels, and heirloom tables crafted in Catharine, Kansas since 2020.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="craft.html">Anatomy of Craft</a></li>
+            <li><a href="studio.html">The Catharine Studio</a></li>
+            <li><a href="inquire.html">Start an Inquiry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Work Index</h4>
+          <ul>
+            <li><a href="work.html#kitchens">Kitchen Cabinetry</a></li>
+            <li><a href="work.html#millwork">Architectural Millwork</a></li>
+            <li><a href="work.html#built-ins">Built-Ins &amp; Storage</a></li>
+            <li><a href="work.html#mantels">Fireplace Mantels</a></li>
+            <li><a href="work.html#tables">Custom Tables</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Catharine Studio</h4>
+          <ul>
+            <li><a href="tel:7858290504">785-829-0504 (Call / Text)</a></li>
+            <li><a href="mailto:khwoodworksco@gmail.com">khwoodworksco@gmail.com</a></li>
+            <li><span>Mon – Sat, 8:00 am – 7:00 pm</span></li>
+            <li><a href="https://www.instagram.com/kh_woodworks_co/" target="_blank" rel="noopener">Instagram @kh_woodworks_co</a></li>
+            <li><a href="https://www.facebook.com/KHWoodworksCo/" target="_blank" rel="noopener">Facebook KH Woodworks Co.</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 KH Woodworks · Catharine, KS</span>
+        <span>Serving Hays, Ellis County, Victoria, Russell, Salina, Great Bend &amp; WaKeeney</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script src="../assets/concept-switcher.js" defer></script>
+</body>
+</html>

@@ -3,37 +3,36 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="transparent" />
 <meta name="robots" content="noindex" />
 <title>KH Woodworks</title>
 <script>
   (function () {
-    var repoBase = "/kh-woodworks-site/";
     var knownPages = {
       "": "",
       "home": "",
       "index": "",
-      "services": "services.html",
-      "gallery": "gallery.html",
-      "work": "gallery.html",
-      "about": "about.html",
-      "story": "about.html",
-      "contact": "contact.html",
-      "quote": "contact.html"
+      "duffer": "concept-1/",
+      "concept-1": "concept-1/",
+      "classic": "concept-2/",
+      "concept-2": "concept-2/",
+      "atelier": "concept-3/",
+      "concept-3": "concept-3/",
+      "services": "concept-1/services.html",
+      "gallery": "concept-1/gallery.html",
+      "work": "concept-3/work.html",
+      "about": "concept-1/about.html",
+      "story": "concept-2/about.html",
+      "contact": "concept-1/contact.html",
+      "quote": "concept-1/contact.html"
     };
-    var isGithubPages = /\.github\.io$/.test(location.hostname);
-    var base = isGithubPages ? repoBase : "/";
-    var relativePath = location.pathname.indexOf(repoBase) === 0
-      ? location.pathname.slice(repoBase.length)
-      : location.pathname.replace(/^\/+/, "");
-    var key = relativePath.replace(/\/+$/, "").replace(/\.html$/i, "").toLowerCase();
+    var key = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "").toLowerCase();
     var target = Object.prototype.hasOwnProperty.call(knownPages, key) ? knownPages[key] : "";
-    location.replace(location.origin + base + target + location.search + location.hash);
+    location.replace(location.origin + "/" + target + location.search + location.hash);
   }());
 </script>
 </head>
 <body>
-<p><a href="/">Go to KH Woodworks</a></p>
-<p><a href="/contact">Request a quote</a></p>
+<p><a href="/">Go to KH Woodworks Concept Studio</a></p>
+<p><a href="/concept-1/">Concept 01</a> · <a href="/concept-2/">Concept 02</a> · <a href="/concept-3/">Concept 03</a></p>
 </body>
 </html>

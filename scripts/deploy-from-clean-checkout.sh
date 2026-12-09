@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Deploy origin/main to Cloudflare Pages (project kh-woodworks -> https://kh-woodworks.pages.dev) from this machine.
-# Stages only the public static site files so repo metadata (.claude, CLAUDE.md, DECISIONS, scripts, graphify-out) is never served.
+# Stages only the public static site files (hub + concept-1/2/3 + assets) so repo metadata (.claude, CLAUDE.md,
+# DECISIONS, plans, scripts, graphify-out) is never served.
 # Usage: _workspace/tools/deploy.sh <repo dir> <sha> [--dry-run]    (the launcher exports CLOUDFLARE_API_TOKEN/ACCOUNT_ID)
 set -euo pipefail
 
@@ -67,13 +68,16 @@ VERSION_TAG="${BUILD_SHA:0:7}-$TS"
 # ---- STAGE (public web assets only; never publish repo metadata) -------------------------------------------------------
 echo "== staging $BUILD_SHA ($VERSION_TAG) from $WT"
 mkdir -p "$STAGE"
-PUBLIC_FILES=(index.html services.html gallery.html about.html contact.html 404.html robots.txt sitemap.xml site.webmanifest favicon.ico)
+PUBLIC_FILES=(index.html 404.html robots.txt sitemap.xml site.webmanifest favicon.ico)
 for f in "${PUBLIC_FILES[@]}"; do
   [ -f "$WT/$f" ] || { echo "FATAL: required site file missing: $f" >&2; exit 1; }
   cp "$WT/$f" "$STAGE/$f"
 done
-[ -d "$WT/assets" ] || { echo "FATAL: required assets/ directory missing" >&2; exit 1; }
-cp -R "$WT/assets" "$STAGE/assets"
+PUBLIC_DIRS=(assets concept-1 concept-2 concept-3)
+for d in "${PUBLIC_DIRS[@]}"; do
+  [ -d "$WT/$d" ] || { echo "FATAL: required directory missing: $d" >&2; exit 1; }
+  cp -R "$WT/$d" "$STAGE/$d"
+done
 find "$STAGE" -name '.DS_Store' -delete
 if grep -rn "tylerpreisser\.github\.io" "$STAGE" >/dev/null 2>&1; then
   echo "FATAL: staged output still references tylerpreisser.github.io; not deploying" >&2
@@ -83,8 +87,8 @@ fi
 [ -z "$(git -C "$WT" status --porcelain)" ] || { echo "FATAL: tree is dirty after staging: $(git -C "$WT" status --porcelain | head -5)" >&2; exit 1; }
 
 INDEX_SHA="$(sha256sum "$STAGE/index.html" | cut -d' ' -f1)"
-CSS_SHA="$(sha256sum "$STAGE/assets/styles.css" | cut -d' ' -f1)"
-echo "staged $(find "$STAGE" -type f | wc -l) files; index.html sha256=$INDEX_SHA; styles.css sha256=$CSS_SHA"
+C1_SHA="$(sha256sum "$STAGE/concept-1/index.html" | cut -d' ' -f1)"
+echo "staged $(find "$STAGE" -type f | wc -l) files; index.html sha256=$INDEX_SHA; concept-1/index.html sha256=$C1_SHA"
 
 # ---- prove the token, record the rollback target BEFORE rolling out ----------------------------------------------------
 wr whoami > "$SCRATCH/whoami.txt" 2>&1 || true
@@ -106,7 +110,7 @@ echo "ROLLBACK command: $ROLLBACK"
 
 if [ "$DRY" = 1 ]; then
   echo "== DRY RUN: would run: $WRANGLER pages deploy $STAGE --project-name $PROJECT --branch main --commit-hash $BUILD_SHA --commit-message \"deploy $VERSION_TAG\" --commit-dirty=false"
-  echo "== DRY RUN: would then verify $HOST/ (index sha256 $INDEX_SHA), /assets/styles.css (sha256 $CSS_SHA), clean routes, and 404 on /CLAUDE.md"
+  echo "== DRY RUN: would then verify $HOST/ (index sha256 $INDEX_SHA), /concept-1/ (sha256 $C1_SHA), /concept-2/, /concept-3/, and 404 on /CLAUDE.md and /plans/"
   echo "DRY-RUN COMPLETE for $BUILD_SHA: $REFUSALS gate(s) would refuse; nothing was deployed. Rollback: $ROLLBACK"
   exit 0
 fi
@@ -121,25 +125,32 @@ ok=0
 for i in $(seq 1 12); do
   code="$(curl -sS -o "$SCRATCH/live-index.html" -w '%{http_code}' -H 'cache-control: no-cache' "$HOST/?v=$TS-$i" || echo 000)"
   got_index="$(sha256sum "$SCRATCH/live-index.html" | cut -d' ' -f1)"
-  css_code="$(curl -sS -o "$SCRATCH/live-styles.css" -w '%{http_code}' -H 'cache-control: no-cache' "$HOST/assets/styles.css?v=$TS-$i" || echo 000)"
-  got_css="$(sha256sum "$SCRATCH/live-styles.css" | cut -d' ' -f1)"
-  echo "attempt $i: / -> HTTP $code (match=$([ "$got_index" = "$INDEX_SHA" ] && echo yes || echo no)), styles.css -> HTTP $css_code (match=$([ "$got_css" = "$CSS_SHA" ] && echo yes || echo no))"
-  if [ "$code" = "200" ] && [ "$got_index" = "$INDEX_SHA" ] && [ "$css_code" = "200" ] && [ "$got_css" = "$CSS_SHA" ]; then
+  c1_code="$(curl -sS -o "$SCRATCH/live-c1.html" -w '%{http_code}' -H 'cache-control: no-cache' "$HOST/concept-1/?v=$TS-$i" || echo 000)"
+  got_c1="$(sha256sum "$SCRATCH/live-c1.html" | cut -d' ' -f1)"
+  echo "attempt $i: / -> HTTP $code (match=$([ "$got_index" = "$INDEX_SHA" ] && echo yes || echo no)), /concept-1/ -> HTTP $c1_code (match=$([ "$got_c1" = "$C1_SHA" ] && echo yes || echo no))"
+  if [ "$code" = "200" ] && [ "$got_index" = "$INDEX_SHA" ] && [ "$c1_code" = "200" ] && [ "$got_c1" = "$C1_SHA" ]; then
     ok=1
     break
   fi
   sleep 5
 done
-[ "$ok" = 1 ] || fail "$HOST did not serve exact index.html ($INDEX_SHA) and styles.css ($CSS_SHA)"
+[ "$ok" = 1 ] || fail "$HOST did not serve exact index.html ($INDEX_SHA) and concept-1/index.html ($C1_SHA)"
 
-for route in /services /gallery /about /contact /assets/site.js /robots.txt /sitemap.xml; do
+for route in \
+  /concept-1/ /concept-1/services /concept-1/gallery /concept-1/about /concept-1/contact \
+  /concept-2/ /concept-2/services /concept-2/gallery /concept-2/about /concept-2/contact \
+  /concept-3/ /concept-3/work /concept-3/craft /concept-3/studio /concept-3/inquire \
+  /assets/hub.css /assets/hub.js /assets/concept-switcher.js /assets/showcase/millwork-trim.webp \
+  /robots.txt /sitemap.xml; do
   rcode="$(curl -sS -o /dev/null -w '%{http_code}' -H 'cache-control: no-cache' "$HOST$route" || echo 000)"
   [ "$rcode" = "200" ] || fail "$HOST$route returned HTTP $rcode (expected 200)"
 done
 
-leak_code="$(curl -sS -o /dev/null -w '%{http_code}' "$HOST/CLAUDE.md" || echo 000)"
-[ "$leak_code" = "404" ] || fail "$HOST/CLAUDE.md returned HTTP $leak_code (expected 404 — repo metadata must not be published)"
+for leak in /CLAUDE.md /plans/CONCEPT-1-DUFFER-GOLF.md /DECISIONS/0001-design-direction-and-no-theme-toggle.md; do
+  leak_code="$(curl -sS -o /dev/null -w '%{http_code}' "$HOST$leak" || echo 000)"
+  [ "$leak_code" = "404" ] || fail "$HOST$leak returned HTTP $leak_code (expected 404 — repo metadata must not be published)"
+done
 
-echo "LIVE OK: $HOST serves exact build $BUILD_SHA (all routes 200, /CLAUDE.md 404)"
+echo "LIVE OK: $HOST serves exact build $BUILD_SHA (all concept routes 200, metadata 404)"
 echo "DEPLOYED $BUILD_SHA ($VERSION_TAG) to $HOST; previous deployment $PREV_ID"
 echo "ROLLBACK: $ROLLBACK"
