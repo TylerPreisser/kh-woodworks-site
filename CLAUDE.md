@@ -24,7 +24,7 @@ Static HTML5/CSS3/vanilla-JS website for **KH Woodworks** (custom cabinetry, arc
   - Call or Text: `785-829-0504` | Email: `khwoodworksco@gmail.com`
   - Hours: Mon–Saturday 8:00 am – 7:00 pm | Sunday Closed (outside hours, reply next business day)
   - Social: `@kh_woodworks_co` (Instagram), `KH Woodworks Co.` (Facebook)
-- **Honest Showcase Photography (`assets/showcase/`):** 25 real KH Woodworks portfolio images (conservative same-angle, same-room cleanups and untouched originals — never alter furniture/woodwork or move builds into invented rooms).
+- **Honest Showcase Photography (`assets/showcase/`):** 25 real KH Woodworks portfolio images — never alter the woodwork or furniture itself. Untouched originals and conservative same-room cleanups for 23 builds, plus owner-authorized Walkthrough V4 architectural staging/angle/lighting upgrades specifically on 07 (`commercial-reception.webp`) and 08 (`banquette-table.webp`) while keeping KH's exact reception desk and X-base table + corner banquette geometry intact.
 
 ## Verification & Release
 
