@@ -5,11 +5,13 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ========================================================================
-     1. ADAPTIVE NAVBAR + LIVING SCROLL-REACTIVE AMBIENT GRADIENT ENGINE
+     1. 60/120-FPS GPU COMPOSITOR-ONLY AMBIENT & ADAPTIVE CHROME ENGINE
+     Zero per-scroll getBoundingClientRect() layout thrashing or gradient repaints
      ======================================================================== */
   const navMode = document.body.getAttribute("data-nav-mode") || "light";
   const heroEl = document.querySelector("[data-hero]");
-  const ambientStageEl = document.querySelector(".ambient-stage");
+  const warmLayer = document.querySelector("[data-ambient-warm]");
+  const duskLayer = document.querySelector("[data-ambient-dusk]");
   const darkSections = Array.from(document.querySelectorAll("[data-dark-section]"));
   const ambientEls = Array.from(document.querySelectorAll("[data-ambient]"));
   const mobileDock = document.querySelector("[data-mobile-dock]");
@@ -19,41 +21,11 @@
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   const AMBIENT_MOODS = {
-    plaster: {
-      bg: [246, 242, 235],
-      orb1: [216, 184, 144, 0.36],
-      orb2: [148, 174, 168, 0.22],
-      orb3: [255, 251, 244, 0.70],
-      dark: 0,
-    },
-    "walnut-mist": {
-      bg: [236, 229, 217],
-      orb1: [176, 132, 88, 0.32],
-      orb2: [222, 198, 168, 0.44],
-      orb3: [104, 78, 58, 0.16],
-      dark: 0,
-    },
-    "gallery-light": {
-      bg: [245, 241, 233],
-      orb1: [208, 174, 136, 0.34],
-      orb2: [188, 176, 158, 0.26],
-      orb3: [255, 252, 246, 0.68],
-      dark: 0,
-    },
-    "kiln-dusk": {
-      bg: [22, 20, 18],
-      orb1: [152, 106, 66, 0.38],
-      orb2: [194, 148, 96, 0.24],
-      orb3: [72, 54, 40, 0.32],
-      dark: 1,
-    },
-    twilight: {
-      bg: [26, 23, 20],
-      orb1: [138, 98, 64, 0.34],
-      orb2: [92, 68, 51, 0.30],
-      orb3: [186, 148, 108, 0.18],
-      dark: 1,
-    },
+    plaster: { warm: 0, dusk: 0, dark: 0 },
+    "gallery-light": { warm: 0.16, dusk: 0, dark: 0 },
+    "walnut-mist": { warm: 1, dusk: 0, dark: 0 },
+    "kiln-dusk": { warm: 0, dusk: 1, dark: 1 },
+    twilight: { warm: 0, dusk: 0.94, dark: 1 },
   };
 
   function lerp(a, b, t) {
@@ -65,127 +37,154 @@
     return c * c * (3 - 2 * c);
   }
 
-  function mixRgb(c1, c2, t) {
-    return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
-  }
+  let cachedVh = window.innerHeight || 900;
+  let cachedHeroH = 720;
+  let cachedStops = [];
+  let cachedDarkRanges = [];
+  let cachedClosingTop = Infinity;
+  let cachedFooterTop = Infinity;
+  let cachedFormTop = Infinity;
+  let cachedFormBottom = -Infinity;
 
-  function mixRgba(c1, c2, t) {
-    return `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(c1[3], c2[3], t).toFixed(3)})`;
+  function cacheGeometry() {
+    const sy = window.scrollY || 0;
+    cachedVh = window.innerHeight || 900;
+    cachedHeroH = heroEl ? heroEl.offsetHeight : 720;
+
+    cachedStops = [];
+    for (let i = 0; i < ambientEls.length; i++) {
+      const el = ambientEls[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.height <= 0) continue;
+      const top = rect.top + sy;
+      const moodKey = el.getAttribute("data-ambient") || "plaster";
+      const mood = AMBIENT_MOODS[moodKey] || AMBIENT_MOODS.plaster;
+      const stopY = el === heroEl
+        ? top + Math.min(rect.height * 0.48, cachedVh * 0.48)
+        : top + Math.min(rect.height * 0.24, cachedVh * 0.30);
+      cachedStops.push({ y: stopY, mood });
+    }
+
+    cachedDarkRanges = [];
+    for (let i = 0; i < darkSections.length; i++) {
+      const rect = darkSections[i].getBoundingClientRect();
+      if (rect.height <= 0) continue;
+      cachedDarkRanges.push({ top: rect.top + sy, bottom: rect.bottom + sy });
+    }
+
+    if (closingCtaEl) {
+      const r = closingCtaEl.getBoundingClientRect();
+      cachedClosingTop = r.height > 0 ? r.top + sy : Infinity;
+    }
+    if (footerEl) {
+      const r = footerEl.getBoundingClientRect();
+      cachedFooterTop = r.height > 0 ? r.top + sy : Infinity;
+    }
+    if (quoteFormEl) {
+      const r = quoteFormEl.getBoundingClientRect();
+      if (r.height > 0) {
+        cachedFormTop = r.top + sy;
+        cachedFormBottom = r.bottom + sy;
+      } else {
+        cachedFormTop = Infinity;
+        cachedFormBottom = -Infinity;
+      }
+    }
   }
 
   let ambientTicking = false;
+  let lastWarmOp = -1;
+  let lastDuskOp = -1;
   let lastDarkCanvas = null;
+  let lastScrolled = null;
+  let lastDockVisible = null;
+
   function syncEnvironment() {
     ambientTicking = false;
-    const vh = window.innerHeight || 900;
+    const vh = cachedVh;
     const sy = window.scrollY || 0;
-    const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
-    const globalP = Math.max(0, Math.min(1, sy / docMax));
 
+    let isScrolledHero = true;
     if (navMode === "hero") {
-      const heroThreshold = heroEl ? Math.max(120, heroEl.offsetHeight - 150) : 240;
-      document.body.classList.toggle("is-scrolled", sy > heroThreshold);
+      const heroThreshold = Math.max(120, cachedHeroH - 140);
+      isScrolledHero = sy > heroThreshold;
+      if (lastScrolled !== isScrolledHero) {
+        lastScrolled = isScrolledHero;
+        document.body.classList.toggle("is-scrolled", isScrolledHero);
+      }
     }
 
+    let warmOp = 0;
+    let duskOp = 0;
     let ambientDarkMix = 0;
-    if (ambientEls.length) {
-      const probeY = sy + vh * 0.44;
-      const stops = [];
-      for (let i = 0; i < ambientEls.length; i++) {
-        const el = ambientEls[i];
-        const rect = el.getBoundingClientRect();
-        if (rect.height <= 0) continue;
-        const top = rect.top + sy;
-        const moodKey = el.getAttribute("data-ambient") || "plaster";
-        stops.push({
-          y: top + Math.min(rect.height * 0.28, vh * 0.35),
-          mood: AMBIENT_MOODS[moodKey] || AMBIENT_MOODS.plaster,
-        });
-      }
 
-      if (stops.length) {
-        let a = stops[0].mood;
-        let b = stops[0].mood;
-        let t = 0;
-        if (probeY <= stops[0].y) {
-          a = b = stops[0].mood;
-        } else if (probeY >= stops[stops.length - 1].y) {
-          a = b = stops[stops.length - 1].mood;
-        } else {
-          for (let i = 0; i < stops.length - 1; i++) {
-            if (probeY >= stops[i].y && probeY <= stops[i + 1].y) {
-              a = stops[i].mood;
-              b = stops[i + 1].mood;
-              const span = Math.max(1, stops[i + 1].y - stops[i].y);
-              t = smoothstep((probeY - stops[i].y) / span);
-              break;
-            }
+    if (cachedStops.length) {
+      const probeY = sy + vh * 0.44;
+      let a = cachedStops[0].mood;
+      let b = cachedStops[0].mood;
+      let t = 0;
+      if (probeY <= cachedStops[0].y) {
+        a = b = cachedStops[0].mood;
+      } else if (probeY >= cachedStops[cachedStops.length - 1].y) {
+        a = b = cachedStops[cachedStops.length - 1].mood;
+      } else {
+        for (let i = 0; i < cachedStops.length - 1; i++) {
+          if (probeY >= cachedStops[i].y && probeY <= cachedStops[i + 1].y) {
+            a = cachedStops[i].mood;
+            b = cachedStops[i + 1].mood;
+            const span = Math.max(1, cachedStops[i + 1].y - cachedStops[i].y);
+            t = smoothstep((probeY - cachedStops[i].y) / span);
+            break;
           }
         }
-
-        const targetStyle = ambientStageEl ? ambientStageEl.style : document.documentElement.style;
-        targetStyle.setProperty("--amb-bg", mixRgb(a.bg, b.bg, t));
-        targetStyle.setProperty("--amb-orb1", mixRgba(a.orb1, b.orb1, t));
-        targetStyle.setProperty("--amb-orb2", mixRgba(a.orb2, b.orb2, t));
-        targetStyle.setProperty("--amb-orb3", mixRgba(a.orb3, b.orb3, t));
-
-        if (!reducedMotion.matches) {
-          const x1 = Math.sin(globalP * Math.PI * 2.2) * 10;
-          const y1 = Math.cos(globalP * Math.PI * 1.6) * 8;
-          const x2 = Math.cos(globalP * Math.PI * 2.0) * -11;
-          const y2 = Math.sin(globalP * Math.PI * 1.8) * 9;
-          const x3 = Math.sin(globalP * Math.PI * 2.6 + 1.1) * 9;
-          const y3 = Math.cos(globalP * Math.PI * 2.1) * -7;
-          targetStyle.setProperty("--amb-x1", `${x1.toFixed(2)}vw`);
-          targetStyle.setProperty("--amb-y1", `${y1.toFixed(2)}vh`);
-          targetStyle.setProperty("--amb-x2", `${x2.toFixed(2)}vw`);
-          targetStyle.setProperty("--amb-y2", `${y2.toFixed(2)}vh`);
-          targetStyle.setProperty("--amb-x3", `${x3.toFixed(2)}vw`);
-          targetStyle.setProperty("--amb-y3", `${y3.toFixed(2)}vh`);
-        }
-
-        ambientDarkMix = lerp(a.dark, b.dark, t);
       }
+      warmOp = lerp(a.warm, b.warm, t);
+      duskOp = lerp(a.dusk, b.dusk, t);
+      ambientDarkMix = lerp(a.dark, b.dark, t);
+    }
+
+    if (warmLayer && Math.abs(warmOp - lastWarmOp) >= 0.004) {
+      lastWarmOp = warmOp;
+      warmLayer.style.opacity = warmOp.toFixed(3);
+    }
+    if (duskLayer && Math.abs(duskOp - lastDuskOp) >= 0.004) {
+      lastDuskOp = duskOp;
+      duskLayer.style.opacity = duskOp.toFixed(3);
     }
 
     let overDark = ambientDarkMix >= 0.48;
-    if (!overDark) {
-      for (let i = 0; i < darkSections.length; i++) {
-        const rect = darkSections[i].getBoundingClientRect();
-        if (rect.height <= 0) continue;
-        if (rect.top <= 68 && rect.bottom >= 44) {
+    if (!overDark && cachedDarkRanges.length) {
+      const navTopY = sy + 68;
+      const navBotY = sy + 44;
+      for (let i = 0; i < cachedDarkRanges.length; i++) {
+        if (cachedDarkRanges[i].top <= navTopY && cachedDarkRanges[i].bottom >= navBotY) {
           overDark = true;
           break;
         }
       }
     }
-    document.body.classList.toggle("is-on-dark", overDark);
-    if (lastDarkCanvas !== overDark) {
-      lastDarkCanvas = overDark;
-      document.documentElement.classList.toggle("is-dark-canvas", overDark);
-    }
 
-    /* Sync mobile browser chrome theme-color with live ambient tone */
-    if (themeColorMeta) {
-      const darkChrome = overDark || (navMode === "hero" && !document.body.classList.contains("is-scrolled"));
-      const targetColor = darkChrome ? "#161412" : "#F6F2EB";
-      if (themeColorMeta.getAttribute("content") !== targetColor) {
-        themeColorMeta.setAttribute("content", targetColor);
+    const darkChrome = overDark || (navMode === "hero" && !isScrolledHero);
+    if (lastDarkCanvas !== darkChrome) {
+      lastDarkCanvas = darkChrome;
+      document.documentElement.classList.toggle("is-dark-canvas", darkChrome);
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", darkChrome ? "#161412" : "#F6F2EB");
       }
     }
+    document.body.classList.toggle("is-on-dark", overDark);
 
-    /* Mobile Thumb-Zone Dock Visibility */
+    /* Mobile Thumb-Zone Dock Visibility (zero layout reads) */
     if (mobileDock) {
-      const pastTop = navMode === "hero"
-        ? sy > (heroEl ? heroEl.offsetHeight * 0.65 : 420)
-        : sy > 200;
-      const closingVisible = closingCtaEl ? closingCtaEl.getBoundingClientRect().top < vh - 90 : false;
-      const footerVisible = footerEl ? footerEl.getBoundingClientRect().top < vh - 40 : false;
-      const formVisible = quoteFormEl
-        ? quoteFormEl.getBoundingClientRect().top < vh - 80 && quoteFormEl.getBoundingClientRect().bottom > 80
-        : false;
+      const pastTop = navMode === "hero" ? sy > cachedHeroH * 0.65 : sy > 200;
+      const closingVisible = (cachedClosingTop - sy) < vh - 90;
+      const footerVisible = (cachedFooterTop - sy) < vh - 40;
+      const formVisible = (cachedFormTop - sy) < vh - 80 && (cachedFormBottom - sy) > 80;
       const showDock = pastTop && !closingVisible && !footerVisible && !formVisible && !document.body.classList.contains("is-locked");
-      mobileDock.classList.toggle("is-visible", showDock);
+      if (lastDockVisible !== showDock) {
+        lastDockVisible = showDock;
+        mobileDock.classList.toggle("is-visible", showDock);
+      }
     }
   }
 
@@ -196,9 +195,23 @@
     }
   }
 
+  let resizeTimer = null;
+  function scheduleGeometryRefresh() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      cacheGeometry();
+      syncEnvironment();
+    }, 80);
+  }
+
+  cacheGeometry();
   syncEnvironment();
   window.addEventListener("scroll", requestEnvSync, { passive: true });
-  window.addEventListener("resize", requestEnvSync, { passive: true });
+  window.addEventListener("resize", scheduleGeometryRefresh, { passive: true });
+  window.addEventListener("load", () => {
+    cacheGeometry();
+    syncEnvironment();
+  }, { once: true });
 
   /* ========================================================================
      2. SERVICES ARCHITECTURAL DROPDOWN (Hover + Click + Keyboard)
@@ -272,22 +285,24 @@
     if (menuIconClose) menuIconClose.toggleAttribute("hidden", !open);
   }
 
-  function openMenu() {
+  function openMenu(fromKeyboard) {
     if (!menuOverlay || menuOpen) return;
     menuOpen = true;
     lastFocused = document.activeElement;
-    menuOverlay.classList.add("is-open");
-    menuOverlay.setAttribute("aria-hidden", "false");
     menuOverlay.inert = false;
+    menuOverlay.setAttribute("aria-hidden", "false");
+    menuOverlay.classList.add("is-open");
     if (menuBackdrop) menuBackdrop.classList.add("is-open");
     document.body.classList.add("is-locked");
     syncMenuToggleUi(true);
     requestEnvSync();
-    const firstLink = menuOverlay.querySelector("a");
-    if (firstLink) firstLink.focus({ preventScroll: true });
+    if (fromKeyboard) {
+      const firstLink = menuOverlay.querySelector("a");
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    }
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus) {
     if (!menuOverlay || !menuOpen) return;
     menuOpen = false;
     menuOverlay.classList.remove("is-open");
@@ -297,48 +312,42 @@
     document.body.classList.remove("is-locked");
     syncMenuToggleUi(false);
     requestEnvSync();
-    if (lastFocused && typeof lastFocused.focus === "function") {
+    if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus({ preventScroll: true });
     }
   }
 
   if (menuOverlay && menuOpenBtn) {
     menuOverlay.inert = true;
-    menuOpenBtn.addEventListener("click", () => {
-      if (menuOpen) closeMenu();
-      else openMenu();
+    menuOpenBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const fromKey = e.detail === 0;
+      if (menuOpen) closeMenu(fromKey);
+      else openMenu(fromKey);
     });
-    if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
-    menuOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+    if (menuBackdrop) menuBackdrop.addEventListener("click", () => closeMenu(false));
+    menuOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => closeMenu(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && menuOpen) closeMenu();
+      if (e.key === "Escape" && menuOpen) closeMenu(true);
     });
     window.addEventListener("resize", () => {
-      if (menuOpen && window.innerWidth >= 1024) closeMenu();
+      if (menuOpen && window.innerWidth >= 1024) closeMenu(false);
     }, { passive: true });
   }
 
   /* ========================================================================
-     4. ACT I — FULL-VIEWPORT HERO VIDEO CONTROLLER (Autoplay + Pause Toggle)
+     4. ACT I — FULL-VIEWPORT HERO VIDEO CONTROLLER (iOS Safari Reliable Autoplay)
      ======================================================================== */
   if (heroEl) {
     const heroVideo = heroEl.querySelector("[data-hero-video]");
     const videoToggle = heroEl.querySelector("[data-video-toggle]");
 
     if (heroVideo) {
+      let userPaused = false;
       const mobilePoster = heroVideo.getAttribute("data-poster-mobile");
       const desktopPoster = heroVideo.getAttribute("data-poster-desktop");
-      const chosenPoster = window.innerWidth < 768 ? mobilePoster : desktopPoster;
+      const chosenPoster = window.innerWidth < 1024 ? mobilePoster : desktopPoster;
       if (chosenPoster) heroVideo.setAttribute("poster", chosenPoster);
-
-      const ensureVideoSrc = () => {
-        if (!heroVideo.getAttribute("src")) {
-          const src = window.innerWidth >= 768
-            ? heroVideo.getAttribute("data-src-desktop")
-            : heroVideo.getAttribute("data-src-mobile");
-          if (src) heroVideo.setAttribute("src", src);
-        }
-      };
 
       const markPlaying = () => {
         if (!heroVideo.paused && heroVideo.readyState >= 2) {
@@ -356,39 +365,56 @@
         if (playIcon) playIcon.toggleAttribute("hidden", !isPaused);
       };
 
-      if (reducedMotion.matches) {
-        heroVideo.pause();
-        syncToggleUi(true);
-      } else {
-        ensureVideoSrc();
+      const attemptAutoplay = () => {
+        if (userPaused || reducedMotion.matches) return;
         heroVideo.muted = true;
         heroVideo.defaultMuted = true;
         heroVideo.playsInline = true;
-        heroVideo.addEventListener("playing", markPlaying, { once: true });
-        heroVideo.addEventListener("timeupdate", markPlaying, { once: true });
-        const playAttempt = heroVideo.play();
-        if (playAttempt && typeof playAttempt.then === "function") {
-          playAttempt.then(() => {
+        if (!heroVideo.paused && heroVideo.readyState >= 2) {
+          markPlaying();
+          syncToggleUi(false);
+          return;
+        }
+        const p = heroVideo.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
             markPlaying();
             syncToggleUi(false);
           }).catch(() => {
             syncToggleUi(true);
           });
         }
+      };
+
+      if (reducedMotion.matches) {
+        heroVideo.pause();
+        syncToggleUi(true);
+      } else {
+        heroVideo.addEventListener("playing", markPlaying);
+        heroVideo.addEventListener("timeupdate", markPlaying, { once: true });
+        heroVideo.addEventListener("loadeddata", attemptAutoplay);
+        heroVideo.addEventListener("canplay", attemptAutoplay);
+        attemptAutoplay();
+
+        /* Recover autoplay cleanly if iOS Low Power Mode defers until first touch/scroll */
+        const wakeOnGesture = () => {
+          if (userPaused || !heroVideo.paused) return;
+          attemptAutoplay();
+        };
+        window.addEventListener("touchstart", wakeOnGesture, { passive: true, once: true });
+        window.addEventListener("pointerdown", wakeOnGesture, { passive: true, once: true });
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && !userPaused && heroVideo.paused) attemptAutoplay();
+        });
       }
 
       if (videoToggle) {
         videoToggle.addEventListener("click", () => {
           if (heroVideo.paused) {
-            ensureVideoSrc();
-            const p = heroVideo.play();
-            if (p && typeof p.then === "function") {
-              p.then(() => {
-                heroVideo.classList.add("is-playing");
-                syncToggleUi(false);
-              }).catch(() => {});
-            }
+            userPaused = false;
+            attemptAutoplay();
           } else {
+            userPaused = true;
             heroVideo.pause();
             syncToggleUi(true);
           }
@@ -531,17 +557,94 @@
   });
 
   /* ========================================================================
-     6. SERVICES JUMP RAIL + MOBILE 3D TAP-TO-FLIP SHOWCASE STAGE
+     6. DEDICATED MULTI-PHOTO SERVICE SHOWCASE (Desktop Spotlight + Mobile 3D Flip)
      ======================================================================== */
   const serviceChips = Array.from(document.querySelectorAll("[data-service-chip]"));
+  const spotlightStage = document.querySelector("[data-service-spotlight]");
   const flipStage = document.querySelector("[data-service-flip-stage]");
-  if (serviceChips.length) {
+  if (serviceChips.length && (spotlightStage || flipStage)) {
     const targets = serviceChips
       .map((chip) => ({
         chip,
         el: document.querySelector(chip.getAttribute("href")),
       }))
       .filter((t) => t.el);
+
+    let catalogPhotos = {};
+    const catalogScript = document.getElementById("serviceCatalogData");
+    if (catalogScript) {
+      try {
+        catalogPhotos = JSON.parse(catalogScript.textContent || "{}");
+      } catch (_) {
+        catalogPhotos = {};
+      }
+    }
+
+    const serviceData = targets.map(({ el }) => {
+      const img = el.querySelector(".service-feature__media img");
+      const kicker = el.querySelector(".service-feature__body .kicker");
+      const title = el.querySelector(".service-feature__title");
+      const desc = el.querySelector(".service-feature__desc");
+      const tags = Array.from(el.querySelectorAll(".service-feature__tags li")).map((li) => li.textContent.trim());
+      const links = Array.from(el.querySelectorAll(".service-feature__foot a"));
+      const fallbackPhoto = {
+        src: img ? img.getAttribute("src") : "",
+        thumb: img ? img.getAttribute("src") : "",
+        title: title ? title.textContent.trim() : "",
+        desc: img ? img.getAttribute("alt") : "",
+        pos: img && img.style.objectPosition ? img.style.objectPosition : "center center",
+      };
+      const photos = Array.isArray(catalogPhotos[el.id]) && catalogPhotos[el.id].length
+        ? catalogPhotos[el.id]
+        : [fallbackPhoto];
+      return {
+        id: el.id,
+        kicker: kicker ? kicker.textContent.trim() : "",
+        title: title ? title.textContent.trim() : "",
+        desc: desc ? desc.textContent.trim() : "",
+        tags,
+        photos,
+        inquireHref: links[0] ? links[0].getAttribute("href") : "contact.html",
+        inquireText: links[0] ? links[0].textContent.trim() : "Request a Quote",
+        photosHref: links[1] ? links[1].getAttribute("href") : "gallery.html",
+        photosText: links[1] ? links[1].textContent.trim() : "See Photos",
+      };
+    });
+
+    const spotLeadTrigger = spotlightStage ? spotlightStage.querySelector("[data-spot-lead-trigger]") : null;
+    const spotImg = spotlightStage ? spotlightStage.querySelector("[data-spot-img]") : null;
+    const spotKicker = spotlightStage ? spotlightStage.querySelector("[data-spot-kicker]") : null;
+    const spotTitle = spotlightStage ? spotlightStage.querySelector("[data-spot-title]") : null;
+    const spotDesc = spotlightStage ? spotlightStage.querySelector("[data-spot-desc]") : null;
+    const spotTags = spotlightStage ? spotlightStage.querySelector("[data-spot-tags]") : null;
+    const spotInquire = spotlightStage ? spotlightStage.querySelector("[data-spot-inquire]") : null;
+    const spotGalleryHead = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-heading]") : null;
+    const spotGallery = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery]") : null;
+    const spotPrev = spotlightStage ? spotlightStage.querySelector("[data-spot-prev]") : null;
+    const spotNext = spotlightStage ? spotlightStage.querySelector("[data-spot-next]") : null;
+
+    const flipCard = flipStage ? flipStage.querySelector("[data-service-flip]") : null;
+    const flipFront = flipStage ? flipStage.querySelector(".service-flip__front") : null;
+    const flipBack = flipStage ? flipStage.querySelector(".service-flip__back") : null;
+    const flipImg = flipStage ? flipStage.querySelector("[data-flip-img]") : null;
+    const flipNum = flipStage ? flipStage.querySelector("[data-flip-num]") : null;
+    const flipKicker = flipStage ? flipStage.querySelector("[data-flip-kicker]") : null;
+    const flipTitle = flipStage ? flipStage.querySelector("[data-flip-title]") : null;
+    const flipPhotoTitle = flipStage ? flipStage.querySelector("[data-flip-photo-title]") : null;
+    const flipBackKicker = flipStage ? flipStage.querySelector("[data-flip-back-kicker]") : null;
+    const flipBackTitle = flipStage ? flipStage.querySelector("[data-flip-back-title]") : null;
+    const flipDesc = flipStage ? flipStage.querySelector("[data-flip-desc]") : null;
+    const flipTags = flipStage ? flipStage.querySelector("[data-flip-tags]") : null;
+    const flipInquire = flipStage ? flipStage.querySelector("[data-flip-inquire]") : null;
+    const flipPhotos = flipStage ? flipStage.querySelector("[data-flip-photos]") : null;
+    const flipThumbs = flipStage ? flipStage.querySelector("[data-flip-thumbs]") : null;
+    const flipCounter = flipStage ? flipStage.querySelector("[data-flip-counter]") : null;
+    const flipPrev = flipStage ? flipStage.querySelector("[data-flip-prev]") : null;
+    const flipNext = flipStage ? flipStage.querySelector("[data-flip-next]") : null;
+
+    let activeServiceIdx = 0;
+    let activePhotoIdx = 0;
+    let isCardFlipped = false;
 
     function setActiveChip(href, scrollChipIntoView) {
       serviceChips.forEach((c) => {
@@ -553,49 +656,6 @@
         }
       });
     }
-
-    const flipCard = flipStage ? flipStage.querySelector("[data-service-flip]") : null;
-    const flipFront = flipStage ? flipStage.querySelector(".service-flip__front") : null;
-    const flipBack = flipStage ? flipStage.querySelector(".service-flip__back") : null;
-    const flipImg = flipStage ? flipStage.querySelector("[data-flip-img]") : null;
-    const flipNum = flipStage ? flipStage.querySelector("[data-flip-num]") : null;
-    const flipKicker = flipStage ? flipStage.querySelector("[data-flip-kicker]") : null;
-    const flipTitle = flipStage ? flipStage.querySelector("[data-flip-title]") : null;
-    const flipBackKicker = flipStage ? flipStage.querySelector("[data-flip-back-kicker]") : null;
-    const flipBackTitle = flipStage ? flipStage.querySelector("[data-flip-back-title]") : null;
-    const flipDesc = flipStage ? flipStage.querySelector("[data-flip-desc]") : null;
-    const flipTags = flipStage ? flipStage.querySelector("[data-flip-tags]") : null;
-    const flipInquire = flipStage ? flipStage.querySelector("[data-flip-inquire]") : null;
-    const flipPhotos = flipStage ? flipStage.querySelector("[data-flip-photos]") : null;
-    const flipCounter = flipStage ? flipStage.querySelector("[data-flip-counter]") : null;
-    const flipPrev = flipStage ? flipStage.querySelector("[data-flip-prev]") : null;
-    const flipNext = flipStage ? flipStage.querySelector("[data-flip-next]") : null;
-
-    const serviceData = targets.map(({ el }) => {
-      const img = el.querySelector(".service-feature__media img");
-      const kicker = el.querySelector(".service-feature__body .kicker");
-      const title = el.querySelector(".service-feature__title");
-      const desc = el.querySelector(".service-feature__desc");
-      const tags = Array.from(el.querySelectorAll(".service-feature__tags li")).map((li) => li.textContent.trim());
-      const links = Array.from(el.querySelectorAll(".service-feature__foot a"));
-      return {
-        id: el.id,
-        imgSrc: img ? img.getAttribute("src") : "",
-        imgAlt: img ? img.getAttribute("alt") : "",
-        imgPos: img && img.style.objectPosition ? img.style.objectPosition : "center center",
-        kicker: kicker ? kicker.textContent.trim() : "",
-        title: title ? title.textContent.trim() : "",
-        desc: desc ? desc.textContent.trim() : "",
-        tags,
-        inquireHref: links[0] ? links[0].getAttribute("href") : "contact.html",
-        inquireText: links[0] ? links[0].textContent.trim() : "Request a Quote",
-        photosHref: links[1] ? links[1].getAttribute("href") : "gallery.html",
-        photosText: links[1] ? links[1].textContent.trim() : "See Photos",
-      };
-    });
-
-    let activeServiceIdx = 0;
-    let isCardFlipped = false;
 
     function setCardFlipped(flipped) {
       if (!flipCard) return;
@@ -620,136 +680,279 @@
       }
     }
 
-    function renderServiceFlip(idx, opts) {
-      if (!serviceData.length || !flipStage) return;
-      const options = opts || {};
-      activeServiceIdx = ((idx % serviceData.length) + serviceData.length) % serviceData.length;
+    function renderActiveMobilePhoto(photoIdx) {
       const item = serviceData[activeServiceIdx];
-      const padNum = `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
-
-      setCardFlipped(false);
+      if (!item || !item.photos.length) return;
+      activePhotoIdx = ((photoIdx % item.photos.length) + item.photos.length) % item.photos.length;
+      const ph = item.photos[activePhotoIdx];
       if (flipImg) {
-        flipImg.src = item.imgSrc;
-        flipImg.alt = item.imgAlt;
-        flipImg.style.objectPosition = item.imgPos;
+        flipImg.src = ph.src;
+        flipImg.alt = ph.title || item.title;
+        flipImg.style.objectPosition = ph.pos || "center center";
       }
-      if (flipNum) flipNum.textContent = padNum;
-      if (flipKicker) flipKicker.textContent = item.kicker;
-      if (flipTitle) flipTitle.textContent = item.title;
-      if (flipBackKicker) flipBackKicker.textContent = item.kicker;
-      if (flipBackTitle) flipBackTitle.textContent = item.title;
-      if (flipDesc) flipDesc.textContent = item.desc;
-      if (flipTags) {
-        flipTags.innerHTML = "";
-        item.tags.forEach((tag) => {
-          const li = document.createElement("li");
-          li.textContent = tag;
-          flipTags.appendChild(li);
+      if (flipNum) {
+        flipNum.textContent = item.photos.length > 1
+          ? `Photo ${activePhotoIdx + 1} / ${item.photos.length}`
+          : `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
+      }
+      if (flipPhotoTitle) {
+        flipPhotoTitle.textContent = ph.title || "";
+      }
+      if (flipThumbs) {
+        Array.from(flipThumbs.querySelectorAll(".service-flip__thumb")).forEach((btn, i) => {
+          const on = i === activePhotoIdx;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
       }
-      if (flipInquire) {
-        flipInquire.href = item.inquireHref;
-        flipInquire.textContent = "Request Quote";
-        flipInquire.setAttribute("aria-label", `Request Quote for ${item.title}`);
+    }
+
+    function renderServiceView(idx, opts) {
+      if (!serviceData.length) return;
+      const options = opts || {};
+      activeServiceIdx = ((idx % serviceData.length) + serviceData.length) % serviceData.length;
+      activePhotoIdx = 0;
+      const item = serviceData[activeServiceIdx];
+      const lead = item.photos[0];
+      const padNum = `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
+
+      /* 1. Desktop Focused Service Spotlight + Multi-Photo Project Gallery */
+      if (spotlightStage && lead) {
+        if (spotImg) {
+          spotImg.src = lead.src;
+          spotImg.alt = lead.title || item.title;
+          spotImg.style.objectPosition = lead.pos || "center center";
+        }
+        if (spotLeadTrigger) {
+          spotLeadTrigger.setAttribute("aria-label", `Inspect ${lead.title || item.title} full-screen`);
+        }
+        if (spotKicker) spotKicker.textContent = item.kicker;
+        if (spotTitle) spotTitle.textContent = item.title;
+        if (spotDesc) spotDesc.textContent = item.desc;
+        if (spotTags) {
+          spotTags.innerHTML = "";
+          item.tags.forEach((tag) => {
+            const li = document.createElement("li");
+            li.textContent = tag;
+            spotTags.appendChild(li);
+          });
+        }
+        if (spotInquire) {
+          spotInquire.href = item.inquireHref;
+          spotInquire.textContent = item.inquireText;
+        }
+        if (spotGalleryHead) {
+          const countLabel = item.photos.length === 1 ? "1 Featured Build" : `${item.photos.length} Completed Builds`;
+          spotGalleryHead.textContent = `${item.title} — ${countLabel}`;
+        }
+        if (spotGallery) {
+          spotGallery.classList.toggle("is-pair", item.photos.length === 2);
+          spotGallery.classList.toggle("is-single", item.photos.length === 1);
+          spotGallery.innerHTML = "";
+          item.photos.forEach((ph) => {
+            const fig = document.createElement("figure");
+            fig.className = "service-spotlight__card";
+
+            const btn = document.createElement("button");
+            btn.className = "gallery-card__trigger";
+            btn.type = "button";
+            btn.setAttribute("data-lb-src", ph.src);
+            btn.setAttribute("data-lb-title", ph.title);
+            btn.setAttribute("data-lb-cat", item.title);
+            btn.setAttribute("data-lb-project", item.title);
+            btn.setAttribute("data-lb-desc", ph.desc || item.desc);
+
+            const imgEl = document.createElement("img");
+            imgEl.src = ph.thumb || ph.src;
+            imgEl.alt = ph.title;
+            imgEl.loading = "lazy";
+            if (ph.pos) imgEl.style.objectPosition = ph.pos;
+
+            const zoom = document.createElement("span");
+            zoom.className = "gallery-card__zoom";
+            zoom.setAttribute("aria-hidden", "true");
+            zoom.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>';
+
+            btn.appendChild(imgEl);
+            btn.appendChild(zoom);
+
+            const cap = document.createElement("figcaption");
+            cap.className = "gallery-card__cap";
+            const capTitle = document.createElement("span");
+            capTitle.className = "gallery-card__title";
+            capTitle.textContent = ph.title;
+            const capCat = document.createElement("span");
+            capCat.className = "gallery-card__cat";
+            capCat.textContent = item.title;
+            cap.appendChild(capTitle);
+            cap.appendChild(capCat);
+
+            fig.appendChild(btn);
+            fig.appendChild(cap);
+            spotGallery.appendChild(fig);
+          });
+        }
+        if (spotPrev) {
+          const prevItem = serviceData[(activeServiceIdx - 1 + serviceData.length) % serviceData.length];
+          spotPrev.textContent = `← ${prevItem.title}`;
+        }
+        if (spotNext) {
+          const nextItem = serviceData[(activeServiceIdx + 1) % serviceData.length];
+          spotNext.textContent = `${nextItem.title} →`;
+        }
       }
-      if (flipPhotos) {
-        flipPhotos.href = item.photosHref;
-        flipPhotos.textContent = "See Photos";
-        flipPhotos.setAttribute("aria-label", `See Photos of ${item.title}`);
+
+      /* 2. Mobile Interactive Multi-Photo 3D Flip Stage */
+      if (flipStage) {
+        setCardFlipped(false);
+        if (flipKicker) flipKicker.textContent = item.kicker;
+        if (flipTitle) flipTitle.textContent = item.title;
+        if (flipBackKicker) flipBackKicker.textContent = item.kicker;
+        if (flipBackTitle) flipBackTitle.textContent = item.title;
+        if (flipDesc) flipDesc.textContent = item.desc;
+        if (flipTags) {
+          flipTags.innerHTML = "";
+          item.tags.forEach((tag) => {
+            const li = document.createElement("li");
+            li.textContent = tag;
+            flipTags.appendChild(li);
+          });
+        }
+        if (flipInquire) {
+          flipInquire.href = item.inquireHref;
+          flipInquire.textContent = "Request Quote";
+          flipInquire.setAttribute("aria-label", `Request Quote for ${item.title}`);
+        }
+        if (flipPhotos) {
+          flipPhotos.href = item.photosHref;
+          flipPhotos.textContent = "See Photos";
+          flipPhotos.setAttribute("aria-label", `See Photos of ${item.title}`);
+        }
+        if (flipThumbs) {
+          flipThumbs.innerHTML = "";
+          if (item.photos.length > 1) {
+            flipThumbs.hidden = false;
+            item.photos.forEach((ph, pIdx) => {
+              const tBtn = document.createElement("button");
+              tBtn.type = "button";
+              tBtn.className = "service-flip__thumb" + (pIdx === 0 ? " is-active" : "");
+              tBtn.setAttribute("aria-label", `View photo ${pIdx + 1}: ${ph.title}`);
+              tBtn.setAttribute("aria-pressed", pIdx === 0 ? "true" : "false");
+              const tImg = document.createElement("img");
+              tImg.src = ph.thumb || ph.src;
+              tImg.alt = "";
+              tImg.loading = "lazy";
+              tBtn.appendChild(tImg);
+              tBtn.addEventListener("click", () => {
+                setCardFlipped(false);
+                renderActiveMobilePhoto(pIdx);
+              });
+              flipThumbs.appendChild(tBtn);
+            });
+          } else {
+            flipThumbs.hidden = true;
+          }
+        }
+        renderActiveMobilePhoto(0);
+        if (flipCounter) {
+          flipCounter.textContent = item.photos.length > 1
+            ? `${padNum} · Swipe photos or tap card`
+            : `${padNum} · Tap card for details`;
+        }
       }
-      if (flipCounter) flipCounter.textContent = `${padNum} · Swipe or tap card`;
 
       setActiveChip("#" + item.id, Boolean(options.scrollChip));
       if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", "#" + item.id);
       }
+      if (options.scrollTop && window.scrollY > 220) {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      }
+      scheduleGeometryRefresh();
     }
 
-    if (flipStage && serviceData.length) {
+    if (serviceData.length) {
       const hashId = (window.location.hash || "").replace(/^#/, "");
       const initIdx = hashId ? serviceData.findIndex((s) => s.id === hashId) : 0;
-      renderServiceFlip(initIdx >= 0 ? initIdx : 0, { scrollChip: initIdx > 0 });
+      renderServiceView(initIdx >= 0 ? initIdx : 0, { scrollChip: initIdx > 0 });
 
-      flipStage.querySelectorAll("[data-flip-toggle]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.preventDefault();
-          setCardFlipped(!isCardFlipped);
+      if (spotLeadTrigger) {
+        spotLeadTrigger.removeAttribute("data-lb-src");
+        spotLeadTrigger.addEventListener("click", () => {
+          const firstCardTrigger = spotGallery ? spotGallery.querySelector("[data-lb-src]") : null;
+          if (firstCardTrigger) firstCardTrigger.click();
         });
-        if (el.getAttribute("role") === "button") {
-          el.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              setCardFlipped(!isCardFlipped);
-            }
+      }
+      if (spotPrev) {
+        spotPrev.addEventListener("click", () => renderServiceView(activeServiceIdx - 1, { scrollChip: true, updateHash: true, scrollTop: true }));
+      }
+      if (spotNext) {
+        spotNext.addEventListener("click", () => renderServiceView(activeServiceIdx + 1, { scrollChip: true, updateHash: true, scrollTop: true }));
+      }
+
+      if (flipStage) {
+        flipStage.querySelectorAll("[data-flip-toggle]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            setCardFlipped(!isCardFlipped);
           });
+          if (el.getAttribute("role") === "button") {
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setCardFlipped(!isCardFlipped);
+              }
+            });
+          }
+        });
+
+        if (flipPrev) {
+          flipPrev.addEventListener("click", () => renderServiceView(activeServiceIdx - 1, { scrollChip: true, updateHash: true }));
         }
+        if (flipNext) {
+          flipNext.addEventListener("click", () => renderServiceView(activeServiceIdx + 1, { scrollChip: true, updateHash: true }));
+        }
+
+        if (flipCard) {
+          let touchX = 0;
+          let touchY = 0;
+          flipCard.addEventListener("touchstart", (e) => {
+            if (e.touches.length) {
+              touchX = e.touches[0].clientX;
+              touchY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+          flipCard.addEventListener("touchend", (e) => {
+            if (!e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            const dy = e.changedTouches[0].clientY - touchY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              const curItem = serviceData[activeServiceIdx];
+              if (curItem && curItem.photos.length > 1 && !isCardFlipped) {
+                renderActiveMobilePhoto(dx < 0 ? activePhotoIdx + 1 : activePhotoIdx - 1);
+              } else {
+                renderServiceView(dx < 0 ? activeServiceIdx + 1 : activeServiceIdx - 1, { scrollChip: true, updateHash: true });
+              }
+            }
+          }, { passive: true });
+        }
+      }
+
+      serviceChips.forEach((chip, idx) => {
+        chip.addEventListener("click", (e) => {
+          e.preventDefault();
+          renderServiceView(idx, { scrollChip: true, updateHash: true });
+        });
       });
 
-      if (flipPrev) {
-        flipPrev.addEventListener("click", () => renderServiceFlip(activeServiceIdx - 1, { scrollChip: true, updateHash: true }));
-      }
-      if (flipNext) {
-        flipNext.addEventListener("click", () => renderServiceFlip(activeServiceIdx + 1, { scrollChip: true, updateHash: true }));
-      }
-
+      /* Handle clicks on Services dropdown or footer #anchor links while already on services.html */
       window.addEventListener("hashchange", () => {
-        if (window.innerWidth > 767) return;
         const nextId = (window.location.hash || "").replace(/^#/, "");
         const nextIdx = serviceData.findIndex((s) => s.id === nextId);
         if (nextIdx >= 0 && nextIdx !== activeServiceIdx) {
-          renderServiceFlip(nextIdx, { scrollChip: true });
+          renderServiceView(nextIdx, { scrollChip: true, scrollTop: true });
         }
       });
-
-      if (flipCard) {
-        let touchX = 0;
-        let touchY = 0;
-        flipCard.addEventListener("touchstart", (e) => {
-          if (e.touches.length) {
-            touchX = e.touches[0].clientX;
-            touchY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-        flipCard.addEventListener("touchend", (e) => {
-          if (!e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - touchX;
-          const dy = e.changedTouches[0].clientY - touchY;
-          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            renderServiceFlip(dx < 0 ? activeServiceIdx + 1 : activeServiceIdx - 1, { scrollChip: true, updateHash: true });
-          }
-        }, { passive: true });
-      }
-    }
-
-    serviceChips.forEach((chip, idx) => {
-      chip.addEventListener("click", (e) => {
-        const href = chip.getAttribute("href");
-        if (flipStage && window.innerWidth <= 767) {
-          e.preventDefault();
-          renderServiceFlip(idx, { scrollChip: true, updateHash: true });
-        } else {
-          setActiveChip(href, false);
-        }
-      });
-    });
-
-    if ("IntersectionObserver" in window && targets.length) {
-      const sio = new IntersectionObserver(
-        (entries) => {
-          if (flipStage && window.innerWidth <= 767) return;
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) setActiveChip("#" + entry.target.id, false);
-          });
-        },
-        { rootMargin: "-20% 0px -60% 0px", threshold: 0.05 }
-      );
-      targets.forEach((t) => sio.observe(t.el));
-      window.addEventListener("scroll", () => {
-        if (flipStage && window.innerWidth <= 767) return;
-        if ((window.scrollY || 0) < 160 && targets[0]) {
-          setActiveChip("#" + targets[0].el.id, false);
-        }
-      }, { passive: true });
     }
   }
 
@@ -779,6 +982,7 @@
     if (galleryStatus) {
       galleryStatus.textContent = `Showing ${shown} of ${galleryCards.length} projects`;
     }
+    scheduleGeometryRefresh();
   }
 
   if (filterBtns.length && galleryGrid) {

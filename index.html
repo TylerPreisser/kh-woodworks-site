@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-hero-page is-dark-canvas">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -49,10 +49,10 @@
   </script>
 </head>
 <body data-nav-mode="hero">
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--1"></div>
-    <div class="ambient-orb ambient-orb--2"></div>
-    <div class="ambient-orb ambient-orb--3"></div>
+  <div class="ambient-stage" id="ambientStage" aria-hidden="true">
+    <div class="ambient-layer ambient-layer--plaster"></div>
+    <div class="ambient-layer ambient-layer--warm" data-ambient-warm></div>
+    <div class="ambient-layer ambient-layer--dusk" data-ambient-dusk></div>
   </div>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="nav-veil" aria-hidden="true"></div>
@@ -140,18 +140,19 @@
         <a class="btn btn--dark btn--sm arch-menu__primary" href="contact.html">Request a Quote</a>
         <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504">Call 785-829-0504</a>
       </div>
+      <p class="arch-menu__meta">Catharine &amp; Hays, KS · Mon–Sat 8:00 am – 7:00 pm</p>
     </div>
   </div>
 
   <main id="main">
     <!-- ===================================================================
-         ACT I — FULL-VIEWPORT VIDEO HERO (100dvh, Corner Scroll Arrow)
+         ACT I — FULL-VIEWPORT VIDEO HERO (Edge-to-Edge iOS, Corner Scroll Arrow)
          =================================================================== -->
-    <section class="hero" data-hero aria-label="KH Woodworks custom cabinetry and craftsmanship">
+    <section class="hero" data-hero data-ambient="kiln-dusk" aria-label="KH Woodworks custom cabinetry and craftsmanship">
       <div class="hero__stage">
         <img class="hero__fallback" src="assets/hero-poster.webp" srcset="assets/hero-poster-mobile.webp 640w, assets/hero-poster.webp 1280w" sizes="100vw" width="1280" height="720" fetchpriority="high" alt="Custom hardwood cabinetry and millwork handcrafted by KH Woodworks" />
-        <video class="hero__video" data-hero-video autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate" x-webkit-airplay="deny" poster="assets/hero-poster.webp" data-poster-mobile="assets/hero-poster-mobile.webp" data-poster-desktop="assets/hero-poster.webp" data-src-desktop="assets/hero-loop-mobile-1080.mp4" data-src-mobile="assets/hero-loop-720.mp4" aria-hidden="true"></video>
-        <script>(function(){var v=document.currentScript&&document.currentScript.previousElementSibling;if(!v)return;var isWide=window.innerWidth>=768;v.setAttribute("poster",isWide?v.getAttribute("data-poster-desktop"):v.getAttribute("data-poster-mobile"));if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var src=isWide?v.getAttribute("data-src-desktop"):v.getAttribute("data-src-mobile");if(src&&!v.getAttribute("src")){v.src=src;}if(!v.play)return;var r=function(){if(!v.paused&&v.readyState>=2)v.classList.add("is-playing")};v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("autoplay","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.addEventListener("playing",r,{once:true});v.addEventListener("timeupdate",r,{once:true});var p=v.play();if(p&&p.then)p.then(r).catch(function(){});})();</script>
+        <video class="hero__video" data-hero-video src="assets/hero-loop-720.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate" x-webkit-airplay="deny" poster="assets/hero-poster-mobile.webp" data-poster-mobile="assets/hero-poster-mobile.webp" data-poster-desktop="assets/hero-poster.webp" data-src-desktop="assets/hero-loop-mobile-1080.mp4" data-src-mobile="assets/hero-loop-720.mp4" aria-hidden="true"></video>
+        <script>(function(){var v=document.currentScript&&document.currentScript.previousElementSibling;if(!v)return;var isDesk=window.innerWidth>=1024;if(isDesk){v.setAttribute("poster",v.getAttribute("data-poster-desktop"));}if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return;}v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");if(isDesk){var hd=v.getAttribute("data-src-desktop");if(hd){v.src=hd;v.load();}}var show=function(){if(!v.paused&&v.readyState>=2)v.classList.add("is-playing");};v.addEventListener("playing",show);v.addEventListener("timeupdate",show,{once:true});v.addEventListener("canplay",function(){if(v.paused){var p=v.play();if(p&&p.then)p.then(show).catch(function(){});}});var p=v.play();if(p&&p.then)p.then(show).catch(function(){});})();</script>
       </div>
 
       <div class="hero__scrim" aria-hidden="true"></div>
@@ -204,7 +205,7 @@
           </div>
           <div class="manifesto__copy">
             <p class="manifesto__lead">
-              We work directly with you to design and build completely custom cabinetry, millwork, and furniture<span class="desktop-only"> — bringing your kitchen, home, or workspace to life across Hays, Ellis County, Salina, Great Bend, and WaKeeney</span>.
+              We work directly with you to design and build completely custom cabinetry, millwork, and furniture<span class="desktop-only"> — built for homes and commercial spaces across Hays, Ellis County, Salina, Great Bend, and WaKeeney</span>.
             </p>
           </div>
         </div>
@@ -407,7 +408,7 @@
             </div>
             <div class="offering-card__body">
               <h3 class="offering-card__title">Built-In Furniture</h3>
-              <p class="offering-card__desc">From library shelving and hidden pantries to window seats and entertainment centers — bringing your ideas to life.</p>
+              <p class="offering-card__desc">Library shelving, hidden pantries, roll-out storage, window seats, and entertainment centers built around your layout.</p>
               <span class="offering-card__link">Explore built-ins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
@@ -451,7 +452,7 @@
           <a class="offering-card" href="services.html#tables" data-reveal>
             <div class="offering-card__media">
               <span class="offering-card__num tabular-nums">08</span>
-              <img src="assets/showcase/banquette-table-sm.webp" width="540" height="720" loading="lazy" alt="Custom hardwood dining table and built-in banquette bench" style="object-position: center 55%;" />
+              <img src="assets/showcase/banquette-table-sm.webp" width="720" height="540" loading="lazy" alt="Custom hardwood dining table and built-in banquette bench" />
             </div>
             <div class="offering-card__body">
               <h3 class="offering-card__title">Custom Tables</h3>
@@ -481,48 +482,48 @@
           <div class="story-copy" data-reveal>
             <img class="story-copy__logo" src="assets/kh-logo-light-sm.webp" width="420" height="196" loading="lazy" alt="KH Woodworks — Cabinetry, Furniture, Millwork, Est. 2020" />
             <span class="kicker kicker--light">Family Owned Since 2020 · Midwest Kansas</span>
-            <h2 class="story-copy__title" id="story-heading">Built with patience, honesty, and pride.</h2>
+            <h2 class="story-copy__title" id="story-heading">Craftsmanship without shortcuts.</h2>
 
-            <p class="story-lead">
-              In a world built for speed, we still slow down for every joint, profile, and finish. Whether we're crafting a kitchen your family gathers in for decades or woodwork for your business, we build it right the first time — and stand behind our name.
+            <p class="story-lead desktop-only">
+              We slow down for every joint, profile, and finish — building custom kitchens, millwork, and furniture made to last for decades, and standing behind every piece that leaves our shop.
             </p>
 
             <div class="story-tabs" role="tablist" aria-label="Our commitments" data-story-tabs>
               <button class="story-tab is-active" type="button" role="tab" aria-selected="true" data-story-tab="0">01 Quality</button>
               <button class="story-tab" type="button" role="tab" aria-selected="false" data-story-tab="1">02 Custom</button>
-              <button class="story-tab" type="button" role="tab" aria-selected="false" data-story-tab="2">03 Trust</button>
+              <button class="story-tab" type="button" role="tab" aria-selected="false" data-story-tab="2">03 Direct</button>
             </div>
 
             <ul class="story-pillars" data-story-pillars>
               <li class="is-active" data-story-panel="0">
                 <span class="story-pillars__num tabular-nums">01</span>
                 <div>
-                  <h3>Time Over Shortcuts</h3>
-                  <p>We spend the time required for clean fit, lasting durability, and fine finish work — doing it right the first time, and standing behind our work if you ever have a concern.</p>
+                  <h3>Built Right the First Time</h3>
+                  <p>Time spent on tight joinery, clean finishes, and lasting durability — backed directly by our shop if you ever have a concern.</p>
                 </div>
               </li>
               <li data-story-panel="1">
                 <span class="story-pillars__num tabular-nums">02</span>
                 <div>
                   <h3>Shaped Around Your Space</h3>
-                  <p>Bring us your plans or start from your room's dimensions — woods, door profiles, hardware, stains, and paint colors are customized around how you live and work.</p>
+                  <p>Bring your drawings or start from room dimensions — woods, door profiles, hardware, stains, and paint colors tailored to order.</p>
                 </div>
               </li>
               <li data-story-panel="2">
                 <span class="story-pillars__num tabular-nums">03</span>
                 <div>
-                  <h3>Peace of Mind Every Step</h3>
-                  <p>Entrusting a family shop with your home or business is a real investment. We communicate directly with you from first conversation to final install across midwest Kansas.</p>
+                  <h3>Direct Shop Communication</h3>
+                  <p>You work directly with the people building your project, from first measurement through final installation across midwest Kansas.</p>
                 </div>
               </li>
             </ul>
 
             <div class="story-copy__actions">
               <a class="btn btn--light" href="contact.html">
-                <span>Start a Conversation</span>
+                <span>Start a Project</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
-              <a class="btn btn--ghost-light" href="about.html">Read Our Story</a>
+              <a class="btn btn--ghost-light" href="about.html">Our Story</a>
             </div>
           </div>
         </div>
@@ -536,10 +537,10 @@
       <div class="wrap">
         <div class="closing-cta__card" data-reveal>
           <div>
-            <span class="kicker">Please Reach Out</span>
-            <h2 class="closing-cta__title" id="closing-heading">We'd love the opportunity to bring your space to life.</h2>
-            <p class="closing-cta__desc">
-              Whether you have plans in hand or are just beginning to imagine your project, please reach out anytime — we're glad to talk through your ideas.
+            <span class="kicker">Start a Project</span>
+            <h2 class="closing-cta__title" id="closing-heading">Let's plan your space.</h2>
+            <p class="closing-cta__desc desktop-only">
+              Share your drawings, rough dimensions, or early ideas — we'll talk through wood species, finishes, and layout directly with you.
             </p>
             <div class="closing-cta__btns">
               <a class="btn btn--dark" href="contact.html">

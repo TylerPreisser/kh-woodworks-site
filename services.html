@@ -28,10 +28,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 </head>
 <body data-nav-mode="light">
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--1"></div>
-    <div class="ambient-orb ambient-orb--2"></div>
-    <div class="ambient-orb ambient-orb--3"></div>
+  <div class="ambient-stage" id="ambientStage" aria-hidden="true">
+    <div class="ambient-layer ambient-layer--plaster"></div>
+    <div class="ambient-layer ambient-layer--warm" data-ambient-warm></div>
+    <div class="ambient-layer ambient-layer--dusk" data-ambient-dusk></div>
   </div>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="nav-veil" aria-hidden="true"></div>
@@ -117,6 +117,7 @@
         <a class="btn btn--dark btn--sm arch-menu__primary" href="contact.html">Request a Quote</a>
         <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504">Call 785-829-0504</a>
       </div>
+      <p class="arch-menu__meta">Catharine &amp; Hays, KS · Mon–Sat 8:00 am – 7:00 pm</p>
     </div>
   </div>
 
@@ -130,11 +131,11 @@
           </div>
           <div class="page-hero__aside">
             <p class="page-hero__lead">
-              Bring us your custom design, or let us create a unique design using your specific space's dimensions — built for homes and businesses across midwest Kansas.
+              Select a category below to review wood &amp; finish options alongside our completed projects in that category — or view every build together in our full portfolio.
             </p>
             <div class="page-hero__actions">
               <a class="btn btn--dark btn--sm" href="contact.html">Request a Quote</a>
-              <a class="btn btn--outline btn--sm" href="gallery.html">Browse Project Gallery</a>
+              <a class="btn btn--outline btn--sm" href="gallery.html">Full 24-Build Portfolio</a>
             </div>
           </div>
         </div>
@@ -143,7 +144,7 @@
 
     <div class="rail-wrap">
       <div class="wrap">
-        <nav class="rail" aria-label="Jump to service">
+        <nav class="rail" aria-label="Select a service">
           <a class="rail-chip is-active" href="#kitchens" data-service-chip aria-current="location">01 Kitchens</a>
           <a class="rail-chip" href="#millwork" data-service-chip>02 Millwork &amp; Trim</a>
           <a class="rail-chip" href="#vanities" data-service-chip>03 Vanities</a>
@@ -156,8 +157,41 @@
       </div>
     </div>
 
-    <!-- MOBILE INTERACTIVE 3D TAP-TO-FLIP SERVICE STAGE (Populated cleanly from real service articles below) -->
-    <section class="service-flip-stage" data-service-flip-stage data-ambient="gallery-light" aria-label="Interactive service card">
+    <!-- DESKTOP FOCUSED SERVICE SHOWCASE (Displays selected service + ALL real builds for that category) -->
+    <section class="service-spotlight" data-service-spotlight data-ambient="gallery-light" aria-label="Selected service showcase">
+      <div class="wrap">
+        <div class="service-spotlight__hero">
+          <button class="service-spotlight__media" type="button" data-spot-lead-trigger data-lb-src="assets/showcase/green-island-kitchen.webp" data-lb-title="Custom Painted Island Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home." aria-label="Inspect full-screen photo">
+            <img data-spot-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
+            <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+          </button>
+          <div class="service-spotlight__body">
+            <span class="kicker" data-spot-kicker>01 / 08 · Kitchens</span>
+            <h2 class="service-spotlight__title" data-spot-title>Kitchen Cabinets</h2>
+            <p class="service-spotlight__desc" data-spot-desc></p>
+            <ul class="service-feature__tags" data-spot-tags></ul>
+            <div class="service-feature__foot">
+              <a class="btn btn--dark btn--sm" data-spot-inquire href="contact.html?project=Kitchen%20Cabinets">Inquire About Kitchens</a>
+              <a class="btn btn--outline btn--sm" href="gallery.html">View All 24 Builds</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-spotlight__gallery-head">
+          <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading>Completed Kitchen Cabinets Builds</h3>
+          <span class="service-spotlight__gallery-note">Select any photo to inspect full-screen</span>
+        </div>
+        <div class="service-spotlight__grid" data-spot-gallery></div>
+
+        <div class="service-spotlight__pager">
+          <button class="btn btn--outline btn--sm" type="button" data-spot-prev>← Previous Service</button>
+          <button class="btn btn--outline btn--sm" type="button" data-spot-next>Next Service →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE INTERACTIVE MULTI-PHOTO 3D TAP-TO-FLIP SERVICE STAGE -->
+    <section class="service-flip-stage" data-service-flip-stage data-ambient="gallery-light" aria-label="Interactive service showcase">
       <div class="wrap">
         <div class="service-flip" data-service-flip>
           <div class="service-flip__inner">
@@ -165,7 +199,7 @@
               <img class="service-flip__img" data-flip-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
               <div class="service-flip__scrim" aria-hidden="true"></div>
               <div class="service-flip__front-top">
-                <span class="service-flip__badge tabular-nums" data-flip-num>01 / 08</span>
+                <span class="service-flip__badge tabular-nums" data-flip-num>Photo 1 / 8</span>
                 <span class="service-flip__hint-pill">
                   <span>Tap for details</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
@@ -174,6 +208,7 @@
               <div class="service-flip__front-body">
                 <span class="service-flip__kicker" data-flip-kicker>01 / 08 · Kitchens</span>
                 <h2 class="service-flip__title" data-flip-title>Kitchen Cabinets</h2>
+                <span class="service-flip__photo-cap" data-flip-photo-title>Custom Painted Island Kitchen</span>
               </div>
             </div>
 
@@ -189,18 +224,20 @@
               <p class="service-flip__back-desc" data-flip-desc></p>
               <ul class="service-feature__tags service-flip__tags" data-flip-tags></ul>
               <div class="service-flip__actions">
-                <a class="btn btn--dark btn--sm" data-flip-inquire href="contact.html?project=Kitchen%20Cabinets">Inquire About Kitchens</a>
-                <a class="btn btn--outline btn--sm" data-flip-photos href="gallery.html?cat=kitchens">See Kitchen Photos</a>
+                <a class="btn btn--dark btn--sm" data-flip-inquire href="contact.html?project=Kitchen%20Cabinets">Request Quote</a>
+                <a class="btn btn--outline btn--sm" data-flip-photos href="gallery.html?cat=kitchens">See Photos</a>
               </div>
             </div>
           </div>
         </div>
 
+        <div class="service-flip__thumbs" data-flip-thumbs role="group" aria-label="Completed project photos for this service"></div>
+
         <div class="service-flip__controls">
           <button class="service-flip__nav" type="button" data-flip-prev aria-label="Previous service">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           </button>
-          <span class="service-flip__meta tabular-nums" data-flip-counter>01 / 08 · Swipe or tap card</span>
+          <span class="service-flip__meta tabular-nums" data-flip-counter>01 / 08 · Swipe photos or tap card</span>
           <button class="service-flip__nav" type="button" data-flip-next aria-label="Next service">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
           </button>
@@ -283,7 +320,7 @@
           <span class="kicker">04 / 08 · Built-Ins</span>
           <h2 class="service-feature__title">Built-In Furniture</h2>
           <p class="service-feature__desc">
-            We offer a wide variety of built-in furniture — from library shelving, hidden pantries, and roll-out storage to window seating and entertainment centers. Share your vision and we can bring your ideas to life.
+            We offer a wide variety of built-in furniture — from library shelving, hidden pantries, and roll-out storage to window seating and entertainment centers — designed and built around your room's exact footprint.
           </p>
           <ul class="service-feature__tags">
             <li>Library Shelving &amp; Bookcases</li>
@@ -390,9 +427,9 @@
       <div class="wrap">
         <div class="closing-cta__card" data-reveal>
           <div>
-            <span class="kicker">Please Reach Out</span>
-            <h2 class="closing-cta__title" id="svc-cta">We'd love the opportunity to bring your space to life.</h2>
-            <p class="closing-cta__desc">Every project begins with an easy conversation about your room, ideas, and options. Please reach out anytime — call, text, or send us a note.</p>
+            <span class="kicker">Start a Project</span>
+            <h2 class="closing-cta__title" id="svc-cta">Let's plan your space.</h2>
+            <p class="closing-cta__desc desktop-only">Every project begins with a straightforward conversation about your room, dimensions, and finish options — call, text, or send us a note directly.</p>
             <div class="closing-cta__btns">
               <a class="btn btn--dark" href="contact.html">Request a Quote</a>
               <a class="btn btn--outline" href="tel:7858290504">Call or Text 785-829-0504</a>
@@ -470,6 +507,87 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </a>
   </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox__top">
+      <span class="lightbox__counter tabular-nums" data-lb-counter>01 / 08</span>
+      <div class="lightbox__top-actions">
+        <button class="lightbox__top-nav" type="button" data-lb-prev aria-label="Previous photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button class="lightbox__top-nav" type="button" data-lb-next aria-label="Next photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+        <button class="lightbox__close" type="button" data-lb-close aria-label="Close photo viewer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox__stage">
+      <button class="lightbox__nav" type="button" data-lb-prev aria-label="Previous photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <img class="lightbox__img" data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+      <button class="lightbox__nav" type="button" data-lb-next aria-label="Next photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+    <div class="lightbox__bar">
+      <div>
+        <span class="lightbox__cat" data-lb-cat></span>
+        <h3 class="lightbox__title" id="lbTitle" data-lb-title></h3>
+        <p class="lightbox__desc" data-lb-desc></p>
+      </div>
+      <a class="btn btn--light btn--sm" data-lb-cta href="contact.html">Inquire About Similar</a>
+    </div>
+  </div>
+
+  <script id="serviceCatalogData" type="application/json">
+  {
+    "kitchens": [
+      {"src":"assets/showcase/green-island-kitchen.webp","thumb":"assets/showcase/green-island-kitchen-sm.webp","title":"Custom Painted Island Kitchen","desc":"Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.","pos":"center 55%"},
+      {"src":"assets/showcase/warm-oak-kitchen.webp","thumb":"assets/showcase/warm-oak-kitchen-sm.webp","title":"Warm White-Oak Kitchen","desc":"Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.","pos":"center center"},
+      {"src":"assets/showcase/hickory-black-island.webp","thumb":"assets/showcase/hickory-black-island-sm.webp","title":"Knotty Hickory & Black Island","desc":"Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.","pos":"center 42%"},
+      {"src":"assets/showcase/walnut-bar-pantry.webp","thumb":"assets/showcase/walnut-bar-pantry-sm.webp","title":"Stained Bar & Pantry Wall","desc":"Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.","pos":"center 48%"},
+      {"src":"assets/showcase/farmhouse-kitchen.webp","thumb":"assets/showcase/farmhouse-kitchen-sm.webp","title":"Warm Farmhouse Kitchen","desc":"Custom stained hardwood kitchen cabinets paired with floating open wood shelving.","pos":"center center"},
+      {"src":"assets/showcase/wood-kitchen.webp","thumb":"assets/showcase/wood-kitchen-sm.webp","title":"Natural Hardwood Kitchen","desc":"Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.","pos":"center center"},
+      {"src":"assets/showcase/espresso-kitchen.webp","thumb":"assets/showcase/espresso-kitchen-sm.webp","title":"Espresso Custom Kitchen","desc":"Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.","pos":"center center"},
+      {"src":"assets/showcase/oak-range-hood.webp","thumb":"assets/showcase/oak-range-hood-sm.webp","title":"Custom Wood Range Hood","desc":"Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.","pos":"center center"}
+    ],
+    "millwork": [
+      {"src":"assets/showcase/millwork-trim.webp","thumb":"assets/showcase/millwork-trim-sm.webp","title":"Mitered Architectural Baseboard & Trim","desc":"Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.","pos":"center center"},
+      {"src":"assets/showcase/window-builtins.webp","thumb":"assets/showcase/window-builtins-sm.webp","title":"Custom Architectural Window & Hearth Casing","desc":"Symmetrical custom hardwood surround, trim profiles, and cabinetry flanking the living room hearth.","pos":"center center"}
+    ],
+    "vanities": [
+      {"src":"assets/showcase/honey-oak-vanity.webp","thumb":"assets/showcase/honey-oak-vanity-sm.webp","title":"Honey Oak Bathroom Vanity","desc":"Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.","pos":"center center"},
+      {"src":"assets/showcase/dark-bath-vanity.webp","thumb":"assets/showcase/dark-bath-vanity-sm.webp","title":"Dark-Stained Double Vanity","desc":"Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.","pos":"center 62%"}
+    ],
+    "built-ins": [
+      {"src":"assets/showcase/window-builtins.webp","thumb":"assets/showcase/window-builtins-sm.webp","title":"Symmetrical Hearth & Window Built-Ins","desc":"Custom white-oak living room built-ins flanking the fireplace hearth and windows.","pos":"center center"},
+      {"src":"assets/showcase/hidden-pantry.webp","thumb":"assets/showcase/hidden-pantry-sm.webp","title":"Concealed Walk-In Pantry Entry","desc":"Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.","pos":"center center"},
+      {"src":"assets/showcase/pantry-pullout.webp","thumb":"assets/showcase/pantry-pullout-sm.webp","title":"Pantry Roll-Out Wood Trays","desc":"Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.","pos":"center center"},
+      {"src":"assets/showcase/drawer-storage.webp","thumb":"assets/showcase/drawer-storage-sm.webp","title":"Two-Tier Divided Base Pull-Out","desc":"Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.","pos":"center center"},
+      {"src":"assets/showcase/spice-pullout.webp","thumb":"assets/showcase/spice-pullout-sm.webp","title":"Pull-Out Spice Organizer","desc":"Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.","pos":"center center"},
+      {"src":"assets/showcase/sink-pullout.webp","thumb":"assets/showcase/sink-pullout-sm.webp","title":"Integrated Pull-Out Waste Cabinet","desc":"Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.","pos":"center center"}
+    ],
+    "laundry": [
+      {"src":"assets/showcase/laundry-mudroom.webp","thumb":"assets/showcase/laundry-mudroom-sm.webp","title":"Custom Laundry & Utility Cabinetry","desc":"Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.","pos":"center 45%"}
+    ],
+    "mantels": [
+      {"src":"assets/showcase/fireplace-mantel-white.webp","thumb":"assets/showcase/fireplace-mantel-white-sm.webp","title":"Stepped-Crown Painted Mantel","desc":"White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.","pos":"center center"},
+      {"src":"assets/showcase/oak-mantel-closeup.webp","thumb":"assets/showcase/oak-mantel-closeup-sm.webp","title":"Natural Oak Fireplace Surround","desc":"Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.","pos":"center center"}
+    ],
+    "commercial": [
+      {"src":"assets/showcase/commercial-reception.webp","thumb":"assets/showcase/commercial-reception-sm.webp","title":"Two-Tier Commercial Reception Desk","desc":"Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.","pos":"center center"},
+      {"src":"assets/showcase/live-edge-river-table.webp","thumb":"assets/showcase/live-edge-river-table-sm.webp","title":"Custom Conference & Boardroom Table","desc":"Live-edge black walnut and dark epoxy slab conference table handcrafted for commercial spaces.","pos":"center center"}
+    ],
+    "tables": [
+      {"src":"assets/showcase/live-edge-river-table.webp","thumb":"assets/showcase/live-edge-river-table-sm.webp","title":"Live-Edge Walnut River Table","desc":"Three-slab black walnut dining and conference table joined with twin dark epoxy rivers on a steel base.","pos":"center center"},
+      {"src":"assets/showcase/banquette-table.webp","thumb":"assets/showcase/banquette-table-sm.webp","title":"Custom X-Base Table & Built-In Banquette","desc":"Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.","pos":"center center"},
+      {"src":"assets/showcase/craftsman-slab.webp","thumb":"assets/showcase/craftsman-slab-sm.webp","title":"Hand-Shaped Live-Edge Hardwood Slab","desc":"Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.","pos":"center 22%"}
+    ]
+  }
+  </script>
 
   <script src="assets/app.js" defer></script>
 </body>

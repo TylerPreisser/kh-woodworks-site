@@ -22,6 +22,7 @@ ci_steps() {
   run no-theme-toggle-adr0001 . bash -c '! grep -rnE "nav__theme-toggle|kh-theme|data-theme" index.html services.html gallery.html about.html contact.html assets/styles.css assets/app.js'
   run no-duffer-clone-adr0002 . bash -c '! grep -rinE "#1b4332|Barlow Condensed|Manrope" index.html services.html gallery.html about.html contact.html assets/styles.css assets/app.js'
   run no-fake-quotes-adr0002 . bash -c '! grep -rinE "<blockquote|&ldquo;|&rdquo;" index.html services.html gallery.html about.html contact.html'
+  run no-banned-tone-v4 . bash -c '! grep -rinE "built with pride|patience, honesty, and pride" index.html services.html gallery.html about.html contact.html'
   run no-legacy-gh-pages-urls . bash -c '! grep -rn "tylerpreisser\.github\.io" index.html services.html gallery.html about.html contact.html 404.html robots.txt sitemap.xml site.webmanifest assets/styles.css assets/app.js'
 }
 ci_summary() { printf 'unified flagship site + hero video whole, JS & deploy syntax ok, no theme toggle (ADR-0001), no Duffer clone or fake quotes (ADR-0002), no legacy gh-pages URLs'; }
