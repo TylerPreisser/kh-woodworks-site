@@ -278,6 +278,7 @@
     lastFocused = document.activeElement;
     menuOverlay.classList.add("is-open");
     menuOverlay.setAttribute("aria-hidden", "false");
+    menuOverlay.inert = false;
     if (menuBackdrop) menuBackdrop.classList.add("is-open");
     document.body.classList.add("is-locked");
     syncMenuToggleUi(true);
@@ -291,6 +292,7 @@
     menuOpen = false;
     menuOverlay.classList.remove("is-open");
     menuOverlay.setAttribute("aria-hidden", "true");
+    menuOverlay.inert = true;
     if (menuBackdrop) menuBackdrop.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     syncMenuToggleUi(false);
@@ -301,6 +303,7 @@
   }
 
   if (menuOverlay && menuOpenBtn) {
+    menuOverlay.inert = true;
     menuOpenBtn.addEventListener("click", () => {
       if (menuOpen) closeMenu();
       else openMenu();
@@ -596,10 +599,25 @@
 
     function setCardFlipped(flipped) {
       if (!flipCard) return;
+      const wasInFront = flipFront && flipFront.contains(document.activeElement);
+      const wasInBack = flipBack && flipBack.contains(document.activeElement);
       isCardFlipped = flipped;
       flipCard.classList.toggle("is-flipped", flipped);
-      if (flipFront) flipFront.setAttribute("aria-hidden", flipped ? "true" : "false");
-      if (flipBack) flipBack.setAttribute("aria-hidden", flipped ? "false" : "true");
+      if (flipFront) {
+        flipFront.setAttribute("aria-hidden", flipped ? "true" : "false");
+        flipFront.setAttribute("tabindex", flipped ? "-1" : "0");
+        flipFront.inert = flipped;
+      }
+      if (flipBack) {
+        flipBack.setAttribute("aria-hidden", flipped ? "false" : "true");
+        flipBack.inert = !flipped;
+      }
+      if (flipped && wasInFront && flipBack) {
+        const unflipBtn = flipBack.querySelector("[data-flip-toggle]");
+        if (unflipBtn) unflipBtn.focus({ preventScroll: true });
+      } else if (!flipped && wasInBack && flipFront) {
+        flipFront.focus({ preventScroll: true });
+      }
     }
 
     function renderServiceFlip(idx, opts) {
@@ -632,12 +650,12 @@
       if (flipInquire) {
         flipInquire.href = item.inquireHref;
         flipInquire.textContent = "Request Quote";
-        flipInquire.setAttribute("aria-label", item.inquireText);
+        flipInquire.setAttribute("aria-label", `Request Quote for ${item.title}`);
       }
       if (flipPhotos) {
         flipPhotos.href = item.photosHref;
         flipPhotos.textContent = "See Photos";
-        flipPhotos.setAttribute("aria-label", item.photosText);
+        flipPhotos.setAttribute("aria-label", `See Photos of ${item.title}`);
       }
       if (flipCounter) flipCounter.textContent = `${padNum} · Swipe or tap card`;
 
