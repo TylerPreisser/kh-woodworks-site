@@ -1,9 +1,17 @@
 (function () {
   // Subtle, collapsible review switcher for comparing the 3 KH Woodworks concepts on kh-woodworks.pages.dev.
-  // Automatically stays hidden when ?demo=1 is passed (clean client demo mode).
+  // Automatically stays hidden across the entire tab session when ?demo=1 is passed (pass ?demo=0 to exit clean demo mode).
   // Defaults collapsed into a tiny bottom-right corner badge so it NEVER obscures hero checklists, forms, or copy.
+  const DEMO_KEY = "kh-demo-mode";
   const params = new URLSearchParams(window.location.search);
-  if (params.get("demo") === "1") return;
+  if (params.get("demo") === "1") {
+    sessionStorage.setItem(DEMO_KEY, "1");
+    return;
+  }
+  if (params.get("demo") === "0") {
+    sessionStorage.removeItem(DEMO_KEY);
+  }
+  if (sessionStorage.getItem(DEMO_KEY) === "1") return;
 
   const path = window.location.pathname;
   const active = path.includes("/concept-1")

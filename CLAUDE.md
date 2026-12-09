@@ -9,7 +9,7 @@ Static HTML5/CSS3/vanilla-JS website repository for **KH Woodworks** (custom cab
 
 ## Architecture
 
-Root serves the **Concept Review & Demo Studio Hub** (`index.html`) linking three complete, independent 5-page website directions plus an interactive 10-photo 4K Before/After Photo Lab (`assets/hub.css`, `assets/hub.js`) and a collapsible corner switcher (`assets/concept-switcher.js`; hidden cleanly with `?demo=1`):
+Root serves the **Concept Review & Demo Studio Hub** (`index.html`) linking three complete, independent 5-page website directions plus an interactive 10-photo Before/After Showcase Photo Lab (`assets/hub.css`, `assets/hub.js`) and a collapsible corner switcher (`assets/concept-switcher.js`; hidden persistently across page clicks with `?demo=1`):
 
 1. **`concept-1/` — The Workshop Tile System (Duffer Golf Direction):** Crisp `#FFFFFF` / `#F4F4F1` canvas, `#1B4332` deep workshop forest accents, Barlow Condensed + Inter, floating liquid-glass pill navbar with wood-grain canvas texture, rotated Catharine shop seal, interactive Big-Box vs. KH Custom SVG joinery toggle, horizontal "Real Kansas Homes" snap strip, and spec ledger.
    - Plan: `plans/CONCEPT-1-DUFFER-GOLF.md`
@@ -21,7 +21,7 @@ Root serves the **Concept Review & Demo Studio Hub** (`index.html`) linking thre
 ## Architectural Rulings (Non-Negotiable)
 
 - **ADR-0001 (`DECISIONS/0001-design-direction-and-no-theme-toggle.md`):** Zero dark/light theme toggles anywhere across the Hub or Concepts 1–3. Each concept commits to one intentional visual palette. Enforced by `scripts/ci-steps.sh`.
-- **4K Showcase Photography (`assets/showcase/`):** 24 real KH Woodworks portfolio images (17 enhanced to showcase quality + 7 authentic shop/project originals, each with responsive `-sm.webp` variants) plus 10 aspect-matched `assets/showcase/before/` originals for the Photo Lab.
+- **Showcase Photography (`assets/showcase/`):** 24 KH Woodworks portfolio images (17 AI-enhanced showcase photos — combining same-angle photo cleanups and portrait-to-widescreen/room-staged visualizations of real KH builds — plus 7 untouched shop/project originals, all web-optimized as WebP with `-sm.webp` variants) and 10 `assets/showcase/before/` originals for the Photo Lab.
 - **Verified Business Facts Only (Never Invent Testimonials, Pricing, or Street Addresses):**
   - Family Owned, Est. 2020 · Catharine, KS
   - Service Area: Hays, Ellis County, Victoria, Russell, Salina, Great Bend, WaKeeney & Western Kansas
