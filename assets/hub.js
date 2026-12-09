@@ -59,11 +59,11 @@
     },
     {
       slug: "commercial-reception",
-      mode: "wipe",
-      badge: "Same-Angle Cleanup · Drag Slider",
+      mode: "side-by-side",
+      badge: "Uncropped Original → AI-Restaged Lobby",
       title: "Commercial Reception Desk",
       shortNote: "Lobby clutter, mat & trash cleared",
-      detail: "Exact two-tier custom wood reception desk and rolling file pedestal preserved; trash bin, floor mat, fire extinguisher, and exterior pickup cleared."
+      detail: "Original photo of KH's two-tier custom reception desk and rolling file pedestal widened and cleared of trash bin, floor mat, fire extinguisher, and parked pickup."
     },
     {
       slug: "laundry-mudroom",

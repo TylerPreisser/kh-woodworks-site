@@ -96,7 +96,7 @@
   }
 
   /* ========================================================================
-     2. Hero Focus Card + Synced 4K Hero Cross-Dissolve
+     2. Hero Focus Card + Synced Showcase Hero Cross-Dissolve
      ======================================================================== */
   function initHero() {
     var root = document.querySelector("[data-hero-root]");
