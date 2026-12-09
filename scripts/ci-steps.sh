@@ -11,6 +11,8 @@ ci_steps() {
     assets/hero-poster.webp assets/hero-poster-mobile.webp \
     assets/kh-logo-dark.webp assets/kh-logo-light.webp \
     assets/kh-logo-compact-dark.webp assets/kh-logo-compact-light.webp \
+    assets/favicon.svg assets/favicon-32.png assets/apple-touch-icon.png \
+    assets/icon-192.png assets/icon-512.png assets/social-share.png \
     assets/showcase/millwork-trim.webp assets/showcase/green-island-kitchen.webp \
     assets/showcase/hickory-black-island.webp assets/showcase/live-edge-river-table.webp \
     assets/showcase/oak-mantel-closeup.webp assets/showcase/hidden-pantry.webp \

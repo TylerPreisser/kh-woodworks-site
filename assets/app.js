@@ -9,6 +9,7 @@
      ======================================================================== */
   const navMode = document.body.getAttribute("data-nav-mode") || "light";
   const heroEl = document.querySelector("[data-hero]");
+  const ambientStageEl = document.querySelector(".ambient-stage");
   const darkSections = Array.from(document.querySelectorAll("[data-dark-section]"));
   const ambientEls = Array.from(document.querySelectorAll("[data-ambient]"));
   const mobileDock = document.querySelector("[data-mobile-dock]");
@@ -73,6 +74,7 @@
   }
 
   let ambientTicking = false;
+  let lastDarkCanvas = null;
   function syncEnvironment() {
     ambientTicking = false;
     const vh = window.innerHeight || 900;
@@ -81,70 +83,76 @@
     const globalP = Math.max(0, Math.min(1, sy / docMax));
 
     if (navMode === "hero") {
-      const heroThreshold = heroEl ? Math.max(120, heroEl.offsetHeight - 110) : 240;
+      const heroThreshold = heroEl ? Math.max(120, heroEl.offsetHeight - 150) : 240;
       document.body.classList.toggle("is-scrolled", sy > heroThreshold);
     }
 
     let ambientDarkMix = 0;
     if (ambientEls.length) {
       const probeY = sy + vh * 0.44;
-      const stops = ambientEls.map((el) => {
+      const stops = [];
+      for (let i = 0; i < ambientEls.length; i++) {
+        const el = ambientEls[i];
         const rect = el.getBoundingClientRect();
+        if (rect.height <= 0) continue;
         const top = rect.top + sy;
         const moodKey = el.getAttribute("data-ambient") || "plaster";
-        return {
+        stops.push({
           y: top + Math.min(rect.height * 0.28, vh * 0.35),
           mood: AMBIENT_MOODS[moodKey] || AMBIENT_MOODS.plaster,
-        };
-      });
+        });
+      }
 
-      let a = stops[0].mood;
-      let b = stops[0].mood;
-      let t = 0;
-      if (probeY <= stops[0].y) {
-        a = b = stops[0].mood;
-      } else if (probeY >= stops[stops.length - 1].y) {
-        a = b = stops[stops.length - 1].mood;
-      } else {
-        for (let i = 0; i < stops.length - 1; i++) {
-          if (probeY >= stops[i].y && probeY <= stops[i + 1].y) {
-            a = stops[i].mood;
-            b = stops[i + 1].mood;
-            const span = Math.max(1, stops[i + 1].y - stops[i].y);
-            t = smoothstep((probeY - stops[i].y) / span);
-            break;
+      if (stops.length) {
+        let a = stops[0].mood;
+        let b = stops[0].mood;
+        let t = 0;
+        if (probeY <= stops[0].y) {
+          a = b = stops[0].mood;
+        } else if (probeY >= stops[stops.length - 1].y) {
+          a = b = stops[stops.length - 1].mood;
+        } else {
+          for (let i = 0; i < stops.length - 1; i++) {
+            if (probeY >= stops[i].y && probeY <= stops[i + 1].y) {
+              a = stops[i].mood;
+              b = stops[i + 1].mood;
+              const span = Math.max(1, stops[i + 1].y - stops[i].y);
+              t = smoothstep((probeY - stops[i].y) / span);
+              break;
+            }
           }
         }
+
+        const targetStyle = ambientStageEl ? ambientStageEl.style : document.documentElement.style;
+        targetStyle.setProperty("--amb-bg", mixRgb(a.bg, b.bg, t));
+        targetStyle.setProperty("--amb-orb1", mixRgba(a.orb1, b.orb1, t));
+        targetStyle.setProperty("--amb-orb2", mixRgba(a.orb2, b.orb2, t));
+        targetStyle.setProperty("--amb-orb3", mixRgba(a.orb3, b.orb3, t));
+
+        if (!reducedMotion.matches) {
+          const x1 = Math.sin(globalP * Math.PI * 2.2) * 10;
+          const y1 = Math.cos(globalP * Math.PI * 1.6) * 8;
+          const x2 = Math.cos(globalP * Math.PI * 2.0) * -11;
+          const y2 = Math.sin(globalP * Math.PI * 1.8) * 9;
+          const x3 = Math.sin(globalP * Math.PI * 2.6 + 1.1) * 9;
+          const y3 = Math.cos(globalP * Math.PI * 2.1) * -7;
+          targetStyle.setProperty("--amb-x1", `${x1.toFixed(2)}vw`);
+          targetStyle.setProperty("--amb-y1", `${y1.toFixed(2)}vh`);
+          targetStyle.setProperty("--amb-x2", `${x2.toFixed(2)}vw`);
+          targetStyle.setProperty("--amb-y2", `${y2.toFixed(2)}vh`);
+          targetStyle.setProperty("--amb-x3", `${x3.toFixed(2)}vw`);
+          targetStyle.setProperty("--amb-y3", `${y3.toFixed(2)}vh`);
+        }
+
+        ambientDarkMix = lerp(a.dark, b.dark, t);
       }
-
-      const root = document.documentElement.style;
-      root.setProperty("--amb-bg", mixRgb(a.bg, b.bg, t));
-      root.setProperty("--amb-orb1", mixRgba(a.orb1, b.orb1, t));
-      root.setProperty("--amb-orb2", mixRgba(a.orb2, b.orb2, t));
-      root.setProperty("--amb-orb3", mixRgba(a.orb3, b.orb3, t));
-
-      if (!reducedMotion.matches) {
-        const x1 = Math.sin(globalP * Math.PI * 2.2) * 10;
-        const y1 = Math.cos(globalP * Math.PI * 1.6) * 8;
-        const x2 = Math.cos(globalP * Math.PI * 2.0) * -11;
-        const y2 = Math.sin(globalP * Math.PI * 1.8) * 9;
-        const x3 = Math.sin(globalP * Math.PI * 2.6 + 1.1) * 9;
-        const y3 = Math.cos(globalP * Math.PI * 2.1) * -7;
-        root.setProperty("--amb-x1", `${x1.toFixed(2)}vw`);
-        root.setProperty("--amb-y1", `${y1.toFixed(2)}vh`);
-        root.setProperty("--amb-x2", `${x2.toFixed(2)}vw`);
-        root.setProperty("--amb-y2", `${y2.toFixed(2)}vh`);
-        root.setProperty("--amb-x3", `${x3.toFixed(2)}vw`);
-        root.setProperty("--amb-y3", `${y3.toFixed(2)}vh`);
-      }
-
-      ambientDarkMix = lerp(a.dark, b.dark, t);
     }
 
     let overDark = ambientDarkMix >= 0.48;
     if (!overDark) {
       for (let i = 0; i < darkSections.length; i++) {
         const rect = darkSections[i].getBoundingClientRect();
+        if (rect.height <= 0) continue;
         if (rect.top <= 68 && rect.bottom >= 44) {
           overDark = true;
           break;
@@ -152,6 +160,10 @@
       }
     }
     document.body.classList.toggle("is-on-dark", overDark);
+    if (lastDarkCanvas !== overDark) {
+      lastDarkCanvas = overDark;
+      document.documentElement.classList.toggle("is-dark-canvas", overDark);
+    }
 
     /* Sync mobile browser chrome theme-color with live ambient tone */
     if (themeColorMeta) {
@@ -242,13 +254,23 @@
   }
 
   /* ========================================================================
-     3. FULL-SCREEN ARCHITECTURAL MENU OVERLAY (Mobile / Tablet)
+     3. DROP-DOWN FLOATING TILE MENU (Animates Down From Navbar)
      ======================================================================== */
   const menuOverlay = document.querySelector("[data-arch-menu]");
+  const menuBackdrop = document.querySelector("[data-menu-backdrop]");
   const menuOpenBtn = document.querySelector("[data-menu-open]");
-  const menuCloseBtn = document.querySelector("[data-menu-close]");
+  const menuLabel = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-label]") : null;
+  const menuIconOpen = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-icon-open]") : null;
+  const menuIconClose = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-icon-close]") : null;
   let menuOpen = false;
   let lastFocused = null;
+
+  function syncMenuToggleUi(open) {
+    if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
+    if (menuIconOpen) menuIconOpen.toggleAttribute("hidden", open);
+    if (menuIconClose) menuIconClose.toggleAttribute("hidden", !open);
+  }
 
   function openMenu() {
     if (!menuOverlay || menuOpen) return;
@@ -256,10 +278,12 @@
     lastFocused = document.activeElement;
     menuOverlay.classList.add("is-open");
     menuOverlay.setAttribute("aria-hidden", "false");
+    if (menuBackdrop) menuBackdrop.classList.add("is-open");
     document.body.classList.add("is-locked");
+    syncMenuToggleUi(true);
     requestEnvSync();
-    if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "true");
-    if (menuCloseBtn) menuCloseBtn.focus();
+    const firstLink = menuOverlay.querySelector("a");
+    if (firstLink) firstLink.focus({ preventScroll: true });
   }
 
   function closeMenu() {
@@ -267,19 +291,28 @@
     menuOpen = false;
     menuOverlay.classList.remove("is-open");
     menuOverlay.setAttribute("aria-hidden", "true");
+    if (menuBackdrop) menuBackdrop.classList.remove("is-open");
     document.body.classList.remove("is-locked");
+    syncMenuToggleUi(false);
     requestEnvSync();
-    if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "false");
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus({ preventScroll: true });
+    }
   }
 
   if (menuOverlay && menuOpenBtn) {
-    menuOpenBtn.addEventListener("click", openMenu);
-    if (menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
+    menuOpenBtn.addEventListener("click", () => {
+      if (menuOpen) closeMenu();
+      else openMenu();
+    });
+    if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
     menuOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menuOpen) closeMenu();
     });
+    window.addEventListener("resize", () => {
+      if (menuOpen && window.innerWidth >= 1024) closeMenu();
+    }, { passive: true });
   }
 
   /* ========================================================================
@@ -383,7 +416,8 @@
   }
 
   const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
-  if (parallaxEls.length && !reducedMotion.matches) {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (parallaxEls.length && !reducedMotion.matches && finePointer.matches) {
     let ticking = false;
     function updateParallax() {
       ticking = false;
@@ -394,8 +428,8 @@
         if (rect.bottom < -80 || rect.top > vh + 80) continue;
         const speed = parseFloat(el.getAttribute("data-parallax")) || 0.08;
         const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-        const shift = Math.max(-28, Math.min(28, centerOffset * speed * 140));
-        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+        const shift = Math.max(-24, Math.min(24, centerOffset * speed * 120));
+        el.style.setProperty("--py", `${shift.toFixed(1)}px`);
       }
     }
     window.addEventListener("scroll", () => {
@@ -408,9 +442,96 @@
   }
 
   /* ========================================================================
-     6. SERVICES JUMP RAIL ACTIVE SYNC
+     5B. MOBILE TRIPTYCH HORIZONTAL CAROUSEL DOTS + STORY PILLAR TABS
+     ======================================================================== */
+  const triptychStrip = document.querySelector("[data-triptych-strip]");
+  const triptychDots = Array.from(document.querySelectorAll("[data-triptych-dots] .triptych-dot"));
+  if (triptychStrip && triptychDots.length) {
+    const stripItems = Array.from(triptychStrip.querySelectorAll(".triptych__item"));
+    let stripTicking = false;
+    function syncTriptychDots() {
+      stripTicking = false;
+      if (!stripItems.length) return;
+      const stripLeft = triptychStrip.getBoundingClientRect().left;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      stripItems.forEach((item, idx) => {
+        const dist = Math.abs(item.getBoundingClientRect().left - stripLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      triptychDots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === bestIdx));
+    }
+    triptychStrip.addEventListener("scroll", () => {
+      if (!stripTicking) {
+        stripTicking = true;
+        requestAnimationFrame(syncTriptychDots);
+      }
+    }, { passive: true });
+  }
+
+  document.querySelectorAll("[data-story-tabs]").forEach((tabBar) => {
+    const scope = tabBar.closest("section") || document;
+    const tabs = Array.from(tabBar.querySelectorAll("[data-story-tab]"));
+    const panelsContainer = scope.querySelector("[data-story-pillars]");
+    const panels = panelsContainer ? Array.from(panelsContainer.querySelectorAll("[data-story-panel]")) : [];
+    if (!tabs.length || !panels.length) return;
+
+    let currentTab = 0;
+    function selectStoryTab(idx) {
+      currentTab = ((idx % tabs.length) + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const active = i === currentTab;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((panel, i) => {
+        panel.classList.toggle("is-active", i === currentTab);
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectStoryTab(idx));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          selectStoryTab(currentTab + 1);
+          tabs[currentTab].focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          selectStoryTab(currentTab - 1);
+          tabs[currentTab].focus();
+        }
+      });
+    });
+
+    if (panelsContainer) {
+      let sx = 0;
+      let sy = 0;
+      panelsContainer.addEventListener("touchstart", (e) => {
+        if (e.touches.length) {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      panelsContainer.addEventListener("touchend", (e) => {
+        if (window.innerWidth > 767 || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          selectStoryTab(dx < 0 ? currentTab + 1 : currentTab - 1);
+        }
+      }, { passive: true });
+    }
+  });
+
+  /* ========================================================================
+     6. SERVICES JUMP RAIL + MOBILE 3D TAP-TO-FLIP SHOWCASE STAGE
      ======================================================================== */
   const serviceChips = Array.from(document.querySelectorAll("[data-service-chip]"));
+  const flipStage = document.querySelector("[data-service-flip-stage]");
   if (serviceChips.length) {
     const targets = serviceChips
       .map((chip) => ({
@@ -419,31 +540,196 @@
       }))
       .filter((t) => t.el);
 
-    function setActiveChip(href) {
+    function setActiveChip(href, scrollChipIntoView) {
       serviceChips.forEach((c) => {
         const match = c.getAttribute("href") === href;
         c.classList.toggle("is-active", match);
         c.setAttribute("aria-current", match ? "location" : "false");
+        if (match && scrollChipIntoView && window.innerWidth <= 767 && typeof c.scrollIntoView === "function") {
+          c.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
       });
     }
 
-    serviceChips.forEach((chip) => {
-      chip.addEventListener("click", () => setActiveChip(chip.getAttribute("href")));
+    const flipCard = flipStage ? flipStage.querySelector("[data-service-flip]") : null;
+    const flipFront = flipStage ? flipStage.querySelector(".service-flip__front") : null;
+    const flipBack = flipStage ? flipStage.querySelector(".service-flip__back") : null;
+    const flipImg = flipStage ? flipStage.querySelector("[data-flip-img]") : null;
+    const flipNum = flipStage ? flipStage.querySelector("[data-flip-num]") : null;
+    const flipKicker = flipStage ? flipStage.querySelector("[data-flip-kicker]") : null;
+    const flipTitle = flipStage ? flipStage.querySelector("[data-flip-title]") : null;
+    const flipBackKicker = flipStage ? flipStage.querySelector("[data-flip-back-kicker]") : null;
+    const flipBackTitle = flipStage ? flipStage.querySelector("[data-flip-back-title]") : null;
+    const flipDesc = flipStage ? flipStage.querySelector("[data-flip-desc]") : null;
+    const flipTags = flipStage ? flipStage.querySelector("[data-flip-tags]") : null;
+    const flipInquire = flipStage ? flipStage.querySelector("[data-flip-inquire]") : null;
+    const flipPhotos = flipStage ? flipStage.querySelector("[data-flip-photos]") : null;
+    const flipCounter = flipStage ? flipStage.querySelector("[data-flip-counter]") : null;
+    const flipPrev = flipStage ? flipStage.querySelector("[data-flip-prev]") : null;
+    const flipNext = flipStage ? flipStage.querySelector("[data-flip-next]") : null;
+
+    const serviceData = targets.map(({ el }) => {
+      const img = el.querySelector(".service-feature__media img");
+      const kicker = el.querySelector(".service-feature__body .kicker");
+      const title = el.querySelector(".service-feature__title");
+      const desc = el.querySelector(".service-feature__desc");
+      const tags = Array.from(el.querySelectorAll(".service-feature__tags li")).map((li) => li.textContent.trim());
+      const links = Array.from(el.querySelectorAll(".service-feature__foot a"));
+      return {
+        id: el.id,
+        imgSrc: img ? img.getAttribute("src") : "",
+        imgAlt: img ? img.getAttribute("alt") : "",
+        imgPos: img && img.style.objectPosition ? img.style.objectPosition : "center center",
+        kicker: kicker ? kicker.textContent.trim() : "",
+        title: title ? title.textContent.trim() : "",
+        desc: desc ? desc.textContent.trim() : "",
+        tags,
+        inquireHref: links[0] ? links[0].getAttribute("href") : "contact.html",
+        inquireText: links[0] ? links[0].textContent.trim() : "Request a Quote",
+        photosHref: links[1] ? links[1].getAttribute("href") : "gallery.html",
+        photosText: links[1] ? links[1].textContent.trim() : "See Photos",
+      };
+    });
+
+    let activeServiceIdx = 0;
+    let isCardFlipped = false;
+
+    function setCardFlipped(flipped) {
+      if (!flipCard) return;
+      isCardFlipped = flipped;
+      flipCard.classList.toggle("is-flipped", flipped);
+      if (flipFront) flipFront.setAttribute("aria-hidden", flipped ? "true" : "false");
+      if (flipBack) flipBack.setAttribute("aria-hidden", flipped ? "false" : "true");
+    }
+
+    function renderServiceFlip(idx, opts) {
+      if (!serviceData.length || !flipStage) return;
+      const options = opts || {};
+      activeServiceIdx = ((idx % serviceData.length) + serviceData.length) % serviceData.length;
+      const item = serviceData[activeServiceIdx];
+      const padNum = `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
+
+      setCardFlipped(false);
+      if (flipImg) {
+        flipImg.src = item.imgSrc;
+        flipImg.alt = item.imgAlt;
+        flipImg.style.objectPosition = item.imgPos;
+      }
+      if (flipNum) flipNum.textContent = padNum;
+      if (flipKicker) flipKicker.textContent = item.kicker;
+      if (flipTitle) flipTitle.textContent = item.title;
+      if (flipBackKicker) flipBackKicker.textContent = item.kicker;
+      if (flipBackTitle) flipBackTitle.textContent = item.title;
+      if (flipDesc) flipDesc.textContent = item.desc;
+      if (flipTags) {
+        flipTags.innerHTML = "";
+        item.tags.forEach((tag) => {
+          const li = document.createElement("li");
+          li.textContent = tag;
+          flipTags.appendChild(li);
+        });
+      }
+      if (flipInquire) {
+        flipInquire.href = item.inquireHref;
+        flipInquire.textContent = "Request Quote";
+        flipInquire.setAttribute("aria-label", item.inquireText);
+      }
+      if (flipPhotos) {
+        flipPhotos.href = item.photosHref;
+        flipPhotos.textContent = "See Photos";
+        flipPhotos.setAttribute("aria-label", item.photosText);
+      }
+      if (flipCounter) flipCounter.textContent = `${padNum} · Swipe or tap card`;
+
+      setActiveChip("#" + item.id, Boolean(options.scrollChip));
+      if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", "#" + item.id);
+      }
+    }
+
+    if (flipStage && serviceData.length) {
+      const hashId = (window.location.hash || "").replace(/^#/, "");
+      const initIdx = hashId ? serviceData.findIndex((s) => s.id === hashId) : 0;
+      renderServiceFlip(initIdx >= 0 ? initIdx : 0, { scrollChip: initIdx > 0 });
+
+      flipStage.querySelectorAll("[data-flip-toggle]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          setCardFlipped(!isCardFlipped);
+        });
+        if (el.getAttribute("role") === "button") {
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setCardFlipped(!isCardFlipped);
+            }
+          });
+        }
+      });
+
+      if (flipPrev) {
+        flipPrev.addEventListener("click", () => renderServiceFlip(activeServiceIdx - 1, { scrollChip: true, updateHash: true }));
+      }
+      if (flipNext) {
+        flipNext.addEventListener("click", () => renderServiceFlip(activeServiceIdx + 1, { scrollChip: true, updateHash: true }));
+      }
+
+      window.addEventListener("hashchange", () => {
+        if (window.innerWidth > 767) return;
+        const nextId = (window.location.hash || "").replace(/^#/, "");
+        const nextIdx = serviceData.findIndex((s) => s.id === nextId);
+        if (nextIdx >= 0 && nextIdx !== activeServiceIdx) {
+          renderServiceFlip(nextIdx, { scrollChip: true });
+        }
+      });
+
+      if (flipCard) {
+        let touchX = 0;
+        let touchY = 0;
+        flipCard.addEventListener("touchstart", (e) => {
+          if (e.touches.length) {
+            touchX = e.touches[0].clientX;
+            touchY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        flipCard.addEventListener("touchend", (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          const dy = e.changedTouches[0].clientY - touchY;
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            renderServiceFlip(dx < 0 ? activeServiceIdx + 1 : activeServiceIdx - 1, { scrollChip: true, updateHash: true });
+          }
+        }, { passive: true });
+      }
+    }
+
+    serviceChips.forEach((chip, idx) => {
+      chip.addEventListener("click", (e) => {
+        const href = chip.getAttribute("href");
+        if (flipStage && window.innerWidth <= 767) {
+          e.preventDefault();
+          renderServiceFlip(idx, { scrollChip: true, updateHash: true });
+        } else {
+          setActiveChip(href, false);
+        }
+      });
     });
 
     if ("IntersectionObserver" in window && targets.length) {
       const sio = new IntersectionObserver(
         (entries) => {
+          if (flipStage && window.innerWidth <= 767) return;
           entries.forEach((entry) => {
-            if (entry.isIntersecting) setActiveChip("#" + entry.target.id);
+            if (entry.isIntersecting) setActiveChip("#" + entry.target.id, false);
           });
         },
         { rootMargin: "-20% 0px -60% 0px", threshold: 0.05 }
       );
       targets.forEach((t) => sio.observe(t.el));
       window.addEventListener("scroll", () => {
+        if (flipStage && window.innerWidth <= 767) return;
         if ((window.scrollY || 0) < 160 && targets[0]) {
-          setActiveChip("#" + targets[0].el.id);
+          setActiveChip("#" + targets[0].el.id, false);
         }
       }, { passive: true });
     }

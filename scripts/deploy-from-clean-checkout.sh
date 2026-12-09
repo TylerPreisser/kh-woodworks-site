@@ -139,6 +139,7 @@ for route in \
   /assets/hero-loop-720.mp4 /assets/hero-loop-mobile-1080.mp4 \
   /assets/hero-poster.webp /assets/hero-poster-mobile.webp \
   /assets/kh-logo-dark.webp /assets/kh-logo-light.webp \
+  /assets/favicon.svg /assets/favicon-32.png /assets/apple-touch-icon.png /assets/social-share.png \
   /assets/showcase/millwork-trim.webp /assets/showcase/green-island-kitchen.webp \
   /assets/showcase/oak-mantel-closeup.webp /assets/showcase/banquette-table.webp \
   /robots.txt /sitemap.xml; do
