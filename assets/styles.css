@@ -118,9 +118,9 @@ main,
 
 .ambient-layer--plaster {
   background:
-    radial-gradient(ellipse 88% 66% at 14% 14%, rgba(216, 184, 144, 0.36) 0%, transparent 66%),
+    radial-gradient(ellipse 88% 62% at 18% 34%, rgba(216, 184, 144, 0.34) 0%, transparent 64%),
     radial-gradient(ellipse 82% 62% at 88% 82%, rgba(164, 180, 174, 0.22) 0%, transparent 64%),
-    radial-gradient(ellipse 76% 60% at 52% 44%, rgba(255, 251, 244, 0.64) 0%, transparent 65%),
+    radial-gradient(ellipse 76% 58% at 52% 52%, rgba(255, 251, 244, 0.58) 0%, transparent 64%),
     #F6F2EB;
 }
 
@@ -940,12 +940,15 @@ body.is-on-dark .nav-menu-btn {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.26s var(--ease-arch);
+  transition: opacity 0.26s var(--ease-arch), visibility 0s linear 0.26s;
 }
 .arch-menu-backdrop.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.26s var(--ease-arch), visibility 0s;
 }
 
 .arch-menu {
@@ -1154,6 +1157,13 @@ body.is-on-dark .arch-menu__call {
 }
 .hero__video.is-playing {
   opacity: 1;
+}
+
+/* Mobile-only bright architectural carousel & soft plaster dissolve (hidden on desktop >= 768px) */
+.hero-carousel,
+.hero__mobile-dissolve,
+.hero__carousel-bar {
+  display: none;
 }
 
 /* Dual Architectural Scrims: Top nav protection + rich lower-left typography hold */
@@ -2912,8 +2922,9 @@ html.js-ready .services-list {
 .mobile-dock {
   display: none;
   position: fixed;
-  left: 14px;
-  right: 14px;
+  left: 50%;
+  right: auto;
+  width: min(316px, calc(100% - 48px));
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   z-index: 480;
   padding: 6px;
@@ -2925,15 +2936,18 @@ html.js-ready .services-list {
   box-shadow: 0 14px 36px rgba(18, 16, 13, 0.18);
   align-items: center;
   gap: 6px;
-  transform: translate3d(0, 120%, 0);
+  transform: translate3d(-50%, 140%, 0);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: transform 0.36s var(--ease-arch), opacity 0.28s ease, background-color 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.36s var(--ease-arch), opacity 0.28s ease, visibility 0s linear 0.36s, background-color 0.3s ease, border-color 0.3s ease;
 }
 .mobile-dock.is-visible {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(-50%, 0, 0);
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: transform 0.36s var(--ease-arch), opacity 0.28s ease, visibility 0s, background-color 0.3s ease, border-color 0.3s ease;
 }
 body.is-on-dark .mobile-dock {
   background: rgba(24, 21, 18, 0.88);
@@ -3092,34 +3106,212 @@ body.is-on-dark .mobile-dock__quote {
   .desktop-only {
     display: none !important;
   }
+  .nav-veil {
+    display: none;
+  }
   .mobile-dock {
-    display: flex;
+    display: none !important;
   }
   .arch-menu {
     max-width: none;
     margin-left: 0;
   }
 
-  /* Zero-Jerk Locked Hero + Ultra-Concise Mobile Copy */
+  /* V5 Mobile-First Bright Architectural Carousel Hero & Edge-to-Edge Safari Immersion */
   .hero {
-    height: 100svh;
-    min-height: 540px;
+    height: calc(100lvh + 220px);
+    min-height: 760px;
+    background: #F6F2EB;
+    color: var(--ink);
+    overflow: hidden;
   }
+  .hero::after,
+  .hero__fallback,
+  .hero__video,
+  .hero__scrim,
+  .hero__ambient-fade,
+  .hero__corner-bar {
+    display: none !important;
+  }
+  .hero__stage {
+    background: #EAE2D6;
+  }
+  .hero-carousel {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hero-carousel__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+  }
+  .hero-carousel__slide.is-active {
+    opacity: 1;
+    z-index: 2;
+  }
+  .hero-carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.065) translateZ(0);
+    transition: transform 6.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .hero-carousel__slide.is-active img {
+    transform: scale(1) translateZ(0);
+  }
+  .hero__mobile-dissolve {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 156px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(246, 242, 235, 0) 0%,
+      rgba(246, 242, 235, 0.16) 24%,
+      rgba(246, 242, 235, 0.48) 52%,
+      rgba(246, 242, 235, 0.82) 76%,
+      rgba(246, 242, 235, 0.96) 91%,
+      #F6F2EB 100%
+    );
+  }
+
   .hero__ui {
-    padding: calc(var(--nav-h) + 22px) var(--wrap-pad) calc(84px + env(safe-area-inset-bottom, 0px));
+    padding: calc(76px + var(--nav-h) + 20px) 16px calc(232px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    z-index: 4;
+  }
+  .hero__carousel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .hero__slide-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(249, 246, 240, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 6px 20px rgba(23, 20, 16, 0.12);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    max-width: 58%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero__slide-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: rgba(249, 246, 240, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 6px 20px rgba(23, 20, 16, 0.12);
+  }
+  .hero__slide-dot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    min-height: 44px;
+    margin: -8px 0;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    touch-action: manipulation;
+  }
+  .hero__slide-dot span {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(23, 22, 20, 0.22);
+    overflow: hidden;
+    transition: width 0.34s var(--ease-arch);
+  }
+  .hero__slide-dot.is-active span {
+    width: 28px;
+    background: rgba(23, 22, 20, 0.18);
+  }
+  .hero__slide-dot.is-active span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--charcoal);
+    transform-origin: left center;
+    animation: heroSlideFill 5.4s linear forwards;
+  }
+  @keyframes heroSlideFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .hero__main-row {
+    width: 100%;
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+    background: rgba(249, 246, 240, 0.82);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 18px 46px rgba(23, 20, 16, 0.16);
     gap: 14px;
   }
   .hero__kicker {
-    margin-bottom: 8px;
-    font-size: 0.7rem;
+    margin-bottom: 6px;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--walnut);
+    text-shadow: none;
+  }
+  .hero__kicker::before {
+    background: var(--walnut);
   }
   .hero__title {
-    font-size: clamp(2.05rem, 8.6vw, 2.7rem);
+    font-size: clamp(1.56rem, 6.8vw, 1.94rem);
+    line-height: 1.07;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+    text-shadow: none;
   }
   .hero__sub {
-    margin-top: 8px;
-    font-size: 0.94rem;
-    line-height: 1.48;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    line-height: 1.44;
+    color: var(--ink-soft);
+    text-shadow: none;
   }
   .hero__sub-desktop {
     display: none;
@@ -3127,30 +3319,34 @@ body.is-on-dark .mobile-dock__quote {
   .hero__sub-mobile {
     display: inline;
   }
-  .hero__corner-note {
-    display: none;
+  .hero__cta-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
   }
-  .hero__scroll-arrow {
-    width: 46px;
-    height: 46px;
+  .hero__cta-col .btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
-  .hero__scrim {
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(16, 14, 11, 0.56) 0%,
-        rgba(16, 14, 11, 0.16) 28%,
-        rgba(15, 13, 10, 0.62) 56%,
-        rgba(12, 10, 8, 0.92) 100%
-      );
+  .hero__btn-primary {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--surface);
+    box-shadow: 0 8px 22px rgba(23, 22, 20, 0.16);
+  }
+  .hero__btn-secondary {
+    background: rgba(255, 255, 255, 0.66);
+    border-color: rgba(23, 22, 20, 0.18);
+    color: var(--ink);
   }
 
-  /* Tighter Editorial Mobile Section Rhythm & Seamless Hero Gradient Bridge */
-  .hero::after {
-    height: 118px;
-  }
+  /* Seamless Light Plaster Continuation Directly Into Act II */
   .manifesto {
-    padding: 7.75rem 0 1.65rem;
+    padding: 1.85rem 0 1.65rem;
   }
   .manifesto__grid {
     gap: 12px;
@@ -4038,8 +4234,18 @@ body.is-on-dark .mobile-dock__quote {
 }
 
 @media (max-width: 375px) {
+  .hero__ui {
+    padding-bottom: calc(216px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero__main-row {
+    padding: 15px 15px 14px;
+  }
   .hero__title {
-    font-size: 1.92rem;
+    font-size: 1.46rem;
+  }
+  .hero__cta-col .btn {
+    font-size: 0.8rem;
+    padding: 0 8px;
   }
   .nav-shell {
     padding: 0 8px 0 12px;

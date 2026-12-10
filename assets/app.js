@@ -18,7 +18,6 @@
   const closingCtaEl = document.querySelector(".closing-cta");
   const footerEl = document.querySelector(".site-footer");
   const quoteFormEl = document.getElementById("quoteForm");
-  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   const AMBIENT_MOODS = {
     plaster: { warm: 0, dusk: 0, dark: 0 },
@@ -52,12 +51,13 @@
     cachedHeroH = heroEl ? heroEl.offsetHeight : 720;
 
     cachedStops = [];
+    const isMobileView = window.innerWidth < 768;
     for (let i = 0; i < ambientEls.length; i++) {
       const el = ambientEls[i];
       const rect = el.getBoundingClientRect();
       if (rect.height <= 0) continue;
       const top = rect.top + sy;
-      const moodKey = el.getAttribute("data-ambient") || "plaster";
+      const moodKey = (isMobileView && el.getAttribute("data-ambient-mobile")) || el.getAttribute("data-ambient") || "plaster";
       const mood = AMBIENT_MOODS[moodKey] || AMBIENT_MOODS.plaster;
       const stopY = el === heroEl
         ? top + Math.min(rect.height * 0.48, cachedVh * 0.48)
@@ -104,10 +104,15 @@
     const vh = cachedVh;
     const sy = window.scrollY || 0;
 
+    const isMobileView = window.innerWidth < 768;
     let isScrolledHero = true;
     if (navMode === "hero") {
-      const heroThreshold = Math.max(120, cachedHeroH - 140);
-      isScrolledHero = sy > heroThreshold;
+      if (isMobileView) {
+        isScrolledHero = true;
+      } else {
+        const heroThreshold = Math.max(120, cachedHeroH - 140);
+        isScrolledHero = sy > heroThreshold;
+      }
       if (lastScrolled !== isScrolledHero) {
         lastScrolled = isScrolledHero;
         document.body.classList.toggle("is-scrolled", isScrolledHero);
@@ -164,13 +169,10 @@
       }
     }
 
-    const darkChrome = overDark || (navMode === "hero" && !isScrolledHero);
+    const darkChrome = overDark || (!isMobileView && navMode === "hero" && !isScrolledHero);
     if (lastDarkCanvas !== darkChrome) {
       lastDarkCanvas = darkChrome;
       document.documentElement.classList.toggle("is-dark-canvas", darkChrome);
-      if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", darkChrome ? "#161412" : "#F6F2EB");
-      }
     }
     document.body.classList.toggle("is-on-dark", overDark);
 
@@ -336,18 +338,60 @@
   }
 
   /* ========================================================================
-     4. ACT I — FULL-VIEWPORT HERO VIDEO CONTROLLER (iOS Safari Reliable Autoplay)
+     4. ACT I — DESKTOP VIDEO HERO (>= 768px) & MOBILE BRIGHT PHOTO CAROUSEL (< 768px)
      ======================================================================== */
   if (heroEl) {
+    /* 4A. Mobile Edge-to-Edge iOS Safari Top-Bar Runway (<= 767px) */
+    let userScrolledMobile = false;
+    const markUserScroll = () => { userScrolledMobile = true; };
+    window.addEventListener("touchstart", markUserScroll, { passive: true, once: true });
+    window.addEventListener("wheel", markUserScroll, { passive: true, once: true });
+    window.addEventListener("pointerdown", markUserScroll, { passive: true, once: true });
+
+    const alignMobileRunway = () => {
+      if (window.innerWidth >= 768 || window.location.hash || userScrolledMobile) return;
+      if ((window.scrollY || 0) >= 4) return;
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 72);
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = prevBehavior;
+        syncEnvironment();
+      });
+    };
+    alignMobileRunway();
+    window.addEventListener("load", alignMobileRunway, { once: true });
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) alignMobileRunway();
+    });
+
+    /* 4B. Desktop Cinematic Video Controller (strictly >= 768px; zero mobile video fetch) */
     const heroVideo = heroEl.querySelector("[data-hero-video]");
     const videoToggle = heroEl.querySelector("[data-video-toggle]");
 
     if (heroVideo) {
       let userPaused = false;
-      const mobilePoster = heroVideo.getAttribute("data-poster-mobile");
-      const desktopPoster = heroVideo.getAttribute("data-poster-desktop");
-      const chosenPoster = window.innerWidth < 1024 ? mobilePoster : desktopPoster;
-      if (chosenPoster) heroVideo.setAttribute("poster", chosenPoster);
+
+      const ensureDesktopVideoSource = () => {
+        if (window.innerWidth < 768) {
+          if (!heroVideo.paused) heroVideo.pause();
+          return false;
+        }
+        const desktopPoster = heroVideo.getAttribute("data-poster-desktop");
+        if (desktopPoster && !heroVideo.getAttribute("poster")) {
+          heroVideo.setAttribute("poster", desktopPoster);
+        }
+        const wantedSrc = window.innerWidth >= 1024
+          ? heroVideo.getAttribute("data-src-desktop")
+          : heroVideo.getAttribute("data-src-tablet");
+        if (wantedSrc && !heroVideo.getAttribute("src")) {
+          heroVideo.preload = "auto";
+          heroVideo.src = wantedSrc;
+          heroVideo.load();
+        }
+        return true;
+      };
 
       const markPlaying = () => {
         if (!heroVideo.paused && heroVideo.readyState >= 2) {
@@ -366,7 +410,7 @@
       };
 
       const attemptAutoplay = () => {
-        if (userPaused || reducedMotion.matches) return;
+        if (userPaused || reducedMotion.matches || !ensureDesktopVideoSource()) return;
         heroVideo.muted = true;
         heroVideo.defaultMuted = true;
         heroVideo.playsInline = true;
@@ -395,16 +439,14 @@
         heroVideo.addEventListener("loadeddata", attemptAutoplay);
         heroVideo.addEventListener("canplay", attemptAutoplay);
         attemptAutoplay();
-
-        /* Recover autoplay cleanly if iOS Low Power Mode defers until first touch/scroll */
-        const wakeOnGesture = () => {
-          if (userPaused || !heroVideo.paused) return;
-          attemptAutoplay();
-        };
-        window.addEventListener("touchstart", wakeOnGesture, { passive: true, once: true });
-        window.addEventListener("pointerdown", wakeOnGesture, { passive: true, once: true });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 768) attemptAutoplay();
+          else if (!heroVideo.paused) heroVideo.pause();
+        }, { passive: true });
         document.addEventListener("visibilitychange", () => {
-          if (!document.hidden && !userPaused && heroVideo.paused) attemptAutoplay();
+          if (!document.hidden && !userPaused && heroVideo.paused && window.innerWidth >= 768) {
+            attemptAutoplay();
+          }
         });
       }
 
@@ -420,6 +462,97 @@
           }
         });
       }
+    }
+
+    /* 4C. Mobile Bright 5-Photo Architectural Rotating Carousel (<= 767px) */
+    const heroCarousel = heroEl.querySelector("[data-hero-carousel]");
+    const heroSlides = heroCarousel ? Array.from(heroCarousel.querySelectorAll("[data-hero-slide]")) : [];
+    const heroDots = Array.from(heroEl.querySelectorAll("[data-hero-dot]"));
+    const heroCaption = heroEl.querySelector("[data-hero-slide-caption]");
+
+    if (heroCarousel && heroSlides.length > 1) {
+      const SLIDE_MS = 5400;
+      let activeSlide = 0;
+      let slideTimer = null;
+
+      const setHeroSlide = (idx, restartTimer) => {
+        const nextIdx = (idx + heroSlides.length) % heroSlides.length;
+        activeSlide = nextIdx;
+        heroSlides.forEach((slide, i) => {
+          const isCur = i === nextIdx;
+          slide.classList.toggle("is-active", isCur);
+          slide.setAttribute("aria-hidden", isCur ? "false" : "true");
+        });
+        if (heroCaption) {
+          heroCaption.textContent = heroSlides[nextIdx].getAttribute("data-slide-label") || "";
+        }
+        heroDots.forEach((dot, i) => {
+          const isCur = i === nextIdx;
+          dot.classList.remove("is-active");
+          dot.setAttribute("aria-selected", isCur ? "true" : "false");
+          if (isCur) {
+            void dot.offsetWidth;
+            dot.classList.add("is-active");
+          }
+        });
+        if (restartTimer) startCarouselTimer();
+      };
+
+      const stopCarouselTimer = () => {
+        if (slideTimer) {
+          clearInterval(slideTimer);
+          slideTimer = null;
+        }
+      };
+
+      const startCarouselTimer = () => {
+        stopCarouselTimer();
+        if (reducedMotion.matches || window.innerWidth >= 768 || document.hidden) return;
+        slideTimer = setInterval(() => {
+          if (window.innerWidth >= 768 || document.hidden) {
+            stopCarouselTimer();
+            return;
+          }
+          setHeroSlide(activeSlide + 1, false);
+        }, SLIDE_MS);
+      };
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const target = parseInt(dot.getAttribute("data-hero-dot") || "0", 10);
+          if (!Number.isNaN(target)) setHeroSlide(target, true);
+        });
+      });
+
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+      heroEl.addEventListener("touchstart", (e) => {
+        if (window.innerWidth >= 768 || !e.touches || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActive = true;
+      }, { passive: true });
+      heroEl.addEventListener("touchend", (e) => {
+        if (!swipeActive || window.innerWidth >= 768 || !e.changedTouches || !e.changedTouches.length) return;
+        swipeActive = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          setHeroSlide(activeSlide + (dx < 0 ? 1 : -1), true);
+        }
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopCarouselTimer();
+        else startCarouselTimer();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth < 768) startCarouselTimer();
+        else stopCarouselTimer();
+      }, { passive: true });
+
+      startCarouselTimer();
     }
   }
 
