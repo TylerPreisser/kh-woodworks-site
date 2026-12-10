@@ -524,12 +524,15 @@
       let rafId = null;
       let lastFrameTs = 0;
       let slidesPredecoded = false;
+      let heroInView = true;
+      let lastCaptionText = "";
 
       const wrapIdx = (i) => ((i % N) + N) % N;
 
-      const easeArchQuart = (t) => {
+      /* C-infinity architectural glide: gentle ramp to 22%, long velvety cubic settle */
+      const easeArchGlide = (t) => {
         const c = Math.max(0, Math.min(1, t));
-        return c < 0.5 ? 8 * c * c * c * c : 1 - Math.pow(-2 * c + 2, 4) / 2;
+        return 1 - Math.pow(1 - c, 3) * (1 + 1.8 * c);
       };
 
       const predecodeMobileSlides = () => {
@@ -577,7 +580,7 @@
         return wrapIdx(activeSlide + dir);
       };
 
-      const renderIdle = () => {
+      const applyIdleLayout = () => {
         const breatheRatio = reducedMotion.matches ? 0 : Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
         const breatheScale = 1 + 0.036 * breatheRatio;
         for (let i = 0; i < N; i++) {
@@ -596,17 +599,34 @@
           }
         }
         if (heroCaption) {
-          heroCaption.textContent = heroSlideLabels[activeSlide];
+          const nextLabel = heroSlideLabels[activeSlide];
+          if (lastCaptionText !== nextLabel) {
+            lastCaptionText = nextLabel;
+            heroCaption.textContent = nextLabel;
+          }
           heroCaption.style.color = "";
           heroCaption.style.transform = "translate3d(0, 0, 0)";
         }
         syncDots(activeSlide, reducedMotion.matches ? 1 : breatheRatio);
       };
 
+      /* Compositor-only per-frame idle tick: zero classList/aria/textContent churn */
+      const renderIdleFrame = () => {
+        const breatheRatio = reducedMotion.matches ? 0 : Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
+        const activeImg = heroSlideImgs[activeSlide];
+        if (activeImg) {
+          activeImg.style.transform = `translate3d(0, 0, 0) scale(${(1 + 0.036 * breatheRatio).toFixed(4)})`;
+        }
+        const activeDot = heroDots[activeSlide];
+        if (activeDot) {
+          activeDot.style.setProperty("--progress", (reducedMotion.matches ? 1 : breatheRatio).toFixed(4));
+        }
+      };
+
       const renderTransition = () => {
         const absP = Math.max(0, Math.min(1, Math.abs(signedP)));
         if (absP < 0.0005) {
-          renderIdle();
+          applyIdleLayout();
           return;
         }
         const dir = signedP >= 0 ? 1 : -1;
@@ -654,7 +674,11 @@
 
         if (heroCaption) {
           const showIncoming = absP >= 0.48;
-          heroCaption.textContent = heroSlideLabels[showIncoming ? toIdx : fromIdx];
+          const nextLabel = heroSlideLabels[showIncoming ? toIdx : fromIdx];
+          if (lastCaptionText !== nextLabel) {
+            lastCaptionText = nextLabel;
+            heroCaption.textContent = nextLabel;
+          }
           const dist = Math.abs(absP - 0.48);
           const textAlpha = Math.min(1, 0.08 + (dist / 0.22) * 0.92);
           const pillY = showIncoming ? (1 - absP) * 2.5 : -absP * 2.5;
@@ -676,7 +700,7 @@
         idleElapsed = 0;
         fromImgScale = 1;
         mode = "idle";
-        renderIdle();
+        applyIdleLayout();
       };
 
       const stopLoop = () => {
@@ -691,7 +715,7 @@
         if (window.innerWidth >= 768 || document.hidden) return false;
         if (mode === "dragging") return false;
         if (mode === "spring" || mode === "auto") return true;
-        return !carouselPaused && !reducedMotion.matches;
+        return heroInView && !carouselPaused && !reducedMotion.matches;
       };
 
       const ensureLoop = () => {
@@ -712,6 +736,16 @@
           commitSettle(cleanTarget);
           return;
         }
+        if (mode !== "idle") {
+          if (cleanTarget === getTargetForSignedP(signedP)) {
+            springTarget = signedP >= 0 ? 1 : -1;
+            mode = "spring";
+            ensureLoop();
+            return;
+          }
+          commitSettle(Math.abs(signedP) >= 0.45 ? getTargetForSignedP(signedP) : activeSlide);
+          if (cleanTarget === activeSlide) return;
+        }
         fromImgScale = 1 + 0.036 * Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
         explicitTarget = cleanTarget;
         explicitDir = dir;
@@ -730,36 +764,45 @@
           lastFrameTs = 0;
           return;
         }
-        const dtMs = lastFrameTs ? Math.min(32, Math.max(1, ts - lastFrameTs)) : 16.67;
+        const dtMs = lastFrameTs ? Math.min(80, Math.max(1, ts - lastFrameTs)) : 16.67;
         lastFrameTs = ts;
 
         if (mode === "idle") {
-          if (!carouselPaused && !reducedMotion.matches) {
+          if (heroInView && !carouselPaused && !reducedMotion.matches) {
             idleElapsed += dtMs;
             if (idleElapsed >= SLIDE_MS) {
               startAutoTransition(activeSlide + 1, 1, AUTO_TRANS_MS);
             } else {
-              renderIdle();
+              renderIdleFrame();
             }
           }
         } else if (mode === "auto") {
           autoElapsed += dtMs;
           const u = Math.min(1, autoElapsed / autoDuration);
-          signedP = autoDir * easeArchQuart(u);
+          signedP = autoDir * easeArchGlide(u);
           if (u >= 1) {
             commitSettle(getTargetForSignedP(autoDir));
           } else {
             renderTransition();
           }
         } else if (mode === "spring") {
-          const dt = dtMs / 1000;
-          const force = SPRING_K * (springTarget - signedP) - SPRING_C * springVel;
-          springVel += force * dt;
-          signedP += springVel * dt;
-          const reachedForward = springTarget === 1 && signedP >= 0.9975 && springVel >= 0;
-          const reachedBackward = springTarget === -1 && signedP <= -0.9975 && springVel <= 0;
-          const settledAtTarget = Math.abs(springTarget - signedP) < 0.0025 && Math.abs(springVel) < 0.035;
-          if (reachedForward || reachedBackward || settledAtTarget) {
+          /* Fixed 8ms sub-steps keep critically-damped ODE exact across 120Hz, 60Hz, and Low Power 30Hz */
+          let rem = dtMs / 1000;
+          let done = false;
+          while (rem > 0 && !done) {
+            const step = Math.min(0.008, rem);
+            rem -= step;
+            const force = SPRING_K * (springTarget - signedP) - SPRING_C * springVel;
+            springVel += force * step;
+            signedP += springVel * step;
+            const reachedForward = springTarget === 1 && signedP >= 0.9975 && springVel >= 0;
+            const reachedBackward = springTarget === -1 && signedP <= -0.9975 && springVel <= 0;
+            const settledAtTarget = Math.abs(springTarget - signedP) < 0.0025 && Math.abs(springVel) < 0.035;
+            if (reachedForward || reachedBackward || settledAtTarget) {
+              done = true;
+            }
+          }
+          if (done) {
             if (springTarget !== 0) {
               commitSettle(getTargetForSignedP(springTarget));
             } else {
@@ -768,7 +811,7 @@
               explicitTarget = null;
               explicitDir = 0;
               mode = "idle";
-              renderIdle();
+              applyIdleLayout();
             }
           } else {
             renderTransition();
@@ -776,6 +819,19 @@
         }
 
         ensureLoop();
+      }
+
+      /* Pause idle rAF loop completely when hero scrolls off-screen (0 Hz battery/scroll discipline) */
+      if ("IntersectionObserver" in window) {
+        const heroObs = new IntersectionObserver(
+          (entries) => {
+            if (!entries.length) return;
+            heroInView = entries[0].isIntersecting;
+            ensureLoop();
+          },
+          { threshold: 0.01 }
+        );
+        heroObs.observe(heroEl);
       }
 
       /* WCAG 2.2.2 Pause / Play toggle */
@@ -794,24 +850,15 @@
           if (Number.isNaN(target)) return;
           const clean = wrapIdx(target);
           if (clean === activeSlide && mode === "idle") return;
-          if (mode !== "idle") {
-            if (Math.abs(signedP) > 0.01 && clean === getTargetForSignedP(signedP)) {
-              springTarget = signedP >= 0 ? 1 : -1;
-              mode = "spring";
-              ensureLoop();
-              return;
-            }
-            activeSlide = displayedDot;
-            signedP = 0;
-            mode = "idle";
-          }
-          if (clean === activeSlide) {
-            commitSettle(clean);
+          if (mode !== "idle" && clean === getTargetForSignedP(signedP)) {
+            springTarget = signedP >= 0 ? 1 : -1;
+            mode = "spring";
             ensureLoop();
             return;
           }
-          const forwardSteps = (clean - activeSlide + N) % N;
-          const backwardSteps = (activeSlide - clean + N) % N;
+          const baseIdx = mode === "idle" ? activeSlide : (Math.abs(signedP) >= 0.45 ? getTargetForSignedP(signedP) : activeSlide);
+          const forwardSteps = (clean - baseIdx + N) % N;
+          const backwardSteps = (baseIdx - clean + N) % N;
           const dir = forwardSteps <= backwardSteps ? 1 : -1;
           startAutoTransition(clean, dir, DOT_TRANS_MS);
         });
@@ -821,12 +868,19 @@
       if (heroCarouselBar) {
         heroCarouselBar.addEventListener("keydown", (e) => {
           if (window.innerWidth >= 768) return;
-          if (e.key === "ArrowRight") {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault();
-            startAutoTransition(activeSlide + 1, 1, DOT_TRANS_MS);
-          } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            startAutoTransition(activeSlide - 1, -1, DOT_TRANS_MS);
+            const stepDir = e.key === "ArrowRight" ? 1 : -1;
+            const currentAnchor = mode === "idle" ? activeSlide : getTargetForSignedP(signedP);
+            if (mode !== "idle" && Math.sign(signedP) !== stepDir) {
+              /* Reverse gracefully back toward origin slide instead of snapping */
+              springTarget = 0;
+              mode = "spring";
+              ensureLoop();
+              return;
+            }
+            if (mode !== "idle") commitSettle(currentAnchor);
+            startAutoTransition(activeSlide + stepDir, stepDir, DOT_TRANS_MS);
           }
         });
       }
@@ -890,7 +944,7 @@
         dragStageW = Math.max(240, heroCarousel.clientWidth || window.innerWidth || 390);
         velSamples.length = 0;
 
-        caughtInFlight = (mode === "auto" || mode === "spring") && Math.abs(signedP) > 0.01;
+        caughtInFlight = mode === "auto" || mode === "spring";
         if (caughtInFlight) {
           stopLoop();
           dragAnchorSignedP = signedP;
@@ -972,7 +1026,7 @@
       if (document.readyState === "complete") predecodeMobileSlides();
 
       syncCarouselToggleUi();
-      renderIdle();
+      applyIdleLayout();
       ensureLoop();
     }
   }
