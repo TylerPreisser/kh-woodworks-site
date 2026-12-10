@@ -1234,7 +1234,9 @@
     const flipCard = flipStage ? flipStage.querySelector("[data-service-flip]") : null;
     const flipFront = flipStage ? flipStage.querySelector(".service-flip__front") : null;
     const flipBack = flipStage ? flipStage.querySelector(".service-flip__back") : null;
-    const flipImg = flipStage ? flipStage.querySelector("[data-flip-img]") : null;
+    const flipSlides = flipStage ? Array.from(flipStage.querySelectorAll("[data-flip-slide]")) : [];
+    const flipSlideImgs = flipSlides.map((s) => s.querySelector("img"));
+    const flipImgFallback = flipStage ? flipStage.querySelector("[data-flip-img]") : null;
     const flipNum = flipStage ? flipStage.querySelector("[data-flip-num]") : null;
     const flipKicker = flipStage ? flipStage.querySelector("[data-flip-kicker]") : null;
     const flipTitle = flipStage ? flipStage.querySelector("[data-flip-title]") : null;
@@ -1254,6 +1256,300 @@
     let activePhotoIdx = 0;
     let isCardFlipped = false;
 
+    /* 120fps Gesture-Driven Architectural Depth-Parallax Photo Engine (matches Home Hero) */
+    const SVC_SPRING_K = 280;
+    const SVC_SPRING_C = 33.5;
+    const SVC_GLIDE_MS = 760;
+    const predecodedUrls = new Set();
+    const predecodedRefs = [];
+
+    let curSlotIdx = 0;
+    let loadedNextPhotoIdx = -1;
+    let photoMode = "idle"; /* "idle" | "dragging" | "spring" | "auto" */
+    let photoSignedP = 0;
+    let photoSpringVel = 0;
+    let photoSpringTarget = 0;
+    let photoExplicitTarget = null;
+    let photoExplicitDir = 0;
+    let photoAutoElapsed = 0;
+    let photoAutoDir = 1;
+    let photoRafId = null;
+    let photoLastTs = 0;
+    let lastShownPhotoMetaIdx = -1;
+    let lastActiveThumbIdx = -1;
+    let suppressFlipClickUntil = 0;
+
+    const easeSvcArchGlide = (t) => {
+      const c = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - c, 3) * (1 + 1.8 * c);
+    };
+
+    const wrapPhotoIdx = (idx, len) => ((idx % len) + len) % len;
+
+    const preloadServicePhotos = (item) => {
+      if (!item || !item.photos || item.photos.length <= 1 || window.innerWidth > 767) return;
+      item.photos.forEach((ph) => {
+        if (!ph || !ph.src || predecodedUrls.has(ph.src)) return;
+        predecodedUrls.add(ph.src);
+        const im = new Image();
+        im.src = ph.src;
+        if (typeof im.decode === "function") im.decode().catch(() => {});
+        predecodedRefs.push(im);
+      });
+    };
+
+    const stopPhotoLoop = () => {
+      if (photoRafId !== null) {
+        cancelAnimationFrame(photoRafId);
+        photoRafId = null;
+      }
+      photoLastTs = 0;
+    };
+
+    const syncSlotImage = (slotIdx, ph, fallbackTitle) => {
+      const img = flipSlideImgs[slotIdx] || flipImgFallback;
+      if (!img || !ph) return;
+      if (img.getAttribute("src") !== ph.src) img.src = ph.src;
+      img.alt = ph.title || fallbackTitle || "";
+      img.style.objectPosition = ph.pos || "center center";
+    };
+
+    const syncThumbHighlight = (idx, scrollIntoView) => {
+      if (!flipThumbs) return;
+      if (lastActiveThumbIdx !== idx) {
+        lastActiveThumbIdx = idx;
+        Array.from(flipThumbs.querySelectorAll(".service-flip__thumb")).forEach((btn, i) => {
+          const on = i === idx;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          if (on && scrollIntoView && window.innerWidth <= 767 && typeof btn.scrollIntoView === "function") {
+            btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        });
+      }
+    };
+
+    const syncPhotoMetaText = (item, idx) => {
+      if (!item || !item.photos.length) return;
+      if (lastShownPhotoMetaIdx === idx) return;
+      lastShownPhotoMetaIdx = idx;
+      const ph = item.photos[idx];
+      if (flipNum) {
+        flipNum.textContent = item.photos.length > 1
+          ? `Photo ${idx + 1} / ${item.photos.length}`
+          : `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
+      }
+      if (flipPhotoTitle) {
+        flipPhotoTitle.textContent = ph ? (ph.title || "") : "";
+      }
+    };
+
+    const getTargetPhotoForSignedP = (sp) => {
+      const item = serviceData[activeServiceIdx];
+      if (!item || !item.photos.length) return 0;
+      const dir = sp >= 0 ? 1 : -1;
+      if (photoExplicitTarget !== null && photoExplicitDir === dir) {
+        return photoExplicitTarget;
+      }
+      return wrapPhotoIdx(activePhotoIdx + dir, item.photos.length);
+    };
+
+    const applyPhotoIdleLayout = (scrollThumb) => {
+      const item = serviceData[activeServiceIdx];
+      if (!item || !item.photos.length) return;
+      const ph = item.photos[activePhotoIdx];
+      if (flipSlides.length >= 2) {
+        syncSlotImage(curSlotIdx, ph, item.title);
+        for (let i = 0; i < 2; i++) {
+          const sl = flipSlides[i];
+          const im = flipSlideImgs[i];
+          const isCur = i === curSlotIdx;
+          sl.classList.toggle("is-active", isCur);
+          sl.classList.remove("is-stage-visible", "is-incoming-right", "is-incoming-left");
+          sl.style.transform = "translate3d(0, 0, 0)";
+          sl.style.setProperty("--recede-op", "0");
+          if (im) im.style.transform = "translate3d(0, 0, 0) scale(1)";
+        }
+      } else {
+        syncSlotImage(0, ph, item.title);
+      }
+      if (flipPhotoTitle) {
+        flipPhotoTitle.style.opacity = "1";
+        flipPhotoTitle.style.transform = "translate3d(0, 0, 0)";
+      }
+      lastShownPhotoMetaIdx = -1;
+      syncPhotoMetaText(item, activePhotoIdx);
+      lastActiveThumbIdx = -1;
+      syncThumbHighlight(activePhotoIdx, Boolean(scrollThumb));
+    };
+
+    const renderPhotoTransition = () => {
+      const item = serviceData[activeServiceIdx];
+      if (!item || item.photos.length <= 1 || flipSlides.length < 2) return;
+      const absP = Math.max(0, Math.min(1, Math.abs(photoSignedP)));
+      if (absP < 0.0005) {
+        applyPhotoIdleLayout(false);
+        return;
+      }
+      const dir = photoSignedP >= 0 ? 1 : -1;
+      const toPhotoIdx = getTargetPhotoForSignedP(photoSignedP);
+      const nextSlotIdx = 1 - curSlotIdx;
+
+      if (loadedNextPhotoIdx !== toPhotoIdx) {
+        loadedNextPhotoIdx = toPhotoIdx;
+        syncSlotImage(nextSlotIdx, item.photos[toPhotoIdx], item.title);
+      }
+
+      const outTx = -dir * absP * 22;
+      const outScale = 1 - 0.055 * absP;
+      const outDim = absP * 0.36;
+
+      const inTx = dir * (1 - absP) * 100;
+      const inImgTx = -dir * (1 - absP) * 26;
+      const inImgScale = 1.10 - 0.10 * absP;
+
+      const outSlide = flipSlides[curSlotIdx];
+      const outImg = flipSlideImgs[curSlotIdx];
+      outSlide.classList.add("is-active", "is-stage-visible");
+      outSlide.classList.remove("is-incoming-right", "is-incoming-left");
+      outSlide.style.transform = `translate3d(${outTx.toFixed(3)}%, 0, 0) scale(${outScale.toFixed(4)})`;
+      outSlide.style.setProperty("--recede-op", outDim.toFixed(4));
+      if (outImg) outImg.style.transform = "translate3d(0, 0, 0) scale(1)";
+
+      const inSlide = flipSlides[nextSlotIdx];
+      const inImg = flipSlideImgs[nextSlotIdx];
+      inSlide.classList.remove("is-active");
+      inSlide.classList.add("is-stage-visible");
+      inSlide.classList.toggle("is-incoming-right", dir > 0);
+      inSlide.classList.toggle("is-incoming-left", dir < 0);
+      inSlide.style.transform = `translate3d(${inTx.toFixed(3)}%, 0, 0)`;
+      inSlide.style.setProperty("--recede-op", "0");
+      if (inImg) {
+        inImg.style.transform = `translate3d(${inImgTx.toFixed(3)}%, 0, 0) scale(${inImgScale.toFixed(4)})`;
+      }
+
+      const showIncoming = absP >= 0.48;
+      const shownIdx = showIncoming ? toPhotoIdx : activePhotoIdx;
+      syncPhotoMetaText(item, shownIdx);
+      if (flipPhotoTitle) {
+        const dist = Math.abs(absP - 0.48);
+        const capOp = Math.min(1, 0.12 + (dist / 0.22) * 0.88);
+        const capY = showIncoming ? (1 - absP) * 3 : -absP * 3;
+        flipPhotoTitle.style.opacity = capOp.toFixed(3);
+        flipPhotoTitle.style.transform = `translate3d(0, ${capY.toFixed(2)}px, 0)`;
+      }
+      syncThumbHighlight(absP >= 0.5 ? toPhotoIdx : activePhotoIdx, false);
+    };
+
+    const commitPhotoSettle = (nextPhotoIdx, swappedFromIncoming) => {
+      const item = serviceData[activeServiceIdx];
+      if (!item || !item.photos.length) return;
+      stopPhotoLoop();
+      if (swappedFromIncoming && flipSlides.length >= 2) {
+        curSlotIdx = 1 - curSlotIdx;
+      }
+      activePhotoIdx = wrapPhotoIdx(nextPhotoIdx, item.photos.length);
+      loadedNextPhotoIdx = -1;
+      photoSignedP = 0;
+      photoSpringVel = 0;
+      photoSpringTarget = 0;
+      photoExplicitTarget = null;
+      photoExplicitDir = 0;
+      photoMode = "idle";
+      applyPhotoIdleLayout(Boolean(swappedFromIncoming));
+    };
+
+    const ensurePhotoLoop = () => {
+      if (photoMode !== "spring" && photoMode !== "auto") {
+        stopPhotoLoop();
+        return;
+      }
+      if (photoRafId === null) {
+        photoLastTs = 0;
+        photoRafId = requestAnimationFrame(tickPhotoLoop);
+      }
+    };
+
+    function tickPhotoLoop(ts) {
+      photoRafId = null;
+      const dtMs = photoLastTs ? Math.min(80, Math.max(1, ts - photoLastTs)) : 16.67;
+      photoLastTs = ts;
+
+      if (photoMode === "auto") {
+        photoAutoElapsed += dtMs;
+        const u = Math.min(1, photoAutoElapsed / SVC_GLIDE_MS);
+        photoSignedP = photoAutoDir * easeSvcArchGlide(u);
+        if (u >= 1) {
+          const dest = getTargetPhotoForSignedP(photoAutoDir);
+          commitPhotoSettle(dest, true);
+          return;
+        }
+        renderPhotoTransition();
+      } else if (photoMode === "spring") {
+        let rem = dtMs / 1000;
+        let done = false;
+        while (rem > 0 && !done) {
+          const step = Math.min(0.008, rem);
+          rem -= step;
+          const force = SVC_SPRING_K * (photoSpringTarget - photoSignedP) - SVC_SPRING_C * photoSpringVel;
+          photoSpringVel += force * step;
+          photoSignedP += photoSpringVel * step;
+          const reachedFwd = photoSpringTarget === 1 && photoSignedP >= 0.9975 && photoSpringVel >= 0;
+          const reachedBack = photoSpringTarget === -1 && photoSignedP <= -0.9975 && photoSpringVel <= 0;
+          const settled = Math.abs(photoSpringTarget - photoSignedP) < 0.0025 && Math.abs(photoSpringVel) < 0.035;
+          if (reachedFwd || reachedBack || settled) done = true;
+        }
+        if (done) {
+          if (photoSpringTarget !== 0) {
+            commitPhotoSettle(getTargetPhotoForSignedP(photoSpringTarget), true);
+          } else {
+            commitPhotoSettle(activePhotoIdx, false);
+          }
+          return;
+        }
+        renderPhotoTransition();
+      }
+
+      ensurePhotoLoop();
+    }
+
+    const settleInFlightPhoto = () => {
+      if (photoMode === "idle") return;
+      const useTarget = Math.abs(photoSignedP) >= 0.48;
+      const dest = useTarget ? getTargetPhotoForSignedP(photoSignedP) : activePhotoIdx;
+      commitPhotoSettle(dest, useTarget && loadedNextPhotoIdx === dest);
+    };
+
+    const glideToMobilePhoto = (targetIdx, preferredDir) => {
+      const item = serviceData[activeServiceIdx];
+      if (!item || !item.photos.length) return;
+      const len = item.photos.length;
+      const clean = wrapPhotoIdx(targetIdx, len);
+      if (len <= 1 || flipSlides.length < 2 || reducedMotion.matches) {
+        commitPhotoSettle(clean, false);
+        return;
+      }
+      if (photoMode !== "idle") {
+        if (clean === getTargetPhotoForSignedP(photoSignedP)) {
+          photoSpringTarget = photoSignedP >= 0 ? 1 : -1;
+          photoMode = "spring";
+          ensurePhotoLoop();
+          return;
+        }
+        settleInFlightPhoto();
+      }
+      if (clean === activePhotoIdx) return;
+      const dir = preferredDir === 1 || preferredDir === -1 ? preferredDir : (clean > activePhotoIdx ? 1 : -1);
+      photoExplicitTarget = clean;
+      photoExplicitDir = dir;
+      photoAutoDir = dir;
+      photoAutoElapsed = 0;
+      photoSignedP = dir * 0.001;
+      photoMode = "auto";
+      renderPhotoTransition();
+      ensurePhotoLoop();
+    };
+
     function setActiveChip(href, scrollChipIntoView) {
       serviceChips.forEach((c) => {
         const match = c.getAttribute("href") === href;
@@ -1267,6 +1563,7 @@
 
     function setCardFlipped(flipped) {
       if (!flipCard) return;
+      if (flipped) settleInFlightPhoto();
       const wasInFront = flipFront && flipFront.contains(document.activeElement);
       const wasInBack = flipBack && flipBack.contains(document.activeElement);
       isCardFlipped = flipped;
@@ -1289,30 +1586,7 @@
     }
 
     function renderActiveMobilePhoto(photoIdx) {
-      const item = serviceData[activeServiceIdx];
-      if (!item || !item.photos.length) return;
-      activePhotoIdx = ((photoIdx % item.photos.length) + item.photos.length) % item.photos.length;
-      const ph = item.photos[activePhotoIdx];
-      if (flipImg) {
-        flipImg.src = ph.src;
-        flipImg.alt = ph.title || item.title;
-        flipImg.style.objectPosition = ph.pos || "center center";
-      }
-      if (flipNum) {
-        flipNum.textContent = item.photos.length > 1
-          ? `Photo ${activePhotoIdx + 1} / ${item.photos.length}`
-          : `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
-      }
-      if (flipPhotoTitle) {
-        flipPhotoTitle.textContent = ph.title || "";
-      }
-      if (flipThumbs) {
-        Array.from(flipThumbs.querySelectorAll(".service-flip__thumb")).forEach((btn, i) => {
-          const on = i === activePhotoIdx;
-          btn.classList.toggle("is-active", on);
-          btn.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-      }
+      commitPhotoSettle(photoIdx, false);
     }
 
     function renderServiceView(idx, opts) {
@@ -1412,7 +1686,16 @@
 
       /* 2. Mobile Interactive Multi-Photo 3D Flip Stage */
       if (flipStage) {
+        stopPhotoLoop();
+        curSlotIdx = 0;
+        loadedNextPhotoIdx = -1;
+        photoMode = "idle";
+        photoSignedP = 0;
+        photoSpringVel = 0;
+        photoExplicitTarget = null;
+        photoExplicitDir = 0;
         setCardFlipped(false);
+        preloadServicePhotos(item);
         if (flipKicker) flipKicker.textContent = item.kicker;
         if (flipTitle) flipTitle.textContent = item.title;
         if (flipBackKicker) flipBackKicker.textContent = item.kicker;
@@ -1452,8 +1735,12 @@
               tImg.loading = "lazy";
               tBtn.appendChild(tImg);
               tBtn.addEventListener("click", () => {
-                setCardFlipped(false);
-                renderActiveMobilePhoto(pIdx);
+                if (isCardFlipped) {
+                  setCardFlipped(false);
+                  renderActiveMobilePhoto(pIdx);
+                } else {
+                  glideToMobilePhoto(pIdx);
+                }
               });
               flipThumbs.appendChild(tBtn);
             });
@@ -1502,6 +1789,7 @@
         flipStage.querySelectorAll("[data-flip-toggle]").forEach((el) => {
           el.addEventListener("click", (e) => {
             e.preventDefault();
+            if (performance.now() < suppressFlipClickUntil) return;
             setCardFlipped(!isCardFlipped);
           });
           if (el.getAttribute("role") === "button") {
@@ -1509,6 +1797,21 @@
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 setCardFlipped(!isCardFlipped);
+              } else if (!isCardFlipped && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+                const curItem = serviceData[activeServiceIdx];
+                if (curItem && curItem.photos.length > 1) {
+                  e.preventDefault();
+                  const dir = e.key === "ArrowRight" ? 1 : -1;
+                  const anchor = photoMode === "idle" ? activePhotoIdx : getTargetPhotoForSignedP(photoSignedP);
+                  if (photoMode !== "idle" && Math.sign(photoSignedP) !== dir) {
+                    photoSpringTarget = 0;
+                    photoMode = "spring";
+                    ensurePhotoLoop();
+                    return;
+                  }
+                  if (photoMode !== "idle") commitPhotoSettle(anchor, loadedNextPhotoIdx === anchor);
+                  glideToMobilePhoto(activePhotoIdx + dir, dir);
+                }
               }
             });
           }
@@ -1522,27 +1825,151 @@
         }
 
         if (flipCard) {
-          let touchX = 0;
-          let touchY = 0;
-          flipCard.addEventListener("touchstart", (e) => {
-            if (e.touches.length) {
-              touchX = e.touches[0].clientX;
-              touchY = e.touches[0].clientY;
+          let pTracking = false;
+          let pIsPhotoDrag = false;
+          let pLock = null; /* null | "x" | "y" */
+          let pStartX = 0;
+          let pStartY = 0;
+          let pAnchorSignedP = 0;
+          let pStageW = 360;
+          let pCaughtInFlight = false;
+          const pVelSamples = [];
+
+          const recordPhotoVel = (sp) => {
+            const now = performance.now();
+            pVelSamples.push({ t: now, p: sp });
+            while (pVelSamples.length > 6 || (pVelSamples.length > 2 && now - pVelSamples[0].t > 100)) {
+              pVelSamples.shift();
             }
-          }, { passive: true });
-          flipCard.addEventListener("touchend", (e) => {
-            if (!e.changedTouches.length) return;
-            const dx = e.changedTouches[0].clientX - touchX;
-            const dy = e.changedTouches[0].clientY - touchY;
-            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-              const curItem = serviceData[activeServiceIdx];
-              if (curItem && curItem.photos.length > 1 && !isCardFlipped) {
-                renderActiveMobilePhoto(dx < 0 ? activePhotoIdx + 1 : activePhotoIdx - 1);
+          };
+
+          const computePhotoReleaseVel = () => {
+            if (pVelSamples.length < 2) return 0;
+            const first = pVelSamples[0];
+            const last = pVelSamples[pVelSamples.length - 1];
+            const dtSec = (last.t - first.t) / 1000;
+            if (dtSec <= 0.004) return 0;
+            return Math.max(-6.5, Math.min(6.5, (last.p - first.p) / dtSec));
+          };
+
+          const releasePhotoSpring = (vel) => {
+            if (reducedMotion.matches) {
+              if (photoSignedP > 0.22 || vel > 1.2) {
+                const dest = getTargetPhotoForSignedP(1);
+                commitPhotoSettle(dest, loadedNextPhotoIdx === dest);
+              } else if (photoSignedP < -0.22 || vel < -1.2) {
+                const dest = getTargetPhotoForSignedP(-1);
+                commitPhotoSettle(dest, loadedNextPhotoIdx === dest);
               } else {
-                renderServiceView(dx < 0 ? activeServiceIdx + 1 : activeServiceIdx - 1, { scrollChip: true, updateHash: true });
+                commitPhotoSettle(activePhotoIdx, false);
+              }
+              return;
+            }
+            let target = 0;
+            if (photoSignedP > 0.20 || (vel > 0.85 && photoSignedP > 0.03) || vel > 1.55) {
+              target = 1;
+            } else if (photoSignedP < -0.20 || (vel < -0.85 && photoSignedP < -0.03) || vel < -1.55) {
+              target = -1;
+            }
+            photoSpringTarget = target;
+            photoSpringVel = vel;
+            photoMode = "spring";
+            ensurePhotoLoop();
+          };
+
+          flipCard.addEventListener("touchstart", (e) => {
+            if (!e.touches || e.touches.length !== 1) return;
+            const t = e.touches[0];
+            pTracking = true;
+            pLock = null;
+            pStartX = t.clientX;
+            pStartY = t.clientY;
+            pVelSamples.length = 0;
+
+            const curItem = serviceData[activeServiceIdx];
+            pIsPhotoDrag = Boolean(!isCardFlipped && curItem && curItem.photos.length > 1 && flipSlides.length >= 2 && window.innerWidth <= 767);
+            if (!pIsPhotoDrag) return;
+
+            preloadServicePhotos(curItem);
+            pStageW = Math.max(220, flipCard.clientWidth || window.innerWidth || 360);
+            pCaughtInFlight = photoMode === "auto" || photoMode === "spring";
+            if (pCaughtInFlight) {
+              stopPhotoLoop();
+              pAnchorSignedP = photoSignedP;
+              photoMode = "dragging";
+              suppressFlipClickUntil = performance.now() + 360;
+            } else {
+              pAnchorSignedP = 0;
+            }
+            recordPhotoVel(pAnchorSignedP);
+          }, { passive: true });
+
+          flipCard.addEventListener("touchmove", (e) => {
+            if (!pTracking || !pIsPhotoDrag || !e.touches || !e.touches.length) return;
+            const t = e.touches[0];
+            const dx = t.clientX - pStartX;
+            const dy = t.clientY - pStartY;
+
+            if (pLock === null) {
+              if (Math.hypot(dx, dy) < 8) return;
+              if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+                pLock = "x";
+                stopPhotoLoop();
+                photoMode = "dragging";
+                suppressFlipClickUntil = performance.now() + 450;
+              } else {
+                pLock = "y";
+                pTracking = false;
+                if (pCaughtInFlight) {
+                  pCaughtInFlight = false;
+                  releasePhotoSpring(0);
+                }
+                return;
               }
             }
-          }, { passive: true });
+
+            if (pLock === "x") {
+              if (e.cancelable) e.preventDefault();
+              const nextSp = Math.max(-1, Math.min(1, pAnchorSignedP - dx / pStageW));
+              if (photoExplicitTarget !== null && nextSp !== 0 && Math.sign(nextSp) !== photoExplicitDir) {
+                photoExplicitTarget = null;
+                photoExplicitDir = 0;
+              }
+              photoSignedP = nextSp;
+              recordPhotoVel(photoSignedP);
+              renderPhotoTransition();
+            }
+          }, { passive: false });
+
+          const finishFlipTouch = (e) => {
+            if (!pTracking) return;
+            const wasPhotoDrag = pIsPhotoDrag;
+            const wasLockedX = pLock === "x";
+            const wasCaught = pCaughtInFlight;
+            pTracking = false;
+            pIsPhotoDrag = false;
+            pLock = null;
+            pCaughtInFlight = false;
+
+            if (wasPhotoDrag) {
+              if (wasLockedX || wasCaught) {
+                suppressFlipClickUntil = performance.now() + 360;
+                releasePhotoSpring(wasLockedX ? computePhotoReleaseVel() : 0);
+              }
+              return;
+            }
+
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - pStartX;
+            const dy = e.changedTouches[0].clientY - pStartY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              suppressFlipClickUntil = performance.now() + 360;
+              renderServiceView(dx < 0 ? activeServiceIdx + 1 : activeServiceIdx - 1, { scrollChip: true, updateHash: true });
+            }
+          };
+
+          flipCard.addEventListener("touchend", finishFlipTouch, { passive: true });
+          flipCard.addEventListener("touchcancel", finishFlipTouch, { passive: true });
         }
       }
 
