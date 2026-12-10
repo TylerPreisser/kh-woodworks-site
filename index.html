@@ -150,26 +150,44 @@
          =================================================================== -->
     <section class="hero" data-hero data-ambient="kiln-dusk" data-ambient-mobile="plaster" aria-label="KH Woodworks custom cabinetry and craftsmanship">
       <div class="hero__stage">
-        <img class="hero__fallback" src="assets/hero-poster.webp" srcset="assets/hero-poster-mobile.webp 640w, assets/hero-poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="Custom hardwood cabinetry and millwork handcrafted by KH Woodworks" />
+        <picture class="hero__fallback-pic">
+          <source media="(min-width: 768px)" srcset="assets/hero-poster.webp" />
+          <img class="hero__fallback" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1280" height="720" fetchpriority="high" alt="Custom hardwood cabinetry and millwork handcrafted by KH Woodworks" />
+        </picture>
         <video class="hero__video" data-hero-video autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture controlslist="nodownload nofullscreen noplaybackrate" x-webkit-airplay="deny" data-poster-desktop="assets/hero-poster.webp" data-src-desktop="assets/hero-loop-mobile-1080.mp4" data-src-tablet="assets/hero-loop-720.mp4" aria-hidden="true"></video>
         <script>(function(){var v=document.currentScript&&document.currentScript.previousElementSibling;if(!v)return;var w=window.innerWidth||0;if(w<768){v.removeAttribute("autoplay");return;}document.documentElement.classList.add("is-dark-canvas");v.setAttribute("poster",v.getAttribute("data-poster-desktop")||"");if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return;}v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.preload="auto";v.src=w>=1024?(v.getAttribute("data-src-desktop")||""):(v.getAttribute("data-src-tablet")||"");v.load();var show=function(){if(!v.paused&&v.readyState>=2)v.classList.add("is-playing");};v.addEventListener("playing",show);v.addEventListener("timeupdate",show,{once:true});v.addEventListener("canplay",function(){if(v.paused){var p=v.play();if(p&&p.then)p.then(show).catch(function(){});}});var p=v.play();if(p&&p.then)p.then(show).catch(function(){});})();</script>
 
         <!-- Mobile-Dedicated Bright Daylight Architectural Carousel (<= 767px) -->
         <div class="hero-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Featured KH Woodworks projects">
           <div class="hero-carousel__slide is-active" data-hero-slide data-slide-label="Painted Island Kitchen" data-slide-cat="Kitchens">
-            <img src="assets/showcase/green-island-kitchen.webp" width="864" height="1152" fetchpriority="high" decoding="async" alt="Custom white perimeter kitchen cabinetry paired with a painted deep-teal center island" style="object-position: 50% 42%;" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/showcase/green-island-kitchen.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="864" height="1152" fetchpriority="high" decoding="async" alt="Custom white perimeter kitchen cabinetry paired with a painted deep-teal center island" style="object-position: 50% 42%;" />
+            </picture>
           </div>
           <div class="hero-carousel__slide" data-hero-slide data-slide-label="Knotty Hickory &amp; Black Island" data-slide-cat="Kitchens" aria-hidden="true">
-            <img src="assets/showcase/hickory-black-island.webp" width="864" height="1152" loading="eager" decoding="async" alt="Natural knotty hickory custom cabinetry contrasted with a matte black island" style="object-position: 50% 40%;" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/showcase/hickory-black-island.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="864" height="1152" loading="eager" decoding="async" alt="Natural knotty hickory custom cabinetry contrasted with a matte black island" style="object-position: 50% 40%;" />
+            </picture>
           </div>
           <div class="hero-carousel__slide" data-hero-slide data-slide-label="Custom Laundry &amp; Shelving" data-slide-cat="Laundry &amp; Mudrooms" aria-hidden="true">
-            <img src="assets/showcase/laundry-mudroom.webp" width="864" height="1152" loading="lazy" decoding="async" alt="Custom stained laundry cabinetry, white vertical tile, and floating oak shelves" style="object-position: 50% 38%;" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/showcase/laundry-mudroom.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="864" height="1152" loading="lazy" decoding="async" alt="Custom stained laundry cabinetry, white vertical tile, and floating oak shelves" style="object-position: 50% 38%;" />
+            </picture>
           </div>
           <div class="hero-carousel__slide" data-hero-slide data-slide-label="Warm White-Oak Kitchen" data-slide-cat="Kitchens" aria-hidden="true">
-            <img src="assets/showcase/warm-oak-kitchen.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Sunlit natural white-oak custom kitchen cabinetry with farmhouse sink and brass faucet" style="object-position: 36% 52%;" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/showcase/warm-oak-kitchen.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1344" height="756" loading="lazy" decoding="async" alt="Sunlit natural white-oak custom kitchen cabinetry with farmhouse sink and brass faucet" style="object-position: 36% 52%;" />
+            </picture>
           </div>
           <div class="hero-carousel__slide" data-hero-slide data-slide-label="Commercial Reception Desk" data-slide-cat="Commercial" aria-hidden="true">
-            <img src="assets/showcase/commercial-reception.webp" width="1152" height="864" loading="lazy" decoding="async" alt="Custom L-shaped honey-wood commercial reception desk in a brick loft lobby" style="object-position: 46% 52%;" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/showcase/commercial-reception.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1152" height="864" loading="lazy" decoding="async" alt="Custom L-shaped honey-wood commercial reception desk in a brick loft lobby" style="object-position: 46% 52%;" />
+            </picture>
           </div>
         </div>
       </div>
@@ -181,12 +199,18 @@
       <div class="hero__ui">
         <div class="hero__carousel-bar" data-hero-carousel-bar>
           <span class="hero__slide-pill" data-hero-slide-caption>Painted Island Kitchen</span>
-          <div class="hero__slide-dots" role="tablist" aria-label="Select featured build">
-            <button class="hero__slide-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Show Painted Island Kitchen" data-hero-dot="0"><span></span></button>
-            <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Knotty Hickory and Black Island" data-hero-dot="1"><span></span></button>
-            <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Custom Laundry and Shelving" data-hero-dot="2"><span></span></button>
-            <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Warm White-Oak Kitchen" data-hero-dot="3"><span></span></button>
-            <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Commercial Reception Desk" data-hero-dot="4"><span></span></button>
+          <div class="hero__carousel-controls">
+            <div class="hero__slide-dots" role="tablist" aria-label="Select featured build">
+              <button class="hero__slide-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Show Painted Island Kitchen" data-hero-dot="0"><span></span></button>
+              <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Knotty Hickory and Black Island" data-hero-dot="1"><span></span></button>
+              <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Custom Laundry and Shelving" data-hero-dot="2"><span></span></button>
+              <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Warm White-Oak Kitchen" data-hero-dot="3"><span></span></button>
+              <button class="hero__slide-dot" type="button" role="tab" aria-selected="false" aria-label="Show Commercial Reception Desk" data-hero-dot="4"><span></span></button>
+            </div>
+            <button class="hero__carousel-toggle" type="button" data-hero-carousel-toggle aria-pressed="false" aria-label="Pause photo rotation">
+              <svg data-carousel-pause width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+              <svg data-carousel-play width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="7,4 20,12 7,20" /></svg>
+            </button>
           </div>
         </div>
 

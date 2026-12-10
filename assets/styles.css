@@ -3126,6 +3126,7 @@ body.is-on-dark .mobile-dock__quote {
     overflow: hidden;
   }
   .hero::after,
+  .hero__fallback-pic,
   .hero__fallback,
   .hero__video,
   .hero__scrim,
@@ -3157,6 +3158,11 @@ body.is-on-dark .mobile-dock__quote {
   .hero-carousel__slide.is-active {
     opacity: 1;
     z-index: 2;
+  }
+  .hero-carousel__slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .hero-carousel__slide img {
     width: 100%;
@@ -3218,15 +3224,21 @@ body.is-on-dark .mobile-dock__quote {
     letter-spacing: 0.02em;
     color: var(--ink);
     white-space: nowrap;
-    max-width: 58%;
+    max-width: 50%;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .hero__carousel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
   .hero__slide-dots {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 0 8px;
+    gap: 3px;
+    padding: 0 7px;
     height: 28px;
     border-radius: var(--radius-pill);
     background: rgba(249, 246, 240, 0.78);
@@ -3234,6 +3246,31 @@ body.is-on-dark .mobile-dock__quote {
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 6px 20px rgba(23, 20, 16, 0.12);
+  }
+  .hero__carousel-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(249, 246, 240, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 6px 20px rgba(23, 20, 16, 0.12);
+    color: var(--ink);
+    touch-action: manipulation;
+  }
+  .hero__carousel-toggle::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+  .hero__carousel-bar.is-paused .hero__slide-dot.is-active span::after {
+    animation-play-state: paused;
   }
   .hero__slide-dot {
     position: relative;

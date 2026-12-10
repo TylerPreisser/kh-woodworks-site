@@ -466,14 +466,28 @@
 
     /* 4C. Mobile Bright 5-Photo Architectural Rotating Carousel (<= 767px) */
     const heroCarousel = heroEl.querySelector("[data-hero-carousel]");
+    const heroCarouselBar = heroEl.querySelector("[data-hero-carousel-bar]");
     const heroSlides = heroCarousel ? Array.from(heroCarousel.querySelectorAll("[data-hero-slide]")) : [];
     const heroDots = Array.from(heroEl.querySelectorAll("[data-hero-dot]"));
     const heroCaption = heroEl.querySelector("[data-hero-slide-caption]");
+    const heroCarouselToggle = heroEl.querySelector("[data-hero-carousel-toggle]");
 
     if (heroCarousel && heroSlides.length > 1) {
       const SLIDE_MS = 5400;
       let activeSlide = 0;
       let slideTimer = null;
+      let carouselPaused = reducedMotion.matches;
+
+      const syncCarouselToggleUi = () => {
+        if (heroCarouselBar) heroCarouselBar.classList.toggle("is-paused", carouselPaused);
+        if (!heroCarouselToggle) return;
+        heroCarouselToggle.setAttribute("aria-pressed", carouselPaused ? "true" : "false");
+        heroCarouselToggle.setAttribute("aria-label", carouselPaused ? "Play photo rotation" : "Pause photo rotation");
+        const pIcon = heroCarouselToggle.querySelector("[data-carousel-pause]");
+        const plIcon = heroCarouselToggle.querySelector("[data-carousel-play]");
+        if (pIcon) pIcon.toggleAttribute("hidden", carouselPaused);
+        if (plIcon) plIcon.toggleAttribute("hidden", !carouselPaused);
+      };
 
       const setHeroSlide = (idx, restartTimer) => {
         const nextIdx = (idx + heroSlides.length) % heroSlides.length;
@@ -495,7 +509,7 @@
             dot.classList.add("is-active");
           }
         });
-        if (restartTimer) startCarouselTimer();
+        if (restartTimer && !carouselPaused) startCarouselTimer(true);
       };
 
       const stopCarouselTimer = () => {
@@ -505,17 +519,30 @@
         }
       };
 
-      const startCarouselTimer = () => {
+      const startCarouselTimer = (forceRestart) => {
+        if (carouselPaused || reducedMotion.matches || window.innerWidth >= 768 || document.hidden) {
+          stopCarouselTimer();
+          return;
+        }
+        if (slideTimer && !forceRestart) return;
         stopCarouselTimer();
-        if (reducedMotion.matches || window.innerWidth >= 768 || document.hidden) return;
         slideTimer = setInterval(() => {
-          if (window.innerWidth >= 768 || document.hidden) {
+          if (carouselPaused || window.innerWidth >= 768 || document.hidden) {
             stopCarouselTimer();
             return;
           }
           setHeroSlide(activeSlide + 1, false);
         }, SLIDE_MS);
       };
+
+      if (heroCarouselToggle) {
+        heroCarouselToggle.addEventListener("click", () => {
+          carouselPaused = !carouselPaused;
+          syncCarouselToggleUi();
+          if (carouselPaused) stopCarouselTimer();
+          else startCarouselTimer(true);
+        });
+      }
 
       heroDots.forEach((dot) => {
         dot.addEventListener("click", () => {
@@ -545,14 +572,15 @@
 
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) stopCarouselTimer();
-        else startCarouselTimer();
+        else startCarouselTimer(false);
       });
       window.addEventListener("resize", () => {
-        if (window.innerWidth < 768) startCarouselTimer();
+        if (window.innerWidth < 768) startCarouselTimer(false);
         else stopCarouselTimer();
       }, { passive: true });
 
-      startCarouselTimer();
+      syncCarouselToggleUi();
+      startCarouselTimer(false);
     }
   }
 
