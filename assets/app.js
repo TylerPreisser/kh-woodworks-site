@@ -1264,18 +1264,18 @@
     const predecodedRefs = [];
 
     let curSlotIdx = 0;
-    let loadedNextPhotoIdx = -1;
+    let loadedNextKey = "";
     let photoMode = "idle"; /* "idle" | "dragging" | "spring" | "auto" */
     let photoSignedP = 0;
     let photoSpringVel = 0;
     let photoSpringTarget = 0;
-    let photoExplicitTarget = null;
+    let photoExplicitTarget = null; /* { serviceIdx, photoIdx } */
     let photoExplicitDir = 0;
     let photoAutoElapsed = 0;
     let photoAutoDir = 1;
     let photoRafId = null;
     let photoLastTs = 0;
-    let lastShownPhotoMetaIdx = -1;
+    let lastShownMetaKey = "";
     let lastActiveThumbIdx = -1;
     let suppressFlipClickUntil = 0;
 
@@ -1284,18 +1284,30 @@
       return 1 - Math.pow(1 - c, 3) * (1 + 1.8 * c);
     };
 
+    const wrapServiceIdx = (idx) => ((idx % serviceData.length) + serviceData.length) % serviceData.length;
     const wrapPhotoIdx = (idx, len) => ((idx % len) + len) % len;
+    const targetKey = (t) => `${t.serviceIdx}:${t.photoIdx}`;
 
-    const preloadServicePhotos = (item) => {
-      if (!item || !item.photos || item.photos.length <= 1 || window.innerWidth > 767) return;
-      item.photos.forEach((ph) => {
-        if (!ph || !ph.src || predecodedUrls.has(ph.src)) return;
-        predecodedUrls.add(ph.src);
-        const im = new Image();
-        im.src = ph.src;
-        if (typeof im.decode === "function") im.decode().catch(() => {});
-        predecodedRefs.push(im);
-      });
+    const preloadUrl = (src) => {
+      if (!src || predecodedUrls.has(src)) return;
+      predecodedUrls.add(src);
+      const im = new Image();
+      im.src = src;
+      if (typeof im.decode === "function") im.decode().catch(() => {});
+      predecodedRefs.push(im);
+    };
+
+    const preloadServicePhotos = (svcIdx) => {
+      if (!serviceData.length || window.innerWidth > 767) return;
+      const item = serviceData[svcIdx];
+      if (item && item.photos) item.photos.forEach((ph) => ph && preloadUrl(ph.src));
+      /* Preload boundary neighbor photos so cross-category swipes never flash blank */
+      const nextSvc = serviceData[wrapServiceIdx(svcIdx + 1)];
+      if (nextSvc && nextSvc.photos && nextSvc.photos.length) preloadUrl(nextSvc.photos[0].src);
+      const prevSvc = serviceData[wrapServiceIdx(svcIdx - 1)];
+      if (prevSvc && prevSvc.photos && prevSvc.photos.length) {
+        preloadUrl(prevSvc.photos[prevSvc.photos.length - 1].src);
+      }
     };
 
     const stopPhotoLoop = () => {
@@ -1329,29 +1341,44 @@
       }
     };
 
-    const syncPhotoMetaText = (item, idx) => {
+    const syncCardFaceMeta = (svcIdx, photoIdx) => {
+      const item = serviceData[svcIdx];
       if (!item || !item.photos.length) return;
-      if (lastShownPhotoMetaIdx === idx) return;
-      lastShownPhotoMetaIdx = idx;
-      const ph = item.photos[idx];
+      const key = `${svcIdx}:${photoIdx}`;
+      if (lastShownMetaKey === key) return;
+      lastShownMetaKey = key;
+      const ph = item.photos[photoIdx];
+      if (flipKicker) flipKicker.textContent = item.kicker;
+      if (flipTitle) flipTitle.textContent = item.title;
       if (flipNum) {
         flipNum.textContent = item.photos.length > 1
-          ? `Photo ${idx + 1} / ${item.photos.length}`
-          : `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
+          ? `Photo ${photoIdx + 1} / ${item.photos.length}`
+          : `${String(svcIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
       }
       if (flipPhotoTitle) {
         flipPhotoTitle.textContent = ph ? (ph.title || "") : "";
       }
     };
 
-    const getTargetPhotoForSignedP = (sp) => {
+    /* Continuous non-looping category progression:
+       swipe past the last photo -> next service Photo 1; swipe past Photo 1 -> prev service last photo */
+    const resolveSwipeTarget = (sp) => {
       const item = serviceData[activeServiceIdx];
-      if (!item || !item.photos.length) return 0;
+      const len = item && item.photos ? item.photos.length : 1;
       const dir = sp >= 0 ? 1 : -1;
       if (photoExplicitTarget !== null && photoExplicitDir === dir) {
         return photoExplicitTarget;
       }
-      return wrapPhotoIdx(activePhotoIdx + dir, item.photos.length);
+      const nextPhoto = activePhotoIdx + dir;
+      if (nextPhoto >= 0 && nextPhoto < len) {
+        return { serviceIdx: activeServiceIdx, photoIdx: nextPhoto };
+      }
+      const nextSvc = wrapServiceIdx(activeServiceIdx + dir);
+      const nextPhotos = serviceData[nextSvc].photos;
+      return {
+        serviceIdx: nextSvc,
+        photoIdx: dir > 0 ? 0 : Math.max(0, nextPhotos.length - 1),
+      };
     };
 
     const applyPhotoIdleLayout = (scrollThumb) => {
@@ -1373,31 +1400,35 @@
       } else {
         syncSlotImage(0, ph, item.title);
       }
+      if (flipKicker) flipKicker.style.opacity = "1";
+      if (flipTitle) flipTitle.style.opacity = "1";
       if (flipPhotoTitle) {
         flipPhotoTitle.style.opacity = "1";
         flipPhotoTitle.style.transform = "translate3d(0, 0, 0)";
       }
-      lastShownPhotoMetaIdx = -1;
-      syncPhotoMetaText(item, activePhotoIdx);
+      lastShownMetaKey = "";
+      syncCardFaceMeta(activeServiceIdx, activePhotoIdx);
       lastActiveThumbIdx = -1;
       syncThumbHighlight(activePhotoIdx, Boolean(scrollThumb));
     };
 
     const renderPhotoTransition = () => {
-      const item = serviceData[activeServiceIdx];
-      if (!item || item.photos.length <= 1 || flipSlides.length < 2) return;
+      if (!serviceData.length || flipSlides.length < 2) return;
       const absP = Math.max(0, Math.min(1, Math.abs(photoSignedP)));
       if (absP < 0.0005) {
         applyPhotoIdleLayout(false);
         return;
       }
       const dir = photoSignedP >= 0 ? 1 : -1;
-      const toPhotoIdx = getTargetPhotoForSignedP(photoSignedP);
+      const dest = resolveSwipeTarget(photoSignedP);
+      const destItem = serviceData[dest.serviceIdx];
+      if (!destItem || !destItem.photos.length) return;
       const nextSlotIdx = 1 - curSlotIdx;
+      const key = targetKey(dest);
 
-      if (loadedNextPhotoIdx !== toPhotoIdx) {
-        loadedNextPhotoIdx = toPhotoIdx;
-        syncSlotImage(nextSlotIdx, item.photos[toPhotoIdx], item.title);
+      if (loadedNextKey !== key) {
+        loadedNextKey = key;
+        syncSlotImage(nextSlotIdx, destItem.photos[dest.photoIdx], destItem.title);
       }
 
       const outTx = -dir * absP * 22;
@@ -1429,33 +1460,55 @@
       }
 
       const showIncoming = absP >= 0.48;
-      const shownIdx = showIncoming ? toPhotoIdx : activePhotoIdx;
-      syncPhotoMetaText(item, shownIdx);
+      const shownSvcIdx = showIncoming ? dest.serviceIdx : activeServiceIdx;
+      const shownPhotoIdx = showIncoming ? dest.photoIdx : activePhotoIdx;
+      syncCardFaceMeta(shownSvcIdx, shownPhotoIdx);
+
+      const dist = Math.abs(absP - 0.48);
+      const capOp = Math.min(1, 0.12 + (dist / 0.22) * 0.88);
+      const capY = showIncoming ? (1 - absP) * 3 : -absP * 3;
+      const crossingService = dest.serviceIdx !== activeServiceIdx;
+      if (flipKicker) flipKicker.style.opacity = crossingService ? capOp.toFixed(3) : "1";
+      if (flipTitle) flipTitle.style.opacity = crossingService ? capOp.toFixed(3) : "1";
       if (flipPhotoTitle) {
-        const dist = Math.abs(absP - 0.48);
-        const capOp = Math.min(1, 0.12 + (dist / 0.22) * 0.88);
-        const capY = showIncoming ? (1 - absP) * 3 : -absP * 3;
         flipPhotoTitle.style.opacity = capOp.toFixed(3);
         flipPhotoTitle.style.transform = `translate3d(0, ${capY.toFixed(2)}px, 0)`;
       }
-      syncThumbHighlight(absP >= 0.5 ? toPhotoIdx : activePhotoIdx, false);
+      if (!crossingService) {
+        syncThumbHighlight(absP >= 0.5 ? dest.photoIdx : activePhotoIdx, false);
+      }
     };
 
-    const commitPhotoSettle = (nextPhotoIdx, swappedFromIncoming) => {
-      const item = serviceData[activeServiceIdx];
-      if (!item || !item.photos.length) return;
+    const commitSwipeSettle = (dest, swappedFromIncoming) => {
+      const target = typeof dest === "number"
+        ? { serviceIdx: activeServiceIdx, photoIdx: dest }
+        : dest;
+      const targetItem = serviceData[target.serviceIdx];
+      if (!targetItem || !targetItem.photos.length) return;
+      const crossingService = target.serviceIdx !== activeServiceIdx;
       stopPhotoLoop();
       if (swappedFromIncoming && flipSlides.length >= 2) {
         curSlotIdx = 1 - curSlotIdx;
       }
-      activePhotoIdx = wrapPhotoIdx(nextPhotoIdx, item.photos.length);
-      loadedNextPhotoIdx = -1;
+      loadedNextKey = "";
       photoSignedP = 0;
       photoSpringVel = 0;
       photoSpringTarget = 0;
       photoExplicitTarget = null;
       photoExplicitDir = 0;
       photoMode = "idle";
+
+      if (crossingService) {
+        renderServiceView(target.serviceIdx, {
+          scrollChip: true,
+          updateHash: true,
+          startPhotoIdx: target.photoIdx,
+          preserveActiveSlot: Boolean(swappedFromIncoming),
+        });
+        return;
+      }
+
+      activePhotoIdx = wrapPhotoIdx(target.photoIdx, targetItem.photos.length);
       applyPhotoIdleLayout(Boolean(swappedFromIncoming));
     };
 
@@ -1480,8 +1533,8 @@
         const u = Math.min(1, photoAutoElapsed / SVC_GLIDE_MS);
         photoSignedP = photoAutoDir * easeSvcArchGlide(u);
         if (u >= 1) {
-          const dest = getTargetPhotoForSignedP(photoAutoDir);
-          commitPhotoSettle(dest, true);
+          const dest = resolveSwipeTarget(photoAutoDir);
+          commitSwipeSettle(dest, true);
           return;
         }
         renderPhotoTransition();
@@ -1501,9 +1554,9 @@
         }
         if (done) {
           if (photoSpringTarget !== 0) {
-            commitPhotoSettle(getTargetPhotoForSignedP(photoSpringTarget), true);
+            commitSwipeSettle(resolveSwipeTarget(photoSpringTarget), true);
           } else {
-            commitPhotoSettle(activePhotoIdx, false);
+            commitSwipeSettle({ serviceIdx: activeServiceIdx, photoIdx: activePhotoIdx }, false);
           }
           return;
         }
@@ -1516,21 +1569,26 @@
     const settleInFlightPhoto = () => {
       if (photoMode === "idle") return;
       const useTarget = Math.abs(photoSignedP) >= 0.48;
-      const dest = useTarget ? getTargetPhotoForSignedP(photoSignedP) : activePhotoIdx;
-      commitPhotoSettle(dest, useTarget && loadedNextPhotoIdx === dest);
+      const dest = useTarget
+        ? resolveSwipeTarget(photoSignedP)
+        : { serviceIdx: activeServiceIdx, photoIdx: activePhotoIdx };
+      commitSwipeSettle(dest, useTarget && loadedNextKey === targetKey(dest));
     };
 
-    const glideToMobilePhoto = (targetIdx, preferredDir) => {
-      const item = serviceData[activeServiceIdx];
-      if (!item || !item.photos.length) return;
-      const len = item.photos.length;
-      const clean = wrapPhotoIdx(targetIdx, len);
-      if (len <= 1 || flipSlides.length < 2 || reducedMotion.matches) {
-        commitPhotoSettle(clean, false);
+    const glideToTarget = (target, preferredDir) => {
+      const destItem = serviceData[target.serviceIdx];
+      if (!destItem || !destItem.photos.length) return;
+      const clean = {
+        serviceIdx: wrapServiceIdx(target.serviceIdx),
+        photoIdx: wrapPhotoIdx(target.photoIdx, destItem.photos.length),
+      };
+      if (flipSlides.length < 2 || reducedMotion.matches) {
+        commitSwipeSettle(clean, false);
         return;
       }
       if (photoMode !== "idle") {
-        if (clean === getTargetPhotoForSignedP(photoSignedP)) {
+        const curDest = resolveSwipeTarget(photoSignedP);
+        if (curDest.serviceIdx === clean.serviceIdx && curDest.photoIdx === clean.photoIdx) {
           photoSpringTarget = photoSignedP >= 0 ? 1 : -1;
           photoMode = "spring";
           ensurePhotoLoop();
@@ -1538,8 +1596,10 @@
         }
         settleInFlightPhoto();
       }
-      if (clean === activePhotoIdx) return;
-      const dir = preferredDir === 1 || preferredDir === -1 ? preferredDir : (clean > activePhotoIdx ? 1 : -1);
+      if (clean.serviceIdx === activeServiceIdx && clean.photoIdx === activePhotoIdx) return;
+      const dir = preferredDir === 1 || preferredDir === -1
+        ? preferredDir
+        : (clean.serviceIdx === activeServiceIdx ? (clean.photoIdx > activePhotoIdx ? 1 : -1) : 1);
       photoExplicitTarget = clean;
       photoExplicitDir = dir;
       photoAutoDir = dir;
@@ -1548,6 +1608,24 @@
       photoMode = "auto";
       renderPhotoTransition();
       ensurePhotoLoop();
+    };
+
+    const glideToMobilePhoto = (targetIdx, preferredDir) => {
+      glideToTarget({ serviceIdx: activeServiceIdx, photoIdx: targetIdx }, preferredDir);
+    };
+
+    const stepMobileGallery = (dir) => {
+      if (photoMode !== "idle") {
+        if (Math.sign(photoSignedP) !== dir) {
+          photoSpringTarget = 0;
+          photoMode = "spring";
+          ensurePhotoLoop();
+          return;
+        }
+        const curDest = resolveSwipeTarget(photoSignedP);
+        commitSwipeSettle(curDest, loadedNextKey === targetKey(curDest));
+      }
+      glideToTarget(resolveSwipeTarget(dir), dir);
     };
 
     function setActiveChip(href, scrollChipIntoView) {
@@ -1586,15 +1664,18 @@
     }
 
     function renderActiveMobilePhoto(photoIdx) {
-      commitPhotoSettle(photoIdx, false);
+      commitSwipeSettle({ serviceIdx: activeServiceIdx, photoIdx }, false);
     }
 
     function renderServiceView(idx, opts) {
       if (!serviceData.length) return;
       const options = opts || {};
-      activeServiceIdx = ((idx % serviceData.length) + serviceData.length) % serviceData.length;
-      activePhotoIdx = 0;
+      activeServiceIdx = wrapServiceIdx(idx);
       const item = serviceData[activeServiceIdx];
+      const initPhoto = typeof options.startPhotoIdx === "number"
+        ? Math.max(0, Math.min(item.photos.length - 1, options.startPhotoIdx))
+        : 0;
+      activePhotoIdx = initPhoto;
       const lead = item.photos[0];
       const padNum = `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
 
@@ -1687,15 +1768,15 @@
       /* 2. Mobile Interactive Multi-Photo 3D Flip Stage */
       if (flipStage) {
         stopPhotoLoop();
-        curSlotIdx = 0;
-        loadedNextPhotoIdx = -1;
+        if (!options.preserveActiveSlot) curSlotIdx = 0;
+        loadedNextKey = "";
         photoMode = "idle";
         photoSignedP = 0;
         photoSpringVel = 0;
         photoExplicitTarget = null;
         photoExplicitDir = 0;
         setCardFlipped(false);
-        preloadServicePhotos(item);
+        preloadServicePhotos(activeServiceIdx);
         if (flipKicker) flipKicker.textContent = item.kicker;
         if (flipTitle) flipTitle.textContent = item.title;
         if (flipBackKicker) flipBackKicker.textContent = item.kicker;
@@ -1726,9 +1807,9 @@
             item.photos.forEach((ph, pIdx) => {
               const tBtn = document.createElement("button");
               tBtn.type = "button";
-              tBtn.className = "service-flip__thumb" + (pIdx === 0 ? " is-active" : "");
+              tBtn.className = "service-flip__thumb" + (pIdx === initPhoto ? " is-active" : "");
               tBtn.setAttribute("aria-label", `View photo ${pIdx + 1}: ${ph.title}`);
-              tBtn.setAttribute("aria-pressed", pIdx === 0 ? "true" : "false");
+              tBtn.setAttribute("aria-pressed", pIdx === initPhoto ? "true" : "false");
               const tImg = document.createElement("img");
               tImg.src = ph.thumb || ph.src;
               tImg.alt = "";
@@ -1748,11 +1829,11 @@
             flipThumbs.hidden = true;
           }
         }
-        renderActiveMobilePhoto(0);
+        applyPhotoIdleLayout(initPhoto > 0);
         if (flipCounter) {
           flipCounter.textContent = item.photos.length > 1
             ? `${padNum} · Swipe photos or tap card`
-            : `${padNum} · Tap card for details`;
+            : `${padNum} · Swipe or tap card`;
         }
       }
 
@@ -1798,19 +1879,9 @@
                 e.preventDefault();
                 setCardFlipped(!isCardFlipped);
               } else if (!isCardFlipped && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-                const curItem = serviceData[activeServiceIdx];
-                if (curItem && curItem.photos.length > 1) {
+                if (serviceData.length > 0) {
                   e.preventDefault();
-                  const dir = e.key === "ArrowRight" ? 1 : -1;
-                  const anchor = photoMode === "idle" ? activePhotoIdx : getTargetPhotoForSignedP(photoSignedP);
-                  if (photoMode !== "idle" && Math.sign(photoSignedP) !== dir) {
-                    photoSpringTarget = 0;
-                    photoMode = "spring";
-                    ensurePhotoLoop();
-                    return;
-                  }
-                  if (photoMode !== "idle") commitPhotoSettle(anchor, loadedNextPhotoIdx === anchor);
-                  glideToMobilePhoto(activePhotoIdx + dir, dir);
+                  stepMobileGallery(e.key === "ArrowRight" ? 1 : -1);
                 }
               }
             });
@@ -1855,13 +1926,13 @@
           const releasePhotoSpring = (vel) => {
             if (reducedMotion.matches) {
               if (photoSignedP > 0.22 || vel > 1.2) {
-                const dest = getTargetPhotoForSignedP(1);
-                commitPhotoSettle(dest, loadedNextPhotoIdx === dest);
+                const dest = resolveSwipeTarget(1);
+                commitSwipeSettle(dest, loadedNextKey === targetKey(dest));
               } else if (photoSignedP < -0.22 || vel < -1.2) {
-                const dest = getTargetPhotoForSignedP(-1);
-                commitPhotoSettle(dest, loadedNextPhotoIdx === dest);
+                const dest = resolveSwipeTarget(-1);
+                commitSwipeSettle(dest, loadedNextKey === targetKey(dest));
               } else {
-                commitPhotoSettle(activePhotoIdx, false);
+                commitSwipeSettle({ serviceIdx: activeServiceIdx, photoIdx: activePhotoIdx }, false);
               }
               return;
             }
@@ -1886,11 +1957,10 @@
             pStartY = t.clientY;
             pVelSamples.length = 0;
 
-            const curItem = serviceData[activeServiceIdx];
-            pIsPhotoDrag = Boolean(!isCardFlipped && curItem && curItem.photos.length > 1 && flipSlides.length >= 2 && window.innerWidth <= 767);
+            pIsPhotoDrag = Boolean(!isCardFlipped && flipSlides.length >= 2 && serviceData.length > 0 && window.innerWidth <= 767);
             if (!pIsPhotoDrag) return;
 
-            preloadServicePhotos(curItem);
+            preloadServicePhotos(activeServiceIdx);
             pStageW = Math.max(220, flipCard.clientWidth || window.innerWidth || 360);
             pCaughtInFlight = photoMode === "auto" || photoMode === "spring";
             if (pCaughtInFlight) {
