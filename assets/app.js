@@ -119,6 +119,28 @@
       }
     }
 
+    if (isMobileView) {
+      let overDark = false;
+      let darkChrome = false;
+      if (cachedDarkRanges.length) {
+        const navCrossY = sy + 96;
+        const navBottomY = sy + 40;
+        const statusCrossY = sy + 56;
+        const statusBottomY = sy + 24;
+        for (let i = 0; i < cachedDarkRanges.length; i++) {
+          const r = cachedDarkRanges[i];
+          if (r.top <= navCrossY && r.bottom >= navBottomY) overDark = true;
+          if (r.top <= statusCrossY && r.bottom >= statusBottomY) darkChrome = true;
+        }
+      }
+      if (lastDarkCanvas !== darkChrome) {
+        lastDarkCanvas = darkChrome;
+        document.documentElement.classList.toggle("is-dark-canvas", darkChrome);
+      }
+      document.body.classList.toggle("is-on-dark", overDark);
+      return;
+    }
+
     let warmOp = 0;
     let duskOp = 0;
     let ambientDarkMix = 0;
@@ -169,7 +191,7 @@
       }
     }
 
-    const darkChrome = overDark || (!isMobileView && navMode === "hero" && !isScrolledHero);
+    const darkChrome = overDark || (navMode === "hero" && !isScrolledHero);
     if (lastDarkCanvas !== darkChrome) {
       lastDarkCanvas = darkChrome;
       document.documentElement.classList.toggle("is-dark-canvas", darkChrome);
@@ -464,19 +486,77 @@
       }
     }
 
-    /* 4C. Mobile Bright 5-Photo Architectural Rotating Carousel (<= 767px) */
+    /* 4C. Mobile 120fps Gesture-Driven Architectural Depth-Parallax Carousel (<= 767px) */
     const heroCarousel = heroEl.querySelector("[data-hero-carousel]");
     const heroCarouselBar = heroEl.querySelector("[data-hero-carousel-bar]");
     const heroSlides = heroCarousel ? Array.from(heroCarousel.querySelectorAll("[data-hero-slide]")) : [];
+    const heroSlideImgs = heroSlides.map((s) => s.querySelector("img"));
+    const heroSlideLabels = heroSlides.map((s) => s.getAttribute("data-slide-label") || "");
     const heroDots = Array.from(heroEl.querySelectorAll("[data-hero-dot]"));
     const heroCaption = heroEl.querySelector("[data-hero-slide-caption]");
     const heroCarouselToggle = heroEl.querySelector("[data-hero-carousel-toggle]");
 
     if (heroCarousel && heroSlides.length > 1) {
+      const N = heroSlides.length;
       const SLIDE_MS = 5400;
+      const AUTO_TRANS_MS = 1120;
+      const DOT_TRANS_MS = 900;
+      const SPRING_K = 280;
+      const SPRING_C = 33.5; /* critically damped: 2 * sqrt(280) ~= 33.47 */
+
       let activeSlide = 0;
-      let slideTimer = null;
+      let displayedDot = 0;
       let carouselPaused = reducedMotion.matches;
+      let mode = "idle"; /* "idle" | "dragging" | "spring" | "auto" */
+
+      let idleElapsed = 0;
+      let signedP = 0; /* [-1, 1]: + = next from right, - = prev from left */
+      let springVel = 0;
+      let springTarget = 0;
+      let explicitTarget = null;
+      let explicitDir = 0;
+      let fromImgScale = 1;
+
+      let autoElapsed = 0;
+      let autoDuration = AUTO_TRANS_MS;
+      let autoDir = 1;
+
+      let rafId = null;
+      let lastFrameTs = 0;
+      let slidesPredecoded = false;
+
+      const wrapIdx = (i) => ((i % N) + N) % N;
+
+      const easeArchQuart = (t) => {
+        const c = Math.max(0, Math.min(1, t));
+        return c < 0.5 ? 8 * c * c * c * c : 1 - Math.pow(-2 * c + 2, 4) / 2;
+      };
+
+      const predecodeMobileSlides = () => {
+        if (slidesPredecoded || window.innerWidth >= 768) return;
+        slidesPredecoded = true;
+        heroSlideImgs.forEach((img) => {
+          if (!img) return;
+          if (img.loading === "lazy") img.loading = "eager";
+          if (typeof img.decode === "function") img.decode().catch(() => {});
+        });
+      };
+
+      const syncDots = (idx, progressVal) => {
+        if (displayedDot !== idx) {
+          displayedDot = idx;
+          heroDots.forEach((dot, i) => {
+            const isCur = i === idx;
+            dot.classList.toggle("is-active", isCur);
+            dot.setAttribute("aria-selected", isCur ? "true" : "false");
+            if (!isCur) dot.style.setProperty("--progress", "0");
+          });
+        }
+        const activeDot = heroDots[idx];
+        if (activeDot) {
+          activeDot.style.setProperty("--progress", Math.max(0, Math.min(1, progressVal)).toFixed(4));
+        }
+      };
 
       const syncCarouselToggleUi = () => {
         if (heroCarouselBar) heroCarouselBar.classList.toggle("is-paused", carouselPaused);
@@ -489,98 +569,411 @@
         if (plIcon) plIcon.toggleAttribute("hidden", !carouselPaused);
       };
 
-      const setHeroSlide = (idx, restartTimer) => {
-        const nextIdx = (idx + heroSlides.length) % heroSlides.length;
-        activeSlide = nextIdx;
-        heroSlides.forEach((slide, i) => {
-          const isCur = i === nextIdx;
+      const getTargetForSignedP = (sp) => {
+        const dir = sp >= 0 ? 1 : -1;
+        if (explicitTarget !== null && explicitDir === dir) {
+          return explicitTarget;
+        }
+        return wrapIdx(activeSlide + dir);
+      };
+
+      const renderIdle = () => {
+        const breatheRatio = reducedMotion.matches ? 0 : Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
+        const breatheScale = 1 + 0.036 * breatheRatio;
+        for (let i = 0; i < N; i++) {
+          const slide = heroSlides[i];
+          const img = heroSlideImgs[i];
+          const isCur = i === activeSlide;
           slide.classList.toggle("is-active", isCur);
+          slide.classList.remove("is-stage-visible", "is-incoming-right", "is-incoming-left");
           slide.setAttribute("aria-hidden", isCur ? "false" : "true");
-        });
-        if (heroCaption) {
-          heroCaption.textContent = heroSlides[nextIdx].getAttribute("data-slide-label") || "";
-        }
-        heroDots.forEach((dot, i) => {
-          const isCur = i === nextIdx;
-          dot.classList.remove("is-active");
-          dot.setAttribute("aria-selected", isCur ? "true" : "false");
-          if (isCur) {
-            void dot.offsetWidth;
-            dot.classList.add("is-active");
+          slide.style.transform = "translate3d(0, 0, 0)";
+          slide.style.setProperty("--recede-op", "0");
+          if (img) {
+            img.style.transform = isCur
+              ? `translate3d(0, 0, 0) scale(${breatheScale.toFixed(4)})`
+              : "translate3d(0, 0, 0) scale(1)";
           }
-        });
-        if (restartTimer && !carouselPaused) startCarouselTimer(true);
-      };
-
-      const stopCarouselTimer = () => {
-        if (slideTimer) {
-          clearInterval(slideTimer);
-          slideTimer = null;
         }
+        if (heroCaption) {
+          heroCaption.textContent = heroSlideLabels[activeSlide];
+          heroCaption.style.color = "";
+          heroCaption.style.transform = "translate3d(0, 0, 0)";
+        }
+        syncDots(activeSlide, reducedMotion.matches ? 1 : breatheRatio);
       };
 
-      const startCarouselTimer = (forceRestart) => {
-        if (carouselPaused || reducedMotion.matches || window.innerWidth >= 768 || document.hidden) {
-          stopCarouselTimer();
+      const renderTransition = () => {
+        const absP = Math.max(0, Math.min(1, Math.abs(signedP)));
+        if (absP < 0.0005) {
+          renderIdle();
           return;
         }
-        if (slideTimer && !forceRestart) return;
-        stopCarouselTimer();
-        slideTimer = setInterval(() => {
-          if (carouselPaused || window.innerWidth >= 768 || document.hidden) {
-            stopCarouselTimer();
-            return;
+        const dir = signedP >= 0 ? 1 : -1;
+        const fromIdx = activeSlide;
+        const toIdx = getTargetForSignedP(signedP);
+
+        const outTx = -dir * absP * 22;
+        const outScale = 1 - 0.055 * absP;
+        const outDim = absP * 0.36;
+
+        const inTx = dir * (1 - absP) * 100;
+        const inImgTx = -dir * (1 - absP) * 26;
+        const inImgScale = 1.10 - 0.10 * absP;
+
+        for (let i = 0; i < N; i++) {
+          const slide = heroSlides[i];
+          const img = heroSlideImgs[i];
+          if (i === fromIdx) {
+            slide.classList.add("is-active", "is-stage-visible");
+            slide.classList.remove("is-incoming-right", "is-incoming-left");
+            slide.setAttribute("aria-hidden", absP >= 0.5 ? "true" : "false");
+            slide.style.transform = `translate3d(${outTx.toFixed(3)}%, 0, 0) scale(${outScale.toFixed(4)})`;
+            slide.style.setProperty("--recede-op", outDim.toFixed(4));
+            if (img) {
+              img.style.transform = `translate3d(0, 0, 0) scale(${fromImgScale.toFixed(4)})`;
+            }
+          } else if (i === toIdx) {
+            slide.classList.remove("is-active");
+            slide.classList.add("is-stage-visible");
+            slide.classList.toggle("is-incoming-right", dir > 0);
+            slide.classList.toggle("is-incoming-left", dir < 0);
+            slide.setAttribute("aria-hidden", absP >= 0.5 ? "false" : "true");
+            slide.style.transform = `translate3d(${inTx.toFixed(3)}%, 0, 0)`;
+            slide.style.setProperty("--recede-op", "0");
+            if (img) {
+              img.style.transform = `translate3d(${inImgTx.toFixed(3)}%, 0, 0) scale(${inImgScale.toFixed(4)})`;
+            }
+          } else {
+            slide.classList.remove("is-active", "is-stage-visible", "is-incoming-right", "is-incoming-left");
+            slide.setAttribute("aria-hidden", "true");
+            slide.style.transform = "translate3d(0, 0, 0)";
+            slide.style.setProperty("--recede-op", "0");
           }
-          setHeroSlide(activeSlide + 1, false);
-        }, SLIDE_MS);
+        }
+
+        if (heroCaption) {
+          const showIncoming = absP >= 0.48;
+          heroCaption.textContent = heroSlideLabels[showIncoming ? toIdx : fromIdx];
+          const dist = Math.abs(absP - 0.48);
+          const textAlpha = Math.min(1, 0.08 + (dist / 0.22) * 0.92);
+          const pillY = showIncoming ? (1 - absP) * 2.5 : -absP * 2.5;
+          heroCaption.style.color = `rgba(23, 22, 20, ${textAlpha.toFixed(3)})`;
+          heroCaption.style.transform = `translate3d(0, ${pillY.toFixed(2)}px, 0)`;
+        }
+
+        const dotIdx = absP >= 0.5 ? toIdx : fromIdx;
+        syncDots(dotIdx, absP >= 0.5 ? 0 : Math.min(1, idleElapsed / SLIDE_MS));
       };
 
+      const commitSettle = (nextActive) => {
+        activeSlide = wrapIdx(nextActive);
+        signedP = 0;
+        springVel = 0;
+        springTarget = 0;
+        explicitTarget = null;
+        explicitDir = 0;
+        idleElapsed = 0;
+        fromImgScale = 1;
+        mode = "idle";
+        renderIdle();
+      };
+
+      const stopLoop = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lastFrameTs = 0;
+      };
+
+      const shouldRunLoop = () => {
+        if (window.innerWidth >= 768 || document.hidden) return false;
+        if (mode === "dragging") return false;
+        if (mode === "spring" || mode === "auto") return true;
+        return !carouselPaused && !reducedMotion.matches;
+      };
+
+      const ensureLoop = () => {
+        if (!shouldRunLoop()) {
+          stopLoop();
+          return;
+        }
+        if (rafId === null) {
+          lastFrameTs = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const startAutoTransition = (targetIdx, dir, durationMs) => {
+        const cleanTarget = wrapIdx(targetIdx);
+        if (cleanTarget === activeSlide && mode === "idle") return;
+        if (reducedMotion.matches) {
+          commitSettle(cleanTarget);
+          return;
+        }
+        fromImgScale = 1 + 0.036 * Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
+        explicitTarget = cleanTarget;
+        explicitDir = dir;
+        autoDir = dir;
+        autoDuration = durationMs;
+        autoElapsed = 0;
+        signedP = dir * 0.001;
+        mode = "auto";
+        renderTransition();
+        ensureLoop();
+      };
+
+      function tick(ts) {
+        rafId = null;
+        if (window.innerWidth >= 768 || document.hidden) {
+          lastFrameTs = 0;
+          return;
+        }
+        const dtMs = lastFrameTs ? Math.min(32, Math.max(1, ts - lastFrameTs)) : 16.67;
+        lastFrameTs = ts;
+
+        if (mode === "idle") {
+          if (!carouselPaused && !reducedMotion.matches) {
+            idleElapsed += dtMs;
+            if (idleElapsed >= SLIDE_MS) {
+              startAutoTransition(activeSlide + 1, 1, AUTO_TRANS_MS);
+            } else {
+              renderIdle();
+            }
+          }
+        } else if (mode === "auto") {
+          autoElapsed += dtMs;
+          const u = Math.min(1, autoElapsed / autoDuration);
+          signedP = autoDir * easeArchQuart(u);
+          if (u >= 1) {
+            commitSettle(getTargetForSignedP(autoDir));
+          } else {
+            renderTransition();
+          }
+        } else if (mode === "spring") {
+          const dt = dtMs / 1000;
+          const force = SPRING_K * (springTarget - signedP) - SPRING_C * springVel;
+          springVel += force * dt;
+          signedP += springVel * dt;
+          const reachedForward = springTarget === 1 && signedP >= 0.9975 && springVel >= 0;
+          const reachedBackward = springTarget === -1 && signedP <= -0.9975 && springVel <= 0;
+          const settledAtTarget = Math.abs(springTarget - signedP) < 0.0025 && Math.abs(springVel) < 0.035;
+          if (reachedForward || reachedBackward || settledAtTarget) {
+            if (springTarget !== 0) {
+              commitSettle(getTargetForSignedP(springTarget));
+            } else {
+              signedP = 0;
+              springVel = 0;
+              explicitTarget = null;
+              explicitDir = 0;
+              mode = "idle";
+              renderIdle();
+            }
+          } else {
+            renderTransition();
+          }
+        }
+
+        ensureLoop();
+      }
+
+      /* WCAG 2.2.2 Pause / Play toggle */
       if (heroCarouselToggle) {
         heroCarouselToggle.addEventListener("click", () => {
           carouselPaused = !carouselPaused;
           syncCarouselToggleUi();
-          if (carouselPaused) stopCarouselTimer();
-          else startCarouselTimer(true);
+          ensureLoop();
         });
       }
 
+      /* Interactive pagination dots */
       heroDots.forEach((dot) => {
         dot.addEventListener("click", () => {
           const target = parseInt(dot.getAttribute("data-hero-dot") || "0", 10);
-          if (!Number.isNaN(target)) setHeroSlide(target, true);
+          if (Number.isNaN(target)) return;
+          const clean = wrapIdx(target);
+          if (clean === activeSlide && mode === "idle") return;
+          if (mode !== "idle") {
+            if (Math.abs(signedP) > 0.01 && clean === getTargetForSignedP(signedP)) {
+              springTarget = signedP >= 0 ? 1 : -1;
+              mode = "spring";
+              ensureLoop();
+              return;
+            }
+            activeSlide = displayedDot;
+            signedP = 0;
+            mode = "idle";
+          }
+          if (clean === activeSlide) {
+            commitSettle(clean);
+            ensureLoop();
+            return;
+          }
+          const forwardSteps = (clean - activeSlide + N) % N;
+          const backwardSteps = (activeSlide - clean + N) % N;
+          const dir = forwardSteps <= backwardSteps ? 1 : -1;
+          startAutoTransition(clean, dir, DOT_TRANS_MS);
         });
       });
 
-      let swipeStartX = 0;
-      let swipeStartY = 0;
-      let swipeActive = false;
+      /* Keyboard Left/Right navigation on carousel controls */
+      if (heroCarouselBar) {
+        heroCarouselBar.addEventListener("keydown", (e) => {
+          if (window.innerWidth >= 768) return;
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            startAutoTransition(activeSlide + 1, 1, DOT_TRANS_MS);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            startAutoTransition(activeSlide - 1, -1, DOT_TRANS_MS);
+          }
+        });
+      }
+
+      /* Real-Time 1:1 Gesture Tracking + Mid-Flight Catch + Velocity Spring Release */
+      let touchTracking = false;
+      let gestureLock = null; /* null | "x" | "y" */
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragAnchorSignedP = 0;
+      let dragStageW = 390;
+      let caughtInFlight = false;
+      const velSamples = [];
+
+      const recordVelocitySample = (sp) => {
+        const now = performance.now();
+        velSamples.push({ t: now, p: sp });
+        while (velSamples.length > 6 || (velSamples.length > 2 && now - velSamples[0].t > 100)) {
+          velSamples.shift();
+        }
+      };
+
+      const computeReleaseVelocity = () => {
+        if (velSamples.length < 2) return 0;
+        const first = velSamples[0];
+        const last = velSamples[velSamples.length - 1];
+        const dtSec = (last.t - first.t) / 1000;
+        if (dtSec <= 0.004) return 0;
+        return Math.max(-6.5, Math.min(6.5, (last.p - first.p) / dtSec));
+      };
+
+      const releaseToSpring = (vel) => {
+        if (reducedMotion.matches) {
+          if (signedP > 0.22 || vel > 1.2) commitSettle(getTargetForSignedP(1));
+          else if (signedP < -0.22 || vel < -1.2) commitSettle(getTargetForSignedP(-1));
+          else commitSettle(activeSlide);
+          return;
+        }
+        let target = 0;
+        if (signedP > 0.20 || (vel > 0.85 && signedP > 0.03) || vel > 1.55) {
+          target = 1;
+        } else if (signedP < -0.20 || (vel < -0.85 && signedP < -0.03) || vel < -1.55) {
+          target = -1;
+        }
+        springTarget = target;
+        springVel = vel;
+        mode = "spring";
+        ensureLoop();
+      };
+
       heroEl.addEventListener("touchstart", (e) => {
         if (window.innerWidth >= 768 || !e.touches || e.touches.length !== 1) return;
-        swipeStartX = e.touches[0].clientX;
-        swipeStartY = e.touches[0].clientY;
-        swipeActive = true;
+        if (e.target && e.target.closest && e.target.closest("[data-hero-carousel-bar]")) return;
+        predecodeMobileSlides();
+
+        const touch = e.touches[0];
+        touchTracking = true;
+        gestureLock = null;
+        dragStartX = touch.clientX;
+        dragStartY = touch.clientY;
+        dragStageW = Math.max(240, heroCarousel.clientWidth || window.innerWidth || 390);
+        velSamples.length = 0;
+
+        caughtInFlight = (mode === "auto" || mode === "spring") && Math.abs(signedP) > 0.01;
+        if (caughtInFlight) {
+          stopLoop();
+          dragAnchorSignedP = signedP;
+          mode = "dragging";
+        } else {
+          dragAnchorSignedP = 0;
+          fromImgScale = 1 + 0.036 * Math.max(0, Math.min(1, idleElapsed / SLIDE_MS));
+        }
+        recordVelocitySample(dragAnchorSignedP);
       }, { passive: true });
-      heroEl.addEventListener("touchend", (e) => {
-        if (!swipeActive || window.innerWidth >= 768 || !e.changedTouches || !e.changedTouches.length) return;
-        swipeActive = false;
-        const dx = e.changedTouches[0].clientX - swipeStartX;
-        const dy = e.changedTouches[0].clientY - swipeStartY;
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          setHeroSlide(activeSlide + (dx < 0 ? 1 : -1), true);
+
+      heroEl.addEventListener("touchmove", (e) => {
+        if (!touchTracking || window.innerWidth >= 768 || !e.touches || !e.touches.length) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - dragStartX;
+        const dy = touch.clientY - dragStartY;
+
+        if (gestureLock === null) {
+          if (Math.hypot(dx, dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+            gestureLock = "x";
+            stopLoop();
+            mode = "dragging";
+          } else {
+            gestureLock = "y";
+            touchTracking = false;
+            if (caughtInFlight) {
+              caughtInFlight = false;
+              releaseToSpring(0);
+            }
+            return;
+          }
+        }
+
+        if (gestureLock === "x") {
+          if (e.cancelable) e.preventDefault();
+          const nextSignedP = Math.max(-1, Math.min(1, dragAnchorSignedP - dx / dragStageW));
+          if (explicitTarget !== null && nextSignedP !== 0 && Math.sign(nextSignedP) !== explicitDir) {
+            explicitTarget = null;
+            explicitDir = 0;
+          }
+          signedP = nextSignedP;
+          recordVelocitySample(signedP);
+          renderTransition();
+        }
+      }, { passive: false });
+
+      const handleTouchFinish = () => {
+        if (!touchTracking) return;
+        const wasLockedX = gestureLock === "x";
+        const wasCaught = caughtInFlight;
+        touchTracking = false;
+        gestureLock = null;
+        caughtInFlight = false;
+
+        if (wasLockedX || wasCaught) {
+          releaseToSpring(wasLockedX ? computeReleaseVelocity() : 0);
+        }
+      };
+
+      heroEl.addEventListener("touchend", handleTouchFinish, { passive: true });
+      heroEl.addEventListener("touchcancel", handleTouchFinish, { passive: true });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopLoop();
+        else ensureLoop();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth < 768) {
+          predecodeMobileSlides();
+          ensureLoop();
+        } else {
+          stopLoop();
         }
       }, { passive: true });
 
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopCarouselTimer();
-        else startCarouselTimer(false);
-      });
-      window.addEventListener("resize", () => {
-        if (window.innerWidth < 768) startCarouselTimer(false);
-        else stopCarouselTimer();
-      }, { passive: true });
+      window.addEventListener("load", predecodeMobileSlides, { once: true });
+      if (document.readyState === "complete") predecodeMobileSlides();
 
       syncCarouselToggleUi();
-      startCarouselTimer(false);
+      renderIdle();
+      ensureLoop();
     }
   }
 

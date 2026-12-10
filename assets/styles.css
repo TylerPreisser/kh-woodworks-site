@@ -3106,6 +3106,16 @@ body.is-on-dark .mobile-dock__quote {
   .desktop-only {
     display: none !important;
   }
+  /* V6 Mobile Document-Flow Architecture:
+     iOS 26.2 WebKit clips position:fixed layers at y=62pt..774pt.
+     Disable fixed .ambient-stage on phones and paint continuous document-flow
+     gradients directly on sections so content flows behind top & bottom Safari bars. */
+  .ambient-stage {
+    display: none !important;
+  }
+  main {
+    background: #F6F2EB;
+  }
   .nav-veil {
     display: none;
   }
@@ -3117,7 +3127,7 @@ body.is-on-dark .mobile-dock__quote {
     margin-left: 0;
   }
 
-  /* V5 Mobile-First Bright Architectural Carousel Hero & Edge-to-Edge Safari Immersion */
+  /* V6 Mobile-First Bright Architectural Depth-Parallax Carousel & Edge-to-Edge Immersion */
   .hero {
     height: calc(100lvh + 220px);
     min-height: 760px;
@@ -3146,18 +3156,45 @@ body.is-on-dark .mobile-dock__quote {
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+    background: #1B1815;
   }
   .hero-carousel__slide {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     opacity: 0;
+    visibility: hidden;
     z-index: 1;
-    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+  }
+  .hero-carousel__slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #14110E;
+    opacity: var(--recede-op, 0);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hero-carousel__slide.is-active,
+  .hero-carousel__slide.is-stage-visible {
+    opacity: 1;
+    visibility: visible;
   }
   .hero-carousel__slide.is-active {
-    opacity: 1;
     z-index: 2;
+  }
+  .hero-carousel__slide.is-incoming-right {
+    z-index: 3;
+    box-shadow: -28px 0 64px rgba(14, 11, 8, 0.42), inset 1px 0 0 rgba(255, 252, 246, 0.36);
+  }
+  .hero-carousel__slide.is-incoming-left {
+    z-index: 3;
+    box-shadow: 28px 0 64px rgba(14, 11, 8, 0.42), inset -1px 0 0 rgba(255, 252, 246, 0.36);
   }
   .hero-carousel__slide picture {
     display: block;
@@ -3168,12 +3205,10 @@ body.is-on-dark .mobile-dock__quote {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.065) translateZ(0);
-    transition: transform 6.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 0, 0) scale(1);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     will-change: transform;
-  }
-  .hero-carousel__slide.is-active img {
-    transform: scale(1) translateZ(0);
   }
   .hero__mobile-dissolve {
     display: block;
@@ -3181,16 +3216,16 @@ body.is-on-dark .mobile-dock__quote {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 156px;
-    z-index: 3;
+    height: 176px;
+    z-index: 4;
     pointer-events: none;
     background: linear-gradient(
       to bottom,
       rgba(246, 242, 235, 0) 0%,
-      rgba(246, 242, 235, 0.16) 24%,
-      rgba(246, 242, 235, 0.48) 52%,
-      rgba(246, 242, 235, 0.82) 76%,
-      rgba(246, 242, 235, 0.96) 91%,
+      rgba(246, 242, 235, 0.14) 22%,
+      rgba(246, 242, 235, 0.44) 48%,
+      rgba(246, 242, 235, 0.78) 72%,
+      rgba(246, 242, 235, 0.95) 89%,
       #F6F2EB 100%
     );
   }
@@ -3198,7 +3233,7 @@ body.is-on-dark .mobile-dock__quote {
   .hero__ui {
     padding: calc(76px + var(--nav-h) + 20px) 16px calc(232px + env(safe-area-inset-bottom, 0px));
     gap: 10px;
-    z-index: 4;
+    z-index: 5;
   }
   .hero__carousel-bar {
     display: flex;
@@ -3227,6 +3262,7 @@ body.is-on-dark .mobile-dock__quote {
     max-width: 50%;
     overflow: hidden;
     text-overflow: ellipsis;
+    will-change: opacity, transform;
   }
   .hero__carousel-controls {
     display: inline-flex;
@@ -3269,9 +3305,6 @@ body.is-on-dark .mobile-dock__quote {
     position: absolute;
     inset: -8px;
   }
-  .hero__carousel-bar.is-paused .hero__slide-dot.is-active span::after {
-    animation-play-state: paused;
-  }
   .hero__slide-dot {
     position: relative;
     display: inline-flex;
@@ -3306,11 +3339,8 @@ body.is-on-dark .mobile-dock__quote {
     border-radius: inherit;
     background: var(--charcoal);
     transform-origin: left center;
-    animation: heroSlideFill 5.4s linear forwards;
-  }
-  @keyframes heroSlideFill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    transform: scaleX(var(--progress, 0));
+    will-change: transform;
   }
 
   .hero__main-row {
@@ -3381,9 +3411,10 @@ body.is-on-dark .mobile-dock__quote {
     color: var(--ink);
   }
 
-  /* Seamless Light Plaster Continuation Directly Into Act II */
+  /* Seamless Document-Flow Plaster-to-Dusk Continuum Across All Home Acts */
   .manifesto {
     padding: 1.85rem 0 1.65rem;
+    background: linear-gradient(180deg, #F6F2EB 0%, #F4EFE7 100%);
   }
   .manifesto__grid {
     gap: 12px;
@@ -3399,7 +3430,8 @@ body.is-on-dark .mobile-dock__quote {
 
   /* Home Act II: Horizontal Scroll-Snap Peek Carousel + Swipe Dots */
   .triptych-band {
-    padding-bottom: 3.2rem;
+    padding-bottom: 2.6rem;
+    background: linear-gradient(180deg, #F4EFE7 0%, #EFE8DC 100%);
   }
   .triptych {
     display: grid;
@@ -3471,7 +3503,10 @@ body.is-on-dark .mobile-dock__quote {
 
   /* Home Act III: Asymmetric Editorial Mosaic (Wide / 2-Up / Wide, Zero Subtext) */
   .bento-section {
-    padding: 3rem 0;
+    padding: 2.5rem 0 2.75rem;
+    background:
+      radial-gradient(ellipse 110% 42% at 82% 46%, rgba(186, 144, 102, 0.14) 0%, transparent 68%),
+      linear-gradient(180deg, #EFE8DC 0%, #E9DFD0 52%, #EFE8DC 100%);
   }
   .section-head {
     margin-bottom: 20px;
@@ -3527,9 +3562,21 @@ body.is-on-dark .mobile-dock__quote {
     height: 13px;
   }
 
-  /* Home Act IV: Compact 2-Column Visual Offerings Index */
+  /* Home Act IV: Compact 2-Column Visual Offerings Index + Silky 216px Dusk Mist Bridge */
   .offerings-section {
-    padding: 3rem 0 3.75rem;
+    padding: 2.75rem 0 14rem;
+    background: linear-gradient(
+      180deg,
+      #EFE8DC 0px,
+      #F4EFE7 180px,
+      #F0E9DE calc(100% - 216px),
+      #E4DACB calc(100% - 178px),
+      #C8B9A6 calc(100% - 138px),
+      #9B8A79 calc(100% - 98px),
+      #63554A calc(100% - 62px),
+      #342C26 calc(100% - 28px),
+      #1A1714 100%
+    );
   }
   .offerings-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3566,7 +3613,13 @@ body.is-on-dark .mobile-dock__quote {
 
   /* Home Act V & About Story: Elevated Overlapping Visual + Interactive 3-Tab Pillar Switcher */
   .story-chapter {
-    padding: 3.5rem 0 3rem;
+    position: relative;
+    margin-top: -1px;
+    padding: calc(3.25rem + 1px) 0 3rem;
+    background:
+      radial-gradient(ellipse 92% 46% at 22% 44%, rgba(164, 118, 74, 0.22) 0%, transparent 66%),
+      radial-gradient(ellipse 84% 42% at 84% 70%, rgba(190, 144, 94, 0.14) 0%, transparent 64%),
+      linear-gradient(180deg, #1A1714 0%, #1C1815 48%, #171512 100%);
   }
   .story-grid {
     gap: 28px;
@@ -3666,6 +3719,7 @@ body.is-on-dark .mobile-dock__quote {
   /* About Page Mobile: Overlapping Editorial Frame + Tabbed Commitments */
   .about-diptych {
     padding: 12px 0 28px;
+    background: linear-gradient(180deg, #F6F2EB 0%, #EFE8DC 100%);
   }
   .about-diptych__grid {
     position: relative;
@@ -3703,7 +3757,19 @@ body.is-on-dark .mobile-dock__quote {
     display: none;
   }
   .commitments-section {
-    padding: 2rem 0 2.75rem;
+    padding: 2rem 0 14rem;
+    background: linear-gradient(
+      180deg,
+      #EFE8DC 0px,
+      #F2ECE2 140px,
+      #F0E9DE calc(100% - 216px),
+      #E4DACB calc(100% - 178px),
+      #C8B9A6 calc(100% - 138px),
+      #9B8A79 calc(100% - 98px),
+      #63554A calc(100% - 62px),
+      #342C26 calc(100% - 28px),
+      #171512 100%
+    );
   }
   .commitments-grid [data-story-panel] {
     display: none;
@@ -3724,9 +3790,12 @@ body.is-on-dark .mobile-dock__quote {
     line-height: 1.6;
   }
 
-  /* Compact Inner Page Headers on Mobile (Zero Bloated Subheader Walls) */
+  /* Compact Inner Page Headers on Mobile (Pure #F6F2EB Top Matches html at scrollY=0) */
+  .page-hero {
+    background: #F6F2EB;
+  }
   .page-hero--compact-mobile {
-    padding: calc(var(--nav-h) + 18px) 0 6px;
+    padding: calc(var(--nav-h) + 12px) 0 4px;
   }
   .page-hero--compact-mobile .page-hero__aside {
     display: none;
@@ -3739,6 +3808,7 @@ body.is-on-dark .mobile-dock__quote {
   /* Single-Row Horizontal Swipeable Pill Rails on Mobile (Services & Gallery) */
   .rail-wrap {
     padding: 4px 0 8px;
+    background: #F6F2EB;
   }
   .rail {
     flex-wrap: nowrap;
@@ -3768,7 +3838,19 @@ body.is-on-dark .mobile-dock__quote {
   }
   .service-flip-stage {
     display: block;
-    padding: 4px 0 36px;
+    padding: 4px 0 18.5rem;
+    background: linear-gradient(
+      180deg,
+      #F6F2EB 0px,
+      #F2ECE2 220px,
+      #F0E9DE calc(100% - 208px),
+      #E4DACB calc(100% - 170px),
+      #C8B9A6 calc(100% - 132px),
+      #9B8A79 calc(100% - 94px),
+      #63554A calc(100% - 58px),
+      #342C26 calc(100% - 26px),
+      #171512 100%
+    );
   }
   .service-flip {
     perspective: 1200px;
@@ -3778,7 +3860,7 @@ body.is-on-dark .mobile-dock__quote {
   .service-flip__inner {
     position: relative;
     width: 100%;
-    min-height: 404px;
+    min-height: 376px;
     transform-style: preserve-3d;
     -webkit-transform-style: preserve-3d;
     transition: transform 0.62s var(--ease-arch);
@@ -3994,7 +4076,19 @@ body.is-on-dark .mobile-dock__quote {
 
   /* Mobile Gallery: Editorial 1-Wide + 2-Up Mosaic */
   .gallery-section {
-    padding: 12px 0 3.75rem;
+    padding: 12px 0 14rem;
+    background: linear-gradient(
+      180deg,
+      #F6F2EB 0px,
+      #EFE8DC 220px,
+      #F0E9DE calc(100% - 216px),
+      #E4DACB calc(100% - 178px),
+      #C8B9A6 calc(100% - 138px),
+      #9B8A79 calc(100% - 98px),
+      #63554A calc(100% - 62px),
+      #342C26 calc(100% - 28px),
+      #171512 100%
+    );
   }
   .gallery-bar {
     font-size: 0.78rem;
@@ -4071,7 +4165,19 @@ body.is-on-dark .mobile-dock__quote {
     box-shadow: 0 8px 20px rgba(23, 20, 16, 0.06);
   }
   .contact-section {
-    padding: 8px 0 3.75rem;
+    padding: 8px 0 14rem;
+    background: linear-gradient(
+      180deg,
+      #F6F2EB 0px,
+      #EFE8DC 220px,
+      #F0E9DE calc(100% - 216px),
+      #E4DACB calc(100% - 178px),
+      #C8B9A6 calc(100% - 138px),
+      #9B8A79 calc(100% - 98px),
+      #63554A calc(100% - 62px),
+      #342C26 calc(100% - 28px),
+      #161412 100%
+    );
   }
   .contact-card {
     padding: 18px 16px 22px;
@@ -4143,7 +4249,12 @@ body.is-on-dark .mobile-dock__quote {
     font-size: 0.84rem;
   }
   .closing-cta {
-    padding: 2rem 0 2.75rem;
+    position: relative;
+    margin-top: -1px;
+    padding: calc(2rem + 1px) 0 2.75rem;
+    background:
+      radial-gradient(ellipse 90% 56% at 50% 50%, rgba(164, 118, 74, 0.16) 0%, transparent 64%),
+      linear-gradient(180deg, #171512 0%, #161412 100%);
   }
   .closing-cta__card {
     padding: 22px 18px;
@@ -4151,6 +4262,11 @@ body.is-on-dark .mobile-dock__quote {
   }
   .closing-cta__details {
     display: none;
+  }
+  .site-footer {
+    position: relative;
+    margin-top: -1px;
+    background: linear-gradient(180deg, #161412 0%, #151311 100%);
   }
   .footer-brand__desc {
     display: none;
@@ -4297,7 +4413,7 @@ body.is-on-dark .mobile-dock__quote {
     padding: 0 10px;
   }
   .service-flip__inner {
-    min-height: 400px;
+    min-height: 368px;
   }
   .service-flip__back {
     padding: 15px 15px 16px;
