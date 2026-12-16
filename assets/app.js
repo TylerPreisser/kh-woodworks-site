@@ -297,6 +297,7 @@
   const menuBackdrop = document.querySelector("[data-menu-backdrop]");
   const menuOpenBtn = document.querySelector("[data-menu-open]");
   const menuLabel = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-label]") : null;
+  const menuLabelOpen = menuLabel ? menuLabel.textContent : "Menu"; /* the owner can retype it (data-edit), so keep what the page shows */
   const menuIconOpen = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-icon-open]") : null;
   const menuIconClose = menuOpenBtn ? menuOpenBtn.querySelector("[data-menu-icon-close]") : null;
   let menuOpen = false;
@@ -304,7 +305,7 @@
 
   function syncMenuToggleUi(open) {
     if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
+    if (menuLabel) menuLabel.textContent = open ? "Close" : menuLabelOpen;
     if (menuIconOpen) menuIconOpen.toggleAttribute("hidden", open);
     if (menuIconClose) menuIconClose.toggleAttribute("hidden", !open);
   }
@@ -2318,4 +2319,39 @@
       });
     }
   }
+  /* ========================================================================
+     Owner-editable labels: wrap a button's words only when they do not fit on one line.
+     Short labels keep the one-line look the page was designed with.
+     ======================================================================== */
+  (function () {
+    const sel = ".btn, .nav-cta, .mobile-dock__call, .mobile-dock__quote";
+    const fit = () => {
+      const els = document.querySelectorAll(sel);
+      els.forEach((el) => el.classList.remove("is-wrapping"));
+      els.forEach((el) => {
+        if (!el.getClientRects().length) return;
+        /* Words that touch the button's edge no longer fit; a few pixels inside the padding is the original look. */
+        const box = el.getBoundingClientRect();
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const words = r.getBoundingClientRect();
+        if (words.width && (words.left < box.left + 4 || words.right > box.right - 4)) el.classList.add("is-wrapping");
+      });
+    };
+    let queued = false;
+    const later = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fit(); });
+    };
+    fit();
+    window.addEventListener("load", later);
+    window.addEventListener("resize", later);
+    document.addEventListener("input", later, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+    if (window.MutationObserver) {
+      const mo = new MutationObserver(later);
+      document.querySelectorAll(sel).forEach((el) => mo.observe(el, { childList: true, characterData: true, subtree: true }));
+    }
+  })();
 })();

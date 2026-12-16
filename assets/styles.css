@@ -2146,6 +2146,13 @@ html.js-ready .triptych__item[data-aperture] {
   white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
+/* The service chips read "01 Kitchens"; the words sit in their own span so the owner can retype them. The space that used to sit inside one text run is now the margin, so the chip keeps its old width. */
+.rail-chip[data-service-chip] {
+  gap: 0;
+}
+.rail-chip[data-service-chip] > [data-edit] {
+  margin-left: 0.23em;
+}
 .rail-chip:hover {
   border-color: var(--charcoal);
   color: var(--ink);
@@ -4523,4 +4530,31 @@ body.is-on-dark .mobile-dock__quote {
     visibility: visible;
     z-index: 3;
   }
+}
+
+/* ==========================================================================
+   Owner-editable button and menu words. Buttons keep their one-line look; only when
+   a retyped label does not fit does app.js add .is-wrapping, and then the words wrap
+   inside the button instead of spilling out of it.
+   ========================================================================== */
+.btn,
+.nav-cta,
+.mobile-dock__call,
+.mobile-dock__quote {
+  max-width: 100%;
+}
+.nav-cta {
+  max-width: 230px;
+}
+.mobile-dock__call,
+.mobile-dock__quote {
+  min-width: 0;
+}
+.arch-menu__cta-row .btn {
+  min-width: 0;
+}
+.is-wrapping {
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.2;
 }
