@@ -228,6 +228,7 @@ export default defineSite({
       fields: {
         photo: { type: 'image', label: 'Photo', required: true },
         title: { type: 'text', label: 'Name under the photo' },
+        description: { type: 'longtext', label: 'Words shown when the photo is opened full-screen' },
         category: { type: 'select', label: 'Kind of work', options: ['Bathrooms', 'Built-Ins', 'Commercial', 'Kitchens', 'Laundry', 'Mantels', 'Millwork', 'Tables'] },
       },
     },
