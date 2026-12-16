@@ -2324,7 +2324,7 @@
      Short labels keep the one-line look the page was designed with.
      ======================================================================== */
   (function () {
-    const sel = ".btn, .nav-cta, .mobile-dock__call, .mobile-dock__quote";
+    const sel = ".btn, .nav-cta, .mobile-dock__call, .mobile-dock__quote, .nav-link, .nav-drop-btn";
     const fit = () => {
       const els = document.querySelectorAll(sel);
       els.forEach((el) => el.classList.remove("is-wrapping"));
@@ -2335,7 +2335,7 @@
         const r = document.createRange();
         r.selectNodeContents(el);
         const words = r.getBoundingClientRect();
-        if (words.width && (words.left < box.left + 4 || words.right > box.right - 4)) el.classList.add("is-wrapping");
+        if (words.width && (words.left < box.left + 4 || words.right > box.right - 4 || box.width > (el.matches(".nav-link, .nav-drop-btn") ? 220 : Math.min(window.innerWidth - 32, 560)))) el.classList.add("is-wrapping"); /* too wide for the screen also wraps: a very long label must not push the page sideways */
       });
     };
     let queued = false;

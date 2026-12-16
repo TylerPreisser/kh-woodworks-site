@@ -4543,7 +4543,8 @@ body.is-on-dark .mobile-dock__quote {
 .mobile-dock__quote {
   max-width: 100%;
 }
-.nav-cta {
+.nav-cta,
+.nav-cta.is-wrapping {
   max-width: 230px;
 }
 .mobile-dock__call,
@@ -4554,7 +4555,47 @@ body.is-on-dark .mobile-dock__quote {
   min-width: 0;
 }
 .is-wrapping {
+  max-width: min(560px, calc(100vw - 32px));
   white-space: normal !important;
   text-align: center;
   line-height: 1.2;
+}
+
+/* ==========================================================================
+   Owner-editable words can be any length. Labels that were one fixed line now wrap, and a long
+   unbroken word (an address, a link) breaks instead of pushing the page sideways.
+   ========================================================================== */
+[data-edit],
+[data-edit-field] {
+  overflow-wrap: anywhere;
+}
+.rail-chip,
+.story-tab,
+.service-tab,
+.gallery-card__cat {
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
+}
+.rail-chip {
+  height: auto;
+  min-height: 36px;
+  padding-block: 6px;
+}
+
+/* A very long word in the top bar is shortened to two small lines so the bar keeps its one-row look. */
+.nav-link.is-wrapping,
+.nav-drop-btn.is-wrapping {
+  max-width: 200px;
+  height: 40px;
+  overflow: hidden;
+  font-size: 0.74rem;
+  padding: 0 10px;
+}
+
+/* The email address may be very long; it breaks inside its box instead of running off the page. */
+[data-edit="business.email"].nowrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
