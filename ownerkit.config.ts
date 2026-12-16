@@ -317,7 +317,7 @@ export default defineSite({
   },
   collections: {
     gallery: {
-      label: 'Gallery', itemLabel: 'photo', titleField: 'title', imageField: 'photo',
+      label: 'Gallery', addTo: 'start', itemLabel: 'photo', titleField: 'title', imageField: 'photo',
       fields: {
         photo: { type: 'image', label: 'Photo', required: true },
         title: { type: 'text', label: 'Name under the photo' },
