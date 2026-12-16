@@ -1106,26 +1106,7 @@ body.is-on-dark .arch-menu__call {
   justify-content: flex-end;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 164px;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(22, 20, 18, 1) 0%,
-    rgba(22, 20, 18, 0.84) 18%,
-    rgba(22, 20, 18, 0.56) 40%,
-    rgba(22, 20, 18, 0.28) 64%,
-    rgba(22, 20, 18, 0.08) 84%,
-    rgba(22, 20, 18, 0) 100%
-  );
-}
-
+/* Hero ends on a crisp edge: no fade band between the hero and the first section (owner, 2026-12-16). */
 .hero__stage {
   position: absolute;
   inset: 0;
@@ -1187,23 +1168,6 @@ body.is-on-dark .arch-menu__call {
       rgba(14, 12, 10, 0.34) 44%,
       rgba(14, 12, 10, 0) 76%
     );
-}
-
-/* Soft ambient feather along the bottom edge so hero dissolves seamlessly into living ambient canvas */
-.hero__ambient-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 150px;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(22, 20, 18, 0) 0%,
-    rgba(22, 20, 18, 0.55) 56%,
-    rgba(22, 20, 18, 1) 100%
-  );
 }
 
 .hero__ui {
@@ -1407,7 +1371,7 @@ html.js-ready [data-aperture].is-visible img {
 .manifesto {
   position: relative;
   z-index: 1;
-  background: transparent;
+  background: #F6F2EB;
   padding: clamp(8.5rem, 11.5vw, 10.75rem) 0 clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
@@ -3211,23 +3175,7 @@ body.is-on-dark .mobile-dock__quote {
     will-change: transform;
   }
   .hero__mobile-dissolve {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 176px;
-    z-index: 4;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      rgba(246, 242, 235, 0) 0%,
-      rgba(246, 242, 235, 0.14) 22%,
-      rgba(246, 242, 235, 0.44) 48%,
-      rgba(246, 242, 235, 0.78) 72%,
-      rgba(246, 242, 235, 0.95) 89%,
-      #F6F2EB 100%
-    );
+    display: none;
   }
 
   .hero__ui {
