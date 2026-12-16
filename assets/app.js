@@ -2212,6 +2212,15 @@
   const toast = document.getElementById("siteToast");
   let toastTimer = null;
 
+  // The business email and phone number are owner-editable (Owner Kit). The contact page prints them in
+  // elements marked data-edit; read the live value from the page so the mailto: and toasts always match
+  // what the visitor sees. The second argument is the original value, used when the page has no such element.
+  function okValue(key, fallback) {
+    const el = document.querySelector('[data-edit="' + key + '"]');
+    const txt = el && el.textContent.trim();
+    return txt || fallback;
+  }
+
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
@@ -2287,7 +2296,7 @@
         return;
       }
       if (errorBox) errorBox.hidden = true;
-      const mailto = `mailto:khwoodworksco@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+      const mailto = `mailto:${okValue("business.email", "khwoodworksco@gmail.com")}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
       window.location.href = mailto;
       showToast("Opening your email app with your project inquiry ready to send.");
     });
@@ -2295,14 +2304,16 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         const data = buildSummary();
-        const text = `To: khwoodworksco@gmail.com\nSubject: ${data.subject}\n\n${data.body}`;
+        const ownerEmail = okValue("business.email", "khwoodworksco@gmail.com");
+        const ownerPhone = okValue("business.phone", "785-829-0504");
+        const text = `To: ${ownerEmail}\nSubject: ${data.subject}\n\n${data.body}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
-            () => showToast("Project details copied — paste into email or text to 785-829-0504."),
-            () => showToast("Ready to send to khwoodworksco@gmail.com or 785-829-0504.")
+            () => showToast(`Project details copied — paste into email or text to ${ownerPhone}.`),
+            () => showToast(`Ready to send to ${ownerEmail} or ${ownerPhone}.`)
           );
         } else {
-          showToast("Ready to send to khwoodworksco@gmail.com or 785-829-0504.");
+          showToast(`Ready to send to ${ownerEmail} or ${ownerPhone}.`);
         }
       });
     }

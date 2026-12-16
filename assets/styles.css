@@ -4162,10 +4162,10 @@ body.is-on-dark .mobile-dock__quote {
     grid-column: span 1;
     border-radius: 14px;
   }
-  .gallery-grid:not(.is-filtered) .gallery-card:nth-child(5n+1) {
+  .gallery-grid:not(.is-filtered) .gallery-card:nth-of-type(5n+1) {
     grid-column: span 2;
   }
-  .gallery-grid:not(.is-filtered) .gallery-card:nth-child(5n+1) .gallery-card__trigger {
+  .gallery-grid:not(.is-filtered) .gallery-card:nth-of-type(5n+1) .gallery-card__trigger {
     aspect-ratio: 16 / 10;
   }
   .gallery-card__trigger {
