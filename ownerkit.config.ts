@@ -250,7 +250,7 @@ export default defineSite({
         "buttons.browse-project-gallery": { type: "text", label: "Button: Browse Project Gallery" },
         "buttons.send-inquiry-via-email": { type: "text", label: "Button: Send Inquiry via Email" },
         "buttons.copy-message-details": { type: "text", label: "Button: Copy Message Details" },
-        "buttons.go-to-kh-woodworks": { type: "text", label: "Button: Go to KH Woodworks" },
+        "buttons.go-to-kh-woodworks": { type: "text", label: "Button: Go to KH Woodworks", fallback: "Go to KH Woodworks" },
         "buttons.call": { type: "text", label: "Button: Call" },
         "buttons.call-or-text": { type: "text", label: "Button: Call or Text" },
       },
