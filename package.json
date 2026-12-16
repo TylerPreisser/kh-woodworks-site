@@ -1,0 +1,17 @@
+{
+  "name": "kh-woodworks-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "KH Woodworks static site with Owner Kit (owner backend: edit words, photos, phone, hours and the gallery on the live site)",
+  "scripts": {
+    "stage": "bash scripts/stage-public.sh",
+    "check": "ownerkit check --dir . --dist dist",
+    "dev": "npm run stage && wrangler pages dev dist"
+  },
+  "dependencies": {
+    "ownerkit": "github:TylerPreisser/ownerkit#v0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

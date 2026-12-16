@@ -1,0 +1,16 @@
+{
+  // Cloudflare Pages project kh-woodworks. The Owner Kit database and photo bucket are the only bindings.
+  // Preview deploys: npx wrangler pages deploy dist --project-name kh-woodworks --branch ownerkit-preview
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kh-woodworks",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "placement": { "region": "aws:us-east-1" },
+  "d1_databases": [
+    { "binding": "OWNERKIT_DB", "database_name": "ownerkit-kh-woodworks", "database_id": "8b008245-e93a-4a6d-b255-39edab16ca55" }
+  ],
+  "r2_buckets": [
+    { "binding": "OWNERKIT_MEDIA", "bucket_name": "ownerkit-kh-woodworks" }
+  ]
+}
