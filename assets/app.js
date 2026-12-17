@@ -1292,10 +1292,11 @@
             const rawSrc = bImg ? (bImg.getAttribute("src") || "") : "";
             const rawSrcset = bImg ? (bImg.getAttribute("srcset") || "") : "";
             const isOwnerPhoto = /^\/_ok\/|^blob:|^data:/i.test(rawSrc);
+            const fullSrc = isOwnerPhoto ? rawSrc : ((bImg && bImg.getAttribute("data-full")) || rawSrc);
             const thumb = isOwnerPhoto ? rawSrc : ((bImg && bImg.getAttribute("data-thumb")) || rawSrc);
             const tText = bTitle ? bTitle.textContent.trim() : "";
             return {
-              src: rawSrc,
+              src: fullSrc,
               srcset: isOwnerPhoto ? rawSrcset : "",
               thumb,
               photoKey: bImg ? (bImg.getAttribute("data-edit") || "") : "",
