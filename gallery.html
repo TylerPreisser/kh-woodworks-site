@@ -59,14 +59,19 @@
 
       <div class="nav-center">
         <div class="nav-dropdown-wrap" data-dropdown-wrap>
-          <button class="nav-drop-btn" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown">
-            <span data-edit="menu.services">Services</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
+          <div class="nav-drop-btn" data-dropdown-trigger>
+            <a class="nav-drop-btn__label" href="services.html" data-dropdown-label><span data-edit="menu.services">Services</span></a>
+            <button class="nav-drop-btn__toggle" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown" aria-label="Toggle Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
           <div class="nav-dropdown" id="servicesDropdown" data-dropdown-panel role="region" aria-label="All 8 KH Woodworks services">
             <div class="nav-dropdown__head">
-              <span class="nav-dropdown__kicker">What We Build</span>
-              <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+              <span class="nav-dropdown__kicker" data-edit="menu.what-we-build">What We Build</span>
+              <div class="nav-dropdown__head-actions">
+                <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+                <button class="nav-dropdown__close" type="button" data-dropdown-close aria-label="Close services menu">Close ×</button>
+              </div>
             </div>
             <div class="nav-dropdown__grid">
               <a class="nav-dropdown__item" href="services.html#kitchens"><span class="nav-dropdown__title" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</span><svg class="nav-dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -157,7 +162,7 @@
       <div class="wrap">
         <div class="gallery-bar">
           <span data-gallery-status>Showing 24 of 24 projects</span>
-          <span>Select any project to enlarge</span>
+          <span data-edit="gallery.bar-hint">Select any project to enlarge</span>
         </div>
 
         <div class="gallery-grid" data-gallery-grid data-edit-list="gallery">
@@ -170,7 +175,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category"></span></figcaption>
           </figure>
           </template>
-          <figure data-edit-item="warm-oak-kitchen" class="gallery-card gallery-card--lead" data-gallery-card data-cat="kitchens">
+          <figure data-edit-item="warm-oak-kitchen" class="gallery-card" data-gallery-card data-cat="kitchens">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/warm-oak-kitchen.webp" data-lb-title="Warm White-Oak Custom Kitchen" data-lb-cat="Kitchens" data-lb-project="Kitchen Cabinets" data-lb-desc="Full-height natural oak cabinetry with custom hood surround and warm grain-matched doors.">
               <img data-edit-field="photo" src="assets/showcase/warm-oak-kitchen.webp" srcset="assets/showcase/warm-oak-kitchen-sm.webp 720w, assets/showcase/warm-oak-kitchen.webp 1344w" sizes="(max-width: 767px) 100vw, 66vw" width="1344" height="756" fetchpriority="high" alt="Warm white-oak custom kitchen cabinetry with farmhouse sink" style="object-position: center 65%;" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -178,7 +183,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Warm White-Oak Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchens</span></figcaption>
           </figure>
 
-          <figure data-edit-item="green-island-kitchen" class="gallery-card gallery-card--pair" data-gallery-card data-cat="kitchens">
+          <figure data-edit-item="green-island-kitchen" class="gallery-card" data-gallery-card data-cat="kitchens">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/green-island-kitchen.webp" data-lb-title="Painted Island &amp; White Shaker Kitchen" data-lb-cat="Kitchens" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom white perimeter cabinetry paired with a rich deep-teal painted center island.">
               <img data-edit-field="photo" src="assets/showcase/green-island-kitchen-sm.webp" srcset="assets/showcase/green-island-kitchen-sm.webp 540w, assets/showcase/green-island-kitchen.webp 864w" sizes="(max-width: 767px) 100vw, 33vw" width="864" height="1152" alt="Custom white kitchen cabinetry with deep-teal painted island" style="object-position: center 45%;" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -186,7 +191,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Painted Island Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchens</span></figcaption>
           </figure>
 
-          <figure data-edit-item="hickory-black-island" class="gallery-card gallery-card--wide" data-gallery-card data-cat="kitchens">
+          <figure data-edit-item="hickory-black-island" class="gallery-card" data-gallery-card data-cat="kitchens">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/hickory-black-island.webp" data-lb-title="Knotty Hickory &amp; Black Island Kitchen" data-lb-cat="Kitchens" data-lb-project="Kitchen Cabinets" data-lb-desc="Natural knotty hickory perimeter cabinetry contrasted cleanly against a dark custom center island.">
               <img data-edit-field="photo" src="assets/showcase/hickory-black-island-sm.webp" srcset="assets/showcase/hickory-black-island-sm.webp 540w, assets/showcase/hickory-black-island.webp 864w" sizes="(max-width: 767px) 100vw, 50vw" width="864" height="1152" loading="lazy" alt="Knotty hickory kitchen cabinetry with matte black center island" style="object-position: center 42%;" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -194,7 +199,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Hickory &amp; Black Island Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchens</span></figcaption>
           </figure>
 
-          <figure data-edit-item="walnut-bar-pantry" class="gallery-card gallery-card--wide" data-gallery-card data-cat="kitchens">
+          <figure data-edit-item="walnut-bar-pantry" class="gallery-card" data-gallery-card data-cat="kitchens">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/walnut-bar-pantry.webp" data-lb-title="Stained Beverage Bar &amp; Pantry Wall" data-lb-cat="Kitchens" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry storage.">
               <img data-edit-field="photo" src="assets/showcase/walnut-bar-pantry-sm.webp" srcset="assets/showcase/walnut-bar-pantry-sm.webp 720w, assets/showcase/walnut-bar-pantry.webp 1152w" sizes="(max-width: 767px) 100vw, 50vw" width="1152" height="864" loading="lazy" alt="Custom dark-stained beverage bar and tall pantry cabinetry" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -250,7 +255,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Laundry &amp; Utility Cabinetry</span><span class="gallery-card__cat" data-edit-field="category">Laundry</span></figcaption>
           </figure>
 
-          <figure data-edit-item="fireplace-mantel-white" class="gallery-card gallery-card--wide" data-gallery-card data-cat="mantels">
+          <figure data-edit-item="fireplace-mantel-white" class="gallery-card" data-gallery-card data-cat="mantels">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/fireplace-mantel-white.webp" data-lb-title="Stepped-Crown Painted Fireplace Mantel" data-lb-cat="Mantels" data-lb-project="Fireplace Mantels" data-lb-desc="Custom white painted fireplace surround featuring stepped crown molding and recessed panel proportions.">
               <img data-edit-field="photo" src="assets/showcase/fireplace-mantel-white-sm.webp" width="720" height="480" loading="lazy" alt="Custom white painted fireplace mantel with stepped crown" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -258,7 +263,7 @@
             <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Stepped-Crown White Mantel</span><span class="gallery-card__cat" data-edit-field="category">Mantels</span></figcaption>
           </figure>
 
-          <figure data-edit-item="oak-mantel-closeup" class="gallery-card gallery-card--wide" data-gallery-card data-cat="mantels">
+          <figure data-edit-item="oak-mantel-closeup" class="gallery-card" data-gallery-card data-cat="mantels">
             <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/oak-mantel-closeup.webp" data-lb-title="Natural Oak Fireplace Surround" data-lb-cat="Mantels" data-lb-project="Fireplace Mantels" data-lb-desc="Clean modern oak fireplace mantel framing a tiled hearth alongside custom built-in window storage.">
               <img data-edit-field="photo" src="assets/showcase/oak-mantel-closeup-sm.webp" width="720" height="720" loading="lazy" alt="Natural oak custom fireplace surround" />
               <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
@@ -378,9 +383,9 @@
             </div>
           </div>
           <div class="closing-cta__details">
-            <div><span class="detail-row__label">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
-            <div><span class="detail-row__label">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
-            <div><span class="detail-row__label">Service Area</span><span class="detail-row__val">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.phone">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.email">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.area">Service Area</span><span class="detail-row__val" data-edit="business.area-heading">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub" data-edit="business.area-towns">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
           </div>
         </div>
       </div>
@@ -399,7 +404,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h3>What We Build</h3>
+          <h3 data-edit="footer.heading.build">What We Build</h3>
           <ul>
             <li><a href="services.html#kitchens" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</a></li>
             <li><a href="services.html#millwork" data-edit="menu.service-millwork-and-trim">Millwork &amp; Trim</a></li>
@@ -412,7 +417,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-edit="footer.heading.explore">Explore</h3>
           <ul>
             <li><a href="index.html" data-edit="menu.home">Home</a></li>
             <li><a href="services.html" data-edit="menu.all-services">All Services</a></li>
@@ -422,7 +427,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Contact &amp; Hours</h3>
+          <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
             <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
@@ -433,7 +438,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
+        <span data-edit="footer.copyright">&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
         <span data-edit="business.area">Serving Hays, Ellis County, Salina, Great Bend &amp; WaKeeney, Kansas.</span>
       </div>
     </div>

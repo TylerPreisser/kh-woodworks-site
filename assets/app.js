@@ -5,6 +5,64 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ========================================================================
+     0. OWNER KIT EDIT-MODE DETECTOR (automatically OFF for visitors & Preview)
+     ======================================================================== */
+  const okEditListeners = [];
+  let okEditActive = false;
+
+  function isOkEditMode() {
+    const ed = document.querySelector("ownerkit-editor");
+    return !!(ed && ed.getAttribute("data-mode") === "edit");
+  }
+
+  function isInsideOwnerKit(e) {
+    if (!e) return false;
+    const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+    if (path.some((n) => n && n.tagName === "OWNERKIT-EDITOR")) return true;
+    const t = e.target;
+    return !!(t && t.closest && t.closest("ownerkit-editor"));
+  }
+
+  function syncOkEditMode() {
+    const next = isOkEditMode();
+    if (next === okEditActive) return;
+    okEditActive = next;
+    document.documentElement.classList.toggle("is-ok-edit", next);
+    okEditListeners.forEach((fn) => fn(next));
+  }
+
+  function onOkEditChange(fn) {
+    okEditListeners.push(fn);
+  }
+
+  function notifyOkRescan() {
+    if (isOkEditMode()) {
+      window.dispatchEvent(new Event("ownerkit:observed"));
+    }
+  }
+
+  if (window.MutationObserver && document.body) {
+    let watchedEd = null;
+    let edAttrObs = null;
+    const attachEd = () => {
+      const ed = document.querySelector("ownerkit-editor");
+      if (ed === watchedEd) {
+        syncOkEditMode();
+        return;
+      }
+      if (edAttrObs) edAttrObs.disconnect();
+      watchedEd = ed;
+      if (ed) {
+        edAttrObs = new MutationObserver(syncOkEditMode);
+        edAttrObs.observe(ed, { attributes: true, attributeFilter: ["data-mode"] });
+      }
+      syncOkEditMode();
+    };
+    new MutationObserver(attachEd).observe(document.body, { childList: true });
+    attachEd();
+  }
+
+  /* ========================================================================
      1. 60/120-FPS GPU COMPOSITOR-ONLY AMBIENT & ADAPTIVE CHROME ENGINE
      Zero per-scroll getBoundingClientRect() layout thrashing or gradient repaints
      ======================================================================== */
@@ -238,33 +296,63 @@
   }, { once: true });
 
   /* ========================================================================
-     2. SERVICES ARCHITECTURAL DROPDOWN (Hover + Click + Keyboard)
+     2. SERVICES ARCHITECTURAL DROPDOWN (Hover + Click + Keyboard + Calm Edit Mode)
      ======================================================================== */
   const dropWrap = document.querySelector("[data-dropdown-wrap]");
+  const dropTrigger = document.querySelector("[data-dropdown-trigger]");
+  const dropLabel = document.querySelector("[data-dropdown-label]");
   const dropBtn = document.querySelector("[data-dropdown-btn]");
   const dropPanel = document.querySelector("[data-dropdown-panel]");
+  const dropClose = document.querySelector("[data-dropdown-close]");
   let dropCloseTimer = null;
   let hoverOpenedAt = 0;
 
   function setDropdown(open) {
     if (!dropBtn || !dropPanel) return;
+    if (!open && dropPanel.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
     dropPanel.classList.toggle("is-open", open);
+    if (dropTrigger) dropTrigger.classList.toggle("is-open", open);
     dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   if (dropWrap && dropBtn && dropPanel) {
-    dropBtn.addEventListener("click", (e) => {
+    const toggleFromClick = (e) => {
       e.preventDefault();
+      if (dropCloseTimer) {
+        clearTimeout(dropCloseTimer);
+        dropCloseTimer = null;
+      }
       const currentlyOpen = dropPanel.classList.contains("is-open");
-      if (currentlyOpen && Date.now() - hoverOpenedAt < 450) {
+      if (!isOkEditMode() && currentlyOpen && Date.now() - hoverOpenedAt < 450) {
         return;
       }
       setDropdown(!currentlyOpen);
-    });
+    };
+
+    dropBtn.addEventListener("click", toggleFromClick);
+
+    if (dropLabel) {
+      dropLabel.addEventListener("click", (e) => {
+        if (isOkEditMode()) return;
+        toggleFromClick(e);
+      });
+    }
+
+    if (dropClose) {
+      dropClose.addEventListener("click", (e) => {
+        e.preventDefault();
+        setDropdown(false);
+      });
+    }
 
     dropWrap.addEventListener("mouseenter", () => {
       if (window.innerWidth >= 1024) {
-        if (dropCloseTimer) clearTimeout(dropCloseTimer);
+        if (dropCloseTimer) {
+          clearTimeout(dropCloseTimer);
+          dropCloseTimer = null;
+        }
         if (!dropPanel.classList.contains("is-open")) {
           hoverOpenedAt = Date.now();
         }
@@ -274,19 +362,33 @@
 
     dropWrap.addEventListener("mouseleave", () => {
       if (window.innerWidth >= 1024) {
+        if (isOkEditMode()) return;
         dropCloseTimer = setTimeout(() => setDropdown(false), 160);
       }
     });
 
+    document.addEventListener("pointerdown", (e) => {
+      if (!dropPanel.classList.contains("is-open")) return;
+      if (isInsideOwnerKit(e)) return;
+      if (!dropWrap.contains(e.target)) setDropdown(false);
+    }, true);
+
     document.addEventListener("click", (e) => {
+      if (!dropPanel.classList.contains("is-open")) return;
+      if (isInsideOwnerKit(e)) return;
       if (!dropWrap.contains(e.target)) setDropdown(false);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && dropPanel.classList.contains("is-open")) {
+        if (document.activeElement && document.activeElement.isContentEditable) return;
         setDropdown(false);
         if (document.activeElement === dropBtn) dropBtn.blur();
       }
+    });
+
+    onOkEditChange((editing) => {
+      if (!editing) setDropdown(false);
     });
   }
 
@@ -391,11 +493,8 @@
 
     /* 4B. Desktop Cinematic Video Controller (strictly >= 768px; zero mobile video fetch) */
     const heroVideo = heroEl.querySelector("[data-hero-video]");
-    const videoToggle = heroEl.querySelector("[data-video-toggle]");
 
     if (heroVideo) {
-      let userPaused = false;
-
       const ensureDesktopVideoSource = () => {
         if (window.innerWidth < 768) {
           if (!heroVideo.paused) heroVideo.pause();
@@ -422,40 +521,25 @@
         }
       };
 
-      const syncToggleUi = (isPaused) => {
-        if (!videoToggle) return;
-        videoToggle.setAttribute("aria-pressed", isPaused ? "true" : "false");
-        videoToggle.setAttribute("aria-label", isPaused ? "Play background video" : "Pause background video");
-        const pauseIcon = videoToggle.querySelector("[data-icon-pause]");
-        const playIcon = videoToggle.querySelector("[data-icon-play]");
-        if (pauseIcon) pauseIcon.toggleAttribute("hidden", isPaused);
-        if (playIcon) playIcon.toggleAttribute("hidden", !isPaused);
-      };
-
       const attemptAutoplay = () => {
-        if (userPaused || reducedMotion.matches || !ensureDesktopVideoSource()) return;
+        if (reducedMotion.matches || !ensureDesktopVideoSource()) return;
         heroVideo.muted = true;
         heroVideo.defaultMuted = true;
         heroVideo.playsInline = true;
         if (!heroVideo.paused && heroVideo.readyState >= 2) {
           markPlaying();
-          syncToggleUi(false);
           return;
         }
         const p = heroVideo.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
             markPlaying();
-            syncToggleUi(false);
-          }).catch(() => {
-            syncToggleUi(true);
-          });
+          }).catch(() => {});
         }
       };
 
       if (reducedMotion.matches) {
         heroVideo.pause();
-        syncToggleUi(true);
       } else {
         heroVideo.addEventListener("playing", markPlaying);
         heroVideo.addEventListener("timeupdate", markPlaying, { once: true });
@@ -467,21 +551,8 @@
           else if (!heroVideo.paused) heroVideo.pause();
         }, { passive: true });
         document.addEventListener("visibilitychange", () => {
-          if (!document.hidden && !userPaused && heroVideo.paused && window.innerWidth >= 768) {
+          if (!document.hidden && heroVideo.paused && window.innerWidth >= 768) {
             attemptAutoplay();
-          }
-        });
-      }
-
-      if (videoToggle) {
-        videoToggle.addEventListener("click", () => {
-          if (heroVideo.paused) {
-            userPaused = false;
-            attemptAutoplay();
-          } else {
-            userPaused = true;
-            heroVideo.pause();
-            syncToggleUi(true);
           }
         });
       }
@@ -1179,46 +1250,119 @@
       }))
       .filter((t) => t.el);
 
-    let catalogPhotos = {};
-    const catalogScript = document.getElementById("serviceCatalogData");
-    if (catalogScript) {
-      try {
-        catalogPhotos = JSON.parse(catalogScript.textContent || "{}");
-      } catch (_) {
-        catalogPhotos = {};
-      }
-    }
+    const normalizeHtml = (raw) => {
+      const s = String(raw || "").trim();
+      return s.indexOf("<br") >= 0 ? s : s.replace(/\s+/g, " ");
+    };
 
-    const serviceData = targets.map(({ el }) => {
+    const bindEdit = (el, key) => {
+      if (!el) return;
+      if (key) el.setAttribute("data-edit", key);
+      else el.removeAttribute("data-edit");
+    };
+
+    const readService = (el) => {
       const img = el.querySelector(".service-feature__media img");
       const kicker = el.querySelector(".service-feature__body .kicker");
       const title = el.querySelector(".service-feature__title");
       const desc = el.querySelector(".service-feature__desc");
-      const tags = Array.from(el.querySelectorAll(".service-feature__tags li")).map((li) => li.textContent.trim());
+      const tagEls = Array.from(el.querySelectorAll(".service-feature__tags li"));
       const links = Array.from(el.querySelectorAll(".service-feature__foot a"));
+      const buildEls = Array.from(el.querySelectorAll("[data-service-builds] [data-build-item]"));
+      const leadSrc = img ? (img.getAttribute("src") || "") : "";
+      const leadSrcset = img ? (img.getAttribute("srcset") || "") : "";
+      const leadPhotoKey = img ? (img.getAttribute("data-edit") || "") : "";
       const fallbackPhoto = {
-        src: img ? img.getAttribute("src") : "",
-        thumb: img ? img.getAttribute("src") : "",
+        src: leadSrc,
+        srcset: leadSrcset,
+        thumb: leadSrc,
+        photoKey: leadPhotoKey,
+        titleKey: "",
         title: title ? title.textContent.trim() : "",
-        desc: img ? img.getAttribute("alt") : "",
+        alt: img ? (img.getAttribute("alt") || "") : "",
+        desc: img ? (img.getAttribute("alt") || "") : "",
         pos: img && img.style.objectPosition ? img.style.objectPosition : "center center",
+        hidden: !!(img && img.hasAttribute("hidden")),
       };
-      const photos = Array.isArray(catalogPhotos[el.id]) && catalogPhotos[el.id].length
-        ? catalogPhotos[el.id]
+      const photos = buildEls.length
+        ? buildEls.map((b) => {
+            const isLead = b.getAttribute("data-build-lead") === "1";
+            const bImg = isLead ? img : b.querySelector("img");
+            const bTitle = b.querySelector("span[data-edit]") || b.querySelector("span");
+            const rawSrc = bImg ? (bImg.getAttribute("src") || "") : "";
+            const rawSrcset = bImg ? (bImg.getAttribute("srcset") || "") : "";
+            const isOwnerPhoto = /^\/_ok\/|^blob:|^data:/i.test(rawSrc);
+            const thumb = isOwnerPhoto ? rawSrc : ((bImg && bImg.getAttribute("data-thumb")) || rawSrc);
+            const tText = bTitle ? bTitle.textContent.trim() : "";
+            return {
+              src: rawSrc,
+              srcset: isOwnerPhoto ? rawSrcset : "",
+              thumb,
+              photoKey: bImg ? (bImg.getAttribute("data-edit") || "") : "",
+              titleKey: bTitle ? (bTitle.getAttribute("data-edit") || "") : "",
+              title: tText,
+              alt: (bImg && bImg.getAttribute("alt")) || tText,
+              desc: b.getAttribute("data-build-desc") || "",
+              pos: (bImg && bImg.style.objectPosition) || b.getAttribute("data-build-pos") || "center center",
+              hidden: !!(bImg && bImg.hasAttribute("hidden")),
+            };
+          })
         : [fallbackPhoto];
       return {
         id: el.id,
+        kickerKey: kicker ? (kicker.getAttribute("data-edit") || "") : "",
         kicker: kicker ? kicker.textContent.trim() : "",
+        titleKey: title ? (title.getAttribute("data-edit") || "") : "",
         title: title ? title.textContent.trim() : "",
-        desc: desc ? desc.textContent.trim() : "",
-        tags,
+        descKey: desc ? (desc.getAttribute("data-edit") || "") : "",
+        desc: desc ? desc.textContent.replace(/\s+/g, " ").trim() : "",
+        descHtml: desc ? normalizeHtml(desc.innerHTML) : "",
+        tags: tagEls.map((li) => ({
+          key: li.getAttribute("data-edit") || "",
+          text: li.textContent.trim(),
+        })),
         photos,
+        inquireKey: links[0] ? (links[0].getAttribute("data-edit") || "") : "",
         inquireHref: links[0] ? links[0].getAttribute("href") : "contact.html",
         inquireText: links[0] ? links[0].textContent.trim() : "Request a Quote",
+        photosKey: links[1] ? (links[1].getAttribute("data-edit") || "") : "",
         photosHref: links[1] ? links[1].getAttribute("href") : "gallery.html",
         photosText: links[1] ? links[1].textContent.trim() : "See Photos",
       };
-    });
+    };
+
+    const serviceData = targets.map(({ el }) => readService(el));
+    const refreshServiceData = () => {
+      for (let i = 0; i < targets.length; i++) {
+        serviceData[i] = readService(targets[i].el);
+      }
+    };
+
+    const syncServiceChipsForEditMode = () => {
+      const editing = isOkEditMode();
+      let changed = false;
+      serviceChips.forEach((chip) => {
+        const span = chip.querySelector("span");
+        if (!span) return;
+        const active = chip.classList.contains("is-active");
+        if (editing && !active) {
+          const cur = span.getAttribute("data-edit");
+          if (cur) {
+            span.setAttribute("data-edit-paused", cur);
+            span.removeAttribute("data-edit");
+            changed = true;
+          }
+        } else {
+          const paused = span.getAttribute("data-edit-paused");
+          if (paused) {
+            span.setAttribute("data-edit", paused);
+            span.removeAttribute("data-edit-paused");
+            changed = true;
+          }
+        }
+      });
+      if (changed) notifyOkRescan();
+    };
 
     const spotLeadTrigger = spotlightStage ? spotlightStage.querySelector("[data-spot-lead-trigger]") : null;
     const spotImg = spotlightStage ? spotlightStage.querySelector("[data-spot-img]") : null;
@@ -1358,6 +1502,7 @@
       }
       if (flipPhotoTitle) {
         flipPhotoTitle.textContent = ph ? (ph.title || "") : "";
+        bindEdit(flipPhotoTitle, ph ? ph.titleKey : "");
       }
     };
 
@@ -1670,6 +1815,7 @@
 
     function renderServiceView(idx, opts) {
       if (!serviceData.length) return;
+      refreshServiceData();
       const options = opts || {};
       activeServiceIdx = wrapServiceIdx(idx);
       const item = serviceData[activeServiceIdx];
@@ -1683,25 +1829,47 @@
       /* 1. Desktop Focused Service Spotlight + Multi-Photo Project Gallery */
       if (spotlightStage && lead) {
         if (spotImg) {
+          bindEdit(spotImg, lead.photoKey);
+          if (lead.hidden) {
+            spotImg.setAttribute("hidden", "");
+            spotImg.style.display = "none";
+          } else {
+            spotImg.removeAttribute("hidden");
+            spotImg.style.display = "";
+          }
           spotImg.src = lead.src;
-          spotImg.alt = lead.title || item.title;
+          if (lead.srcset) spotImg.setAttribute("srcset", lead.srcset);
+          else spotImg.removeAttribute("srcset");
+          spotImg.alt = lead.alt || lead.title || item.title;
           spotImg.style.objectPosition = lead.pos || "center center";
         }
         if (spotLeadTrigger) {
-          spotLeadTrigger.setAttribute("aria-label", `Inspect ${lead.title || item.title} full-screen`);
+          const zoomBtn = spotLeadTrigger.querySelector("[data-spot-lead-zoom]");
+          if (zoomBtn) zoomBtn.setAttribute("aria-label", `Inspect ${lead.title || item.title} full-screen`);
         }
-        if (spotKicker) spotKicker.textContent = item.kicker;
-        if (spotTitle) spotTitle.textContent = item.title;
-        if (spotDesc) spotDesc.textContent = item.desc;
+        if (spotKicker) {
+          bindEdit(spotKicker, item.kickerKey);
+          spotKicker.textContent = item.kicker;
+        }
+        if (spotTitle) {
+          bindEdit(spotTitle, item.titleKey);
+          spotTitle.textContent = item.title;
+        }
+        if (spotDesc) {
+          bindEdit(spotDesc, item.descKey);
+          spotDesc.innerHTML = item.descHtml;
+        }
         if (spotTags) {
           spotTags.innerHTML = "";
           item.tags.forEach((tag) => {
             const li = document.createElement("li");
-            li.textContent = tag;
+            bindEdit(li, tag.key);
+            li.textContent = tag.text;
             spotTags.appendChild(li);
           });
         }
         if (spotInquire) {
+          bindEdit(spotInquire, item.inquireKey);
           spotInquire.href = item.inquireHref;
           spotInquire.textContent = item.inquireText;
         }
@@ -1717,33 +1885,40 @@
             const fig = document.createElement("figure");
             fig.className = "service-spotlight__card";
 
-            const btn = document.createElement("button");
-            btn.className = "gallery-card__trigger";
-            btn.type = "button";
-            btn.setAttribute("data-lb-src", ph.src);
-            btn.setAttribute("data-lb-title", ph.title);
-            btn.setAttribute("data-lb-cat", item.title);
-            btn.setAttribute("data-lb-project", item.title);
-            btn.setAttribute("data-lb-desc", ph.desc || item.desc);
+            const trigger = document.createElement("div");
+            trigger.className = "gallery-card__trigger";
+            trigger.setAttribute("data-lb-src", ph.src);
+            trigger.setAttribute("data-lb-title", ph.title);
+            trigger.setAttribute("data-lb-cat", item.title);
+            trigger.setAttribute("data-lb-project", item.title);
+            trigger.setAttribute("data-lb-desc", ph.desc || item.desc);
 
             const imgEl = document.createElement("img");
+            bindEdit(imgEl, ph.photoKey);
             imgEl.src = ph.thumb || ph.src;
-            imgEl.alt = ph.title;
+            if (ph.srcset) imgEl.setAttribute("srcset", ph.srcset);
+            imgEl.alt = ph.alt || ph.title;
             imgEl.loading = "lazy";
             if (ph.pos) imgEl.style.objectPosition = ph.pos;
+            if (ph.hidden) {
+              imgEl.setAttribute("hidden", "");
+              imgEl.style.display = "none";
+            }
 
-            const zoom = document.createElement("span");
+            const zoom = document.createElement("button");
             zoom.className = "gallery-card__zoom";
-            zoom.setAttribute("aria-hidden", "true");
-            zoom.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>';
+            zoom.type = "button";
+            zoom.setAttribute("aria-label", `Inspect ${ph.title || item.title} full-screen`);
+            zoom.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>';
 
-            btn.appendChild(imgEl);
-            btn.appendChild(zoom);
+            trigger.appendChild(imgEl);
+            trigger.appendChild(zoom);
 
             const cap = document.createElement("figcaption");
             cap.className = "gallery-card__cap";
             const capTitle = document.createElement("span");
             capTitle.className = "gallery-card__title";
+            bindEdit(capTitle, ph.titleKey);
             capTitle.textContent = ph.title;
             const capCat = document.createElement("span");
             capCat.className = "gallery-card__cat";
@@ -1751,7 +1926,7 @@
             cap.appendChild(capTitle);
             cap.appendChild(capCat);
 
-            fig.appendChild(btn);
+            fig.appendChild(trigger);
             fig.appendChild(cap);
             spotGallery.appendChild(fig);
           });
@@ -1778,28 +1953,46 @@
         photoExplicitDir = 0;
         setCardFlipped(false);
         preloadServicePhotos(activeServiceIdx);
-        if (flipKicker) flipKicker.textContent = item.kicker;
-        if (flipTitle) flipTitle.textContent = item.title;
-        if (flipBackKicker) flipBackKicker.textContent = item.kicker;
-        if (flipBackTitle) flipBackTitle.textContent = item.title;
-        if (flipDesc) flipDesc.textContent = item.desc;
+        if (flipKicker) {
+          bindEdit(flipKicker, item.kickerKey);
+          flipKicker.textContent = item.kicker;
+        }
+        if (flipTitle) {
+          bindEdit(flipTitle, item.titleKey);
+          flipTitle.textContent = item.title;
+        }
+        if (flipBackKicker) {
+          bindEdit(flipBackKicker, item.kickerKey);
+          flipBackKicker.textContent = item.kicker;
+        }
+        if (flipBackTitle) {
+          bindEdit(flipBackTitle, item.titleKey);
+          flipBackTitle.textContent = item.title;
+        }
+        if (flipDesc) {
+          bindEdit(flipDesc, item.descKey);
+          flipDesc.innerHTML = item.descHtml;
+        }
         if (flipTags) {
           flipTags.innerHTML = "";
           item.tags.forEach((tag) => {
             const li = document.createElement("li");
-            li.textContent = tag;
+            bindEdit(li, tag.key);
+            li.textContent = tag.text;
             flipTags.appendChild(li);
           });
         }
         if (flipInquire) {
+          bindEdit(flipInquire, item.inquireKey);
           flipInquire.href = item.inquireHref;
-          flipInquire.textContent = "Request Quote";
-          flipInquire.setAttribute("aria-label", `Request Quote for ${item.title}`);
+          flipInquire.textContent = item.inquireText || "Request Quote";
+          flipInquire.setAttribute("aria-label", `${item.inquireText || "Request Quote"} for ${item.title}`);
         }
         if (flipPhotos) {
+          bindEdit(flipPhotos, item.photosKey);
           flipPhotos.href = item.photosHref;
-          flipPhotos.textContent = "See Photos";
-          flipPhotos.setAttribute("aria-label", `See Photos of ${item.title}`);
+          flipPhotos.textContent = item.photosText || "See Photos";
+          flipPhotos.setAttribute("aria-label", `${item.photosText || "See Photos"} of ${item.title}`);
         }
         if (flipThumbs) {
           flipThumbs.innerHTML = "";
@@ -1839,6 +2032,8 @@
       }
 
       setActiveChip("#" + item.id, Boolean(options.scrollChip));
+      syncServiceChipsForEditMode();
+      notifyOkRescan();
       if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", "#" + item.id);
       }
@@ -1856,10 +2051,23 @@
       if (spotLeadTrigger) {
         spotLeadTrigger.removeAttribute("data-lb-src");
         spotLeadTrigger.addEventListener("click", () => {
+          if (isOkEditMode()) return;
           const firstCardTrigger = spotGallery ? spotGallery.querySelector("[data-lb-src]") : null;
           if (firstCardTrigger) firstCardTrigger.click();
         });
       }
+      if (spotTitle) {
+        const syncHeading = () => {
+          const item = serviceData[activeServiceIdx];
+          if (!item || !spotGalleryHead) return;
+          const liveTitle = spotTitle.textContent.trim() || item.title;
+          const countLabel = item.photos.length === 1 ? "1 Featured Build" : `${item.photos.length} Completed Builds`;
+          spotGalleryHead.textContent = `${liveTitle} — ${countLabel}`;
+        };
+        spotTitle.addEventListener("input", syncHeading);
+        spotTitle.addEventListener("focusout", syncHeading);
+      }
+      onOkEditChange(syncServiceChipsForEditMode);
       if (spotPrev) {
         spotPrev.addEventListener("click", () => renderServiceView(activeServiceIdx - 1, { scrollChip: true, updateHash: true, scrollTop: true }));
       }
@@ -2079,21 +2287,131 @@
   }
   let activeCat = "all";
 
+  function packGallerySlots(visibleCards, isFiltered) {
+    if (!galleryGrid) return;
+    const allCards = galleryCardsNow();
+    allCards.forEach((c) => {
+      c.removeAttribute("data-bento-slot");
+      c.removeAttribute("data-bento-mob");
+    });
+    const n = visibleCards.length;
+    galleryGrid.setAttribute("data-bento-packed", "1");
+    if (!n) return;
+
+    if (!isFiltered) {
+      if (n === 1) {
+        visibleCards[0].setAttribute("data-bento-slot", "full");
+      } else if (n === 2) {
+        visibleCards[0].setAttribute("data-bento-slot", "lead");
+        visibleCards[1].setAttribute("data-bento-slot", "pair");
+      } else if (n === 4) {
+        visibleCards[0].setAttribute("data-bento-slot", "lead");
+        visibleCards[1].setAttribute("data-bento-slot", "pair");
+        visibleCards[2].setAttribute("data-bento-slot", "wide");
+        visibleCards[3].setAttribute("data-bento-slot", "wide");
+      } else if (n >= 5) {
+        visibleCards[0].setAttribute("data-bento-slot", "lead");
+        visibleCards[1].setAttribute("data-bento-slot", "pair");
+        visibleCards[2].setAttribute("data-bento-slot", "wide");
+        visibleCards[3].setAttribute("data-bento-slot", "wide");
+        const rem = n - 4;
+        if (rem === 1) {
+          visibleCards[4].setAttribute("data-bento-slot", "full");
+        } else if (rem === 2) {
+          visibleCards[4].setAttribute("data-bento-slot", "wide");
+          visibleCards[5].setAttribute("data-bento-slot", "wide");
+        } else if (rem === 4) {
+          visibleCards[4].setAttribute("data-bento-slot", "wide");
+          visibleCards[5].setAttribute("data-bento-slot", "wide");
+          visibleCards[6].setAttribute("data-bento-slot", "wide");
+          visibleCards[7].setAttribute("data-bento-slot", "wide");
+        } else if (rem % 3 === 2) {
+          const wStart = rem >= 8 ? 10 : n - 2;
+          visibleCards[wStart].setAttribute("data-bento-slot", "wide");
+          visibleCards[wStart + 1].setAttribute("data-bento-slot", "wide");
+        } else if (rem % 3 === 1) {
+          if (rem >= 10) {
+            visibleCards[10].setAttribute("data-bento-slot", "wide");
+            visibleCards[11].setAttribute("data-bento-slot", "wide");
+          } else {
+            visibleCards[n - 4].setAttribute("data-bento-slot", "wide");
+            visibleCards[n - 3].setAttribute("data-bento-slot", "wide");
+          }
+          visibleCards[n - 2].setAttribute("data-bento-slot", "wide");
+          visibleCards[n - 1].setAttribute("data-bento-slot", "wide");
+        }
+      }
+      /* Mobile 2-col rhythm (5n+1 is span 2): if last card would sit alone in a 2-col row, span full width */
+      let col = 0;
+      for (let i = 0; i < n; i++) {
+        const wideMob = i % 5 === 0;
+        if (wideMob) {
+          col = 0;
+        } else {
+          col = (col + 1) % 2;
+        }
+      }
+      if (col === 1) visibleCards[n - 1].setAttribute("data-bento-mob", "full");
+    } else {
+      if (n === 1) {
+        visibleCards[0].setAttribute("data-bento-slot", "wide");
+      } else if (n === 2) {
+        visibleCards[0].setAttribute("data-bento-slot", "wide");
+        visibleCards[1].setAttribute("data-bento-slot", "wide");
+      } else if (n === 4) {
+        for (let i = 0; i < 4; i++) visibleCards[i].setAttribute("data-bento-slot", "wide");
+      } else if (n % 3 === 2) {
+        visibleCards[n - 2].setAttribute("data-bento-slot", "wide");
+        visibleCards[n - 1].setAttribute("data-bento-slot", "wide");
+      } else if (n % 3 === 1) {
+        for (let i = n - 4; i < n; i++) visibleCards[i].setAttribute("data-bento-slot", "wide");
+      }
+      if (n % 2 === 1) visibleCards[n - 1].setAttribute("data-bento-mob", "full");
+    }
+  }
+
+  function syncGalleryFiltersForEditMode() {
+    const editing = isOkEditMode();
+    let changed = false;
+    filterBtns.forEach((btn) => {
+      const span = btn.querySelector("span:first-child");
+      if (!span) return;
+      const active = btn.classList.contains("is-active");
+      if (editing && !active) {
+        const cur = span.getAttribute("data-edit");
+        if (cur) {
+          span.setAttribute("data-edit-paused", cur);
+          span.removeAttribute("data-edit");
+          changed = true;
+        }
+      } else {
+        const paused = span.getAttribute("data-edit-paused");
+        if (paused) {
+          span.setAttribute("data-edit", paused);
+          span.removeAttribute("data-edit-paused");
+          changed = true;
+        }
+      }
+    });
+    if (changed) notifyOkRescan();
+  }
+
   function applyFilter(cat) {
     if (!galleryGrid) return;
     activeCat = cat || "all";
     const isAll = activeCat === "all";
     const cards = galleryCardsNow();
     galleryGrid.classList.toggle("is-filtered", !isAll);
-    let shown = 0;
+    const visibleCards = [];
     const counts = { all: cards.length };
     cards.forEach((card) => {
       const kind = cardKind(card);
       counts[kind] = (counts[kind] || 0) + 1;
       const match = isAll || kind === activeCat;
       card.classList.toggle("is-hidden", !match);
-      if (match) shown++;
+      if (match) visibleCards.push(card);
     });
+    packGallerySlots(visibleCards, !isAll);
     filterBtns.forEach((btn) => {
       const key = btn.getAttribute("data-gallery-filter");
       const on = key === activeCat;
@@ -2104,9 +2422,10 @@
       if (n && n.textContent !== want) n.textContent = want;
     });
     if (galleryStatus) {
-      const want = `Showing ${shown} of ${cards.length} projects`;
+      const want = `Showing ${visibleCards.length} of ${cards.length} projects`;
       if (galleryStatus.textContent !== want) galleryStatus.textContent = want;
     }
+    syncGalleryFiltersForEditMode();
     scheduleGeometryRefresh();
   }
 
@@ -2119,6 +2438,7 @@
         }
       });
     });
+    onOkEditChange(syncGalleryFiltersForEditMode);
     const initCat = new URLSearchParams(window.location.search).get("cat");
     if (initCat && filterBtns.some((b) => b.getAttribute("data-gallery-filter") === initCat)) {
       applyFilter(initCat);
@@ -2127,7 +2447,12 @@
     applyFilter(activeCat);
     if (window.MutationObserver) {
       let queued = false;
-      new MutationObserver(() => {
+      new MutationObserver((records) => {
+        /* Repack immediately when Owner Kit reorders, adds, or removes items so slots snap cleanly */
+        if (records.some((r) => r.type === "childList")) {
+          applyFilter(activeCat);
+          return;
+        }
         if (queued) return;
         queued = true;
         requestAnimationFrame(() => { queued = false; applyFilter(activeCat); });
@@ -2203,8 +2528,19 @@
     }
 
     document.addEventListener("click", (e) => {
+      if (isOkEditMode()) return;
       const trigger = e.target.closest("[data-lb-src]");
       if (trigger) {
+        e.preventDefault();
+        openLb(trigger);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (isOkEditMode() || !lb.hidden) return;
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const trigger = e.target && e.target.closest ? e.target.closest("[data-lb-src]") : null;
+      if (trigger && trigger.tagName !== "BUTTON" && trigger.tagName !== "A") {
         e.preventDefault();
         openLb(trigger);
       }

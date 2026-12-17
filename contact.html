@@ -59,14 +59,19 @@
 
       <div class="nav-center">
         <div class="nav-dropdown-wrap" data-dropdown-wrap>
-          <button class="nav-drop-btn" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown">
-            <span data-edit="menu.services">Services</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
+          <div class="nav-drop-btn" data-dropdown-trigger>
+            <a class="nav-drop-btn__label" href="services.html" data-dropdown-label><span data-edit="menu.services">Services</span></a>
+            <button class="nav-drop-btn__toggle" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown" aria-label="Toggle Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
           <div class="nav-dropdown" id="servicesDropdown" data-dropdown-panel role="region" aria-label="All 8 KH Woodworks services">
             <div class="nav-dropdown__head">
-              <span class="nav-dropdown__kicker">What We Build</span>
-              <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+              <span class="nav-dropdown__kicker" data-edit="menu.what-we-build">What We Build</span>
+              <div class="nav-dropdown__head-actions">
+                <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+                <button class="nav-dropdown__close" type="button" data-dropdown-close aria-label="Close services menu">Close ×</button>
+              </div>
             </div>
             <div class="nav-dropdown__grid">
               <a class="nav-dropdown__item" href="services.html#kitchens"><span class="nav-dropdown__title" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</span><svg class="nav-dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -129,9 +134,7 @@
             <h1 class="page-hero__title" data-edit="contact.hero.title">Tell us about your space.</h1>
           </div>
           <div class="page-hero__aside">
-            <p class="page-hero__lead">
-              Share your drawings, rough dimensions, or early ideas below — or call and text us directly at <a href="tel:7858290504" style="text-decoration:underline;font-weight:600;" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a>.
-            </p>
+            <p class="page-hero__lead"><span data-edit="contact.intro">Share your drawings, rough dimensions, or early ideas below — or call and text us directly at</span> <a href="tel:7858290504" style="text-decoration:underline;font-weight:600;" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a>.</p>
           </div>
         </div>
         <div class="contact-mobile-quick">
@@ -148,7 +151,7 @@
         <div class="contact-grid">
           <div class="contact-card">
             <h2 class="contact-card__title" data-edit="contact.send-a-project.title">Send a project inquiry</h2>
-            <p class="contact-card__sub desktop-only">Share whatever details you have right now — submitting opens a ready-to-send email to <span class="nowrap" data-edit="business.email">khwoodworksco@gmail.com</span>, or copy your note in one click.</p>
+            <p class="contact-card__sub desktop-only"><span data-edit="contact.form.intro">Share whatever details you have right now — submitting opens a ready-to-send email to</span> <span class="nowrap" data-edit="business.email">khwoodworksco@gmail.com</span><span data-edit="contact.form.outro">, or copy your note in one click.</span></p>
 
             <form class="form-grid" id="quoteForm" novalidate>
               <div class="field">
@@ -213,19 +216,19 @@
               </p>
               <ul class="contact-dark-list">
                 <li>
-                  <strong>Call or Text</strong>
+                  <strong data-edit="cta.label.phone">Call or Text</strong>
                   <a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a>
                 </li>
                 <li>
-                  <strong>Email</strong>
+                  <strong data-edit="cta.label.email">Email</strong>
                   <a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a>
                 </li>
                 <li>
-                  <strong>Operating Hours</strong>
+                  <strong data-edit="contact.label.hours">Operating Hours</strong>
                   <span><span data-edit="business.hours.weekdays">Mon – Saturday: 8:00 am – 7:00 pm</span><br /><span data-edit="business.hours.sunday">Sunday: Closed</span></span>
                 </li>
                 <li>
-                  <strong>Location &amp; Service Area</strong>
+                  <strong data-edit="contact.label.location">Location &amp; Service Area</strong>
                   <span data-edit="contact.location">Catharine, KS · Serving Hays, Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding midwest Kansas</span>
                 </li>
               </ul>
@@ -248,7 +251,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h3>What We Build</h3>
+          <h3 data-edit="footer.heading.build">What We Build</h3>
           <ul>
             <li><a href="services.html#kitchens" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</a></li>
             <li><a href="services.html#millwork" data-edit="menu.service-millwork-and-trim">Millwork &amp; Trim</a></li>
@@ -261,7 +264,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-edit="footer.heading.explore">Explore</h3>
           <ul>
             <li><a href="index.html" data-edit="menu.home">Home</a></li>
             <li><a href="services.html" data-edit="menu.all-services">All Services</a></li>
@@ -271,7 +274,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Contact &amp; Hours</h3>
+          <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
             <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
@@ -282,7 +285,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
+        <span data-edit="footer.copyright">&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
         <span data-edit="business.area">Serving Hays, Ellis County, Salina, Great Bend &amp; WaKeeney, Kansas.</span>
       </div>
     </div>

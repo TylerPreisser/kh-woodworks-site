@@ -82,14 +82,19 @@
 
       <div class="nav-center">
         <div class="nav-dropdown-wrap" data-dropdown-wrap>
-          <button class="nav-drop-btn" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown">
-            <span data-edit="menu.services">Services</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
+          <div class="nav-drop-btn" data-dropdown-trigger>
+            <a class="nav-drop-btn__label" href="services.html" data-dropdown-label><span data-edit="menu.services">Services</span></a>
+            <button class="nav-drop-btn__toggle" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown" aria-label="Toggle Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
           <div class="nav-dropdown" id="servicesDropdown" data-dropdown-panel role="region" aria-label="All 8 KH Woodworks services">
             <div class="nav-dropdown__head">
-              <span class="nav-dropdown__kicker">What We Build</span>
-              <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+              <span class="nav-dropdown__kicker" data-edit="menu.what-we-build">What We Build</span>
+              <div class="nav-dropdown__head-actions">
+                <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+                <button class="nav-dropdown__close" type="button" data-dropdown-close aria-label="Close services menu">Close ×</button>
+              </div>
             </div>
             <div class="nav-dropdown__grid">
               <a class="nav-dropdown__item" href="services.html#kitchens"><span class="nav-dropdown__title" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</span><svg class="nav-dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -232,20 +237,6 @@
           </div>
         </div>
       </div>
-
-      <div class="hero__corner-bar">
-        <div class="hero__corner-left">
-          <button class="hero__video-toggle" type="button" data-video-toggle aria-pressed="false" aria-label="Pause background video">
-            <svg data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-            <svg data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="7,5 20,12 7,19" /></svg>
-          </button>
-          <span class="hero__corner-note">Handcrafted in Kansas</span>
-        </div>
-
-        <a class="hero__scroll-arrow" href="#selected-work" aria-label="Scroll down to explore our work">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
-        </a>
-      </div>
     </section>
 
     <!-- ===================================================================
@@ -259,9 +250,7 @@
             <h2 class="manifesto__heading" id="manifesto-heading" data-edit="home.custom-craftsmanship-built.title">Custom craftsmanship built to last a lifetime.</h2>
           </div>
           <div class="manifesto__copy">
-            <p class="manifesto__lead">
-              <span data-edit="home.manifesto.text">We work directly with you to design and build completely custom cabinetry, millwork, and furniture</span><span class="desktop-only" data-edit="home.manifesto.more"> — built for homes and commercial spaces across Hays, Ellis County, Salina, Great Bend, and WaKeeney</span>.
-            </p>
+            <p class="manifesto__lead" data-edit="home.manifesto.text">We work directly with you to design and build completely custom cabinetry, millwork, and furniture — built for homes and commercial spaces across Hays, Ellis County, Salina, Great Bend, and WaKeeney.</p>
           </div>
         </div>
       </div>
@@ -269,8 +258,8 @@
 
     <section class="triptych-band" aria-label="Featured recent work">
       <div class="triptych" data-triptych-strip>
-        <button class="triptych__item" type="button" data-aperture
-          data-edit-attr="data-lb-src:home.photo.oak-mantel-closeup"
+        <div class="triptych__item" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.oak-mantel-closeup, data-lb-title:home.triptych-1.title, data-lb-cat:home.triptych-1.cat"
           data-lb-src="assets/showcase/oak-mantel-closeup.webp"
           data-lb-title="Natural Oak Fireplace Surround"
           data-lb-cat="Fireplace Mantels"
@@ -278,13 +267,13 @@
           data-lb-desc="Clean-lined natural oak fireplace surround and flanking window built-ins tailored seamlessly to the room.">
           <img src="assets/showcase/oak-mantel-closeup-sm.webp" srcset="assets/showcase/oak-mantel-closeup-sm.webp 720w, assets/showcase/oak-mantel-closeup.webp 1024w" sizes="(max-width: 767px) 84vw, 33vw" width="1024" height="1024" loading="eager" alt="Custom natural oak fireplace mantel surround crafted by KH Woodworks" data-parallax="0.09" data-edit="home.photo.oak-mantel-closeup" />
           <span class="triptych__caption">
-            <span class="triptych__title">Natural Oak Fireplace Surround</span>
-            <span class="triptych__cat">Mantels</span>
+            <span class="triptych__title" data-edit="home.triptych-1.title">Natural Oak Fireplace Surround</span>
+            <span class="triptych__cat" data-edit="home.triptych-1.cat">Mantels</span>
           </span>
-        </button>
+        </div>
 
-        <button class="triptych__item" type="button" data-aperture
-          data-edit-attr="data-lb-src:home.photo.walnut-bar-pantry"
+        <div class="triptych__item" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.walnut-bar-pantry, data-lb-title:home.triptych-2.title, data-lb-cat:home.triptych-2.cat"
           data-lb-src="assets/showcase/walnut-bar-pantry.webp"
           data-lb-title="Stained Beverage Bar &amp; Pantry Wall"
           data-lb-cat="Kitchen Cabinets"
@@ -292,13 +281,13 @@
           data-lb-desc="Custom dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry storage crafted to fit the space.">
           <img src="assets/showcase/walnut-bar-pantry-sm.webp" srcset="assets/showcase/walnut-bar-pantry-sm.webp 720w, assets/showcase/walnut-bar-pantry.webp 1152w" sizes="(max-width: 767px) 84vw, 33vw" width="1152" height="864" loading="eager" alt="Custom dark-stained beverage bar and tall pantry cabinetry crafted by KH Woodworks" style="object-position: center 48%;" data-parallax="0.06" data-edit="home.photo.walnut-bar-pantry" />
           <span class="triptych__caption">
-            <span class="triptych__title">Stained Bar &amp; Pantry Wall</span>
-            <span class="triptych__cat">Kitchens &amp; Storage</span>
+            <span class="triptych__title" data-edit="home.triptych-2.title">Stained Bar &amp; Pantry Wall</span>
+            <span class="triptych__cat" data-edit="home.triptych-2.cat">Kitchens &amp; Storage</span>
           </span>
-        </button>
+        </div>
 
-        <button class="triptych__item" type="button" data-aperture
-          data-edit-attr="data-lb-src:home.photo.banquette-table"
+        <div class="triptych__item" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.banquette-table, data-lb-title:home.triptych-3.title, data-lb-cat:home.triptych-3.cat"
           data-lb-src="assets/showcase/banquette-table.webp"
           data-lb-title="Custom X-Base Table &amp; Built-In Banquette"
           data-lb-cat="Custom Tables"
@@ -306,10 +295,10 @@
           data-lb-desc="Custom solid hardwood X-base dining table paired with a built-in L-shaped corner banquette bench.">
           <img src="assets/showcase/banquette-table-sm.webp" srcset="assets/showcase/banquette-table-sm.webp 720w, assets/showcase/banquette-table.webp 1152w" sizes="(max-width: 767px) 84vw, 33vw" width="1152" height="864" loading="eager" alt="Custom hardwood dining table and built-in corner banquette crafted by KH Woodworks" style="object-position: center 52%;" data-parallax="0.06" data-edit="home.photo.banquette-table" />
           <span class="triptych__caption">
-            <span class="triptych__title">Dining Table &amp; Banquette</span>
-            <span class="triptych__cat">Custom Tables</span>
+            <span class="triptych__title" data-edit="home.triptych-3.title">Dining Table &amp; Banquette</span>
+            <span class="triptych__cat" data-edit="home.triptych-3.cat">Custom Tables</span>
           </span>
-        </button>
+        </div>
       </div>
 
       <div class="triptych-swipe-bar" aria-hidden="true">
@@ -338,74 +327,93 @@
           </div>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-span-7" data-reveal>
-            <a class="bento-card" href="services.html#kitchens">
-              <img class="bento-card__img" src="assets/showcase/hickory-black-island.webp" srcset="assets/showcase/hickory-black-island-sm.webp 540w, assets/showcase/hickory-black-island.webp 864w" sizes="(max-width: 767px) 100vw, 58vw" width="864" height="1152" loading="lazy" alt="Knotty hickory kitchen cabinetry with matte black center island crafted by KH Woodworks" style="object-position: center 42%;" data-edit="home.photo.hickory-black-island" />
+        <div class="bento-grid" data-edit-list="spaces" data-reveal>
+          <template data-edit-template="spaces">
+          <article class="bento-slot">
+            <a class="bento-card" href="/services" data-edit-field-href="href">
+              <img class="bento-card__img" src="" width="1024" height="1024" loading="lazy" alt="" data-edit-field="photo" />
               <div class="bento-card__scrim" aria-hidden="true"></div>
               <div class="bento-card__body">
                 <div>
-                  <span class="bento-card__kicker">Kitchens</span>
-                  <h3 class="bento-card__title" data-edit="home.custom-kitchens-islands.title">Custom Kitchens &amp; Islands</h3>
-                  <p class="bento-card__sub" data-edit="home.custom-kitchens-islands.text">Fine hardwoods, custom door fronts, stains, and paint colors.</p>
+                  <span class="bento-card__kicker" data-edit-field="kicker"></span>
+                  <h3 class="bento-card__title" data-edit-field="title"></h3>
+                  <p class="bento-card__sub" data-edit-field="text"></p>
                 </div>
                 <span class="bento-card__arrow" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </span>
               </div>
             </a>
-          </div>
+          </article>
+          </template>
 
-          <div class="bento-span-5" data-reveal>
-            <a class="bento-card" href="services.html#built-ins">
-              <img class="bento-card__img" src="assets/showcase/hidden-pantry.webp" srcset="assets/showcase/hidden-pantry-sm.webp 720w, assets/showcase/hidden-pantry.webp 1024w" sizes="(max-width: 767px) 50vw, 42vw" width="1024" height="1024" loading="lazy" alt="Concealed walk-in pantry door built seamlessly into custom kitchen cabinetry" data-edit="home.photo.hidden-pantry" />
+          <article class="bento-slot" data-edit-item="custom-kitchens-islands">
+            <a class="bento-card" href="/services#kitchens" data-edit-field-href="href">
+              <img class="bento-card__img" src="assets/showcase/hickory-black-island.webp" srcset="assets/showcase/hickory-black-island-sm.webp 540w, assets/showcase/hickory-black-island.webp 864w" sizes="(max-width: 767px) 100vw, 58vw" width="864" height="1152" loading="lazy" alt="Knotty hickory kitchen cabinetry with matte black center island crafted by KH Woodworks" style="object-position: center 42%;" data-edit-field="photo" />
               <div class="bento-card__scrim" aria-hidden="true"></div>
               <div class="bento-card__body">
                 <div>
-                  <span class="bento-card__kicker">Built-Ins</span>
-                  <h3 class="bento-card__title" data-edit="home.hidden-pantries.title">Hidden Pantries</h3>
-                  <p class="bento-card__sub" data-edit="home.hidden-pantries.text">Seamless doors, shelving, and pull-outs sized to your room.</p>
+                  <span class="bento-card__kicker" data-edit-field="kicker">Kitchens</span>
+                  <h3 class="bento-card__title" data-edit-field="title">Custom Kitchens &amp; Islands</h3>
+                  <p class="bento-card__sub" data-edit-field="text">Fine hardwoods, custom door fronts, stains, and paint colors.</p>
                 </div>
                 <span class="bento-card__arrow" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </span>
               </div>
             </a>
-          </div>
+          </article>
 
-          <div class="bento-span-5" data-reveal>
-            <a class="bento-card" href="services.html#mantels">
-              <img class="bento-card__img" src="assets/showcase/fireplace-mantel-white.webp" srcset="assets/showcase/fireplace-mantel-white-sm.webp 720w, assets/showcase/fireplace-mantel-white.webp 1248w" sizes="(max-width: 767px) 50vw, 42vw" width="1248" height="832" loading="lazy" alt="Custom white painted fireplace mantel with stepped crown molding" data-edit="home.photo.fireplace-mantel-white" />
+          <article class="bento-slot" data-edit-item="hidden-pantries">
+            <a class="bento-card" href="/services#built-ins" data-edit-field-href="href">
+              <img class="bento-card__img" src="assets/showcase/hidden-pantry.webp" srcset="assets/showcase/hidden-pantry-sm.webp 720w, assets/showcase/hidden-pantry.webp 1024w" sizes="(max-width: 767px) 50vw, 42vw" width="1024" height="1024" loading="lazy" alt="Concealed walk-in pantry door built seamlessly into custom kitchen cabinetry" data-edit-field="photo" />
               <div class="bento-card__scrim" aria-hidden="true"></div>
               <div class="bento-card__body">
                 <div>
-                  <span class="bento-card__kicker">Hearth</span>
-                  <h3 class="bento-card__title" data-edit="home.fireplace-mantels.title">Fireplace Mantels</h3>
-                  <p class="bento-card__sub" data-edit="home.fireplace-mantels.text">Farmhouse-rustic to sleek, cut cleanly for stone and rock.</p>
+                  <span class="bento-card__kicker" data-edit-field="kicker">Built-Ins</span>
+                  <h3 class="bento-card__title" data-edit-field="title">Hidden Pantries</h3>
+                  <p class="bento-card__sub" data-edit-field="text">Seamless doors, shelving, and pull-outs sized to your room.</p>
                 </div>
                 <span class="bento-card__arrow" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </span>
               </div>
             </a>
-          </div>
+          </article>
 
-          <div class="bento-span-7" data-reveal>
-            <a class="bento-card" href="services.html#tables">
-              <img class="bento-card__img" src="assets/showcase/live-edge-river-table.webp" srcset="assets/showcase/live-edge-river-table-sm.webp 720w, assets/showcase/live-edge-river-table.webp 1152w" sizes="(max-width: 767px) 100vw, 58vw" width="1152" height="864" loading="lazy" alt="Custom live-edge black walnut and dark epoxy river table crafted by KH Woodworks" data-edit="home.photo.live-edge-river-table" />
+          <article class="bento-slot" data-edit-item="fireplace-mantels">
+            <a class="bento-card" href="/services#mantels" data-edit-field-href="href">
+              <img class="bento-card__img" src="assets/showcase/fireplace-mantel-white.webp" srcset="assets/showcase/fireplace-mantel-white-sm.webp 720w, assets/showcase/fireplace-mantel-white.webp 1248w" sizes="(max-width: 767px) 50vw, 42vw" width="1248" height="832" loading="lazy" alt="Custom white painted fireplace mantel with stepped crown molding" data-edit-field="photo" />
               <div class="bento-card__scrim" aria-hidden="true"></div>
               <div class="bento-card__body">
                 <div>
-                  <span class="bento-card__kicker">Heirloom Tables</span>
-                  <h3 class="bento-card__title" data-edit="home.live-edge-custom.title">Live-Edge &amp; Custom Tables</h3>
-                  <p class="bento-card__sub" data-edit="home.live-edge-custom.text">Dining, live-edge slab, and commercial conference tables.</p>
+                  <span class="bento-card__kicker" data-edit-field="kicker">Hearth</span>
+                  <h3 class="bento-card__title" data-edit-field="title">Fireplace Mantels</h3>
+                  <p class="bento-card__sub" data-edit-field="text">Farmhouse-rustic to sleek, cut cleanly for stone and rock.</p>
                 </div>
                 <span class="bento-card__arrow" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </span>
               </div>
             </a>
-          </div>
+          </article>
+
+          <article class="bento-slot" data-edit-item="live-edge-custom">
+            <a class="bento-card" href="/services#tables" data-edit-field-href="href">
+              <img class="bento-card__img" src="assets/showcase/live-edge-river-table.webp" srcset="assets/showcase/live-edge-river-table-sm.webp 720w, assets/showcase/live-edge-river-table.webp 1152w" sizes="(max-width: 767px) 100vw, 58vw" width="1152" height="864" loading="lazy" alt="Custom live-edge black walnut and dark epoxy river table crafted by KH Woodworks" data-edit-field="photo" />
+              <div class="bento-card__scrim" aria-hidden="true"></div>
+              <div class="bento-card__body">
+                <div>
+                  <span class="bento-card__kicker" data-edit-field="kicker">Heirloom Tables</span>
+                  <h3 class="bento-card__title" data-edit-field="title">Live-Edge &amp; Custom Tables</h3>
+                  <p class="bento-card__sub" data-edit-field="text">Dining, live-edge slab, and commercial conference tables.</p>
+                </div>
+                <span class="bento-card__arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </span>
+              </div>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -538,8 +546,10 @@
           </div>
 
           <div class="story-copy" data-reveal>
-            <img class="story-copy__logo" src="assets/kh-logo-light-sm.webp" width="420" height="196" loading="lazy" alt="KH Woodworks — Cabinetry, Furniture, Millwork, Est. 2020" data-edit="brand.logo.light" />
-            <span class="kicker kicker--light">Family Owned Since 2020 · Midwest Kansas</span>
+            <div class="story-copy__logo-slot">
+              <img class="story-copy__logo" src="assets/kh-logo-light-sm.webp" width="420" height="196" loading="lazy" alt="KH Woodworks — Cabinetry, Furniture, Millwork, Est. 2020" data-edit="home.story.logo" />
+            </div>
+            <span class="kicker kicker--light" data-edit="home.story.kicker">Family Owned Since 2020 · Midwest Kansas</span>
             <h2 class="story-copy__title" id="story-heading" data-edit="home.craftsmanship-without-shortcuts.title">Craftsmanship without shortcuts.</h2>
 
             <p class="story-lead desktop-only" data-edit="home.craftsmanship-without-shortcuts.text">
@@ -611,17 +621,17 @@
 
           <div class="closing-cta__details">
             <div>
-              <span class="detail-row__label">Call or Text</span>
+              <span class="detail-row__label" data-edit="cta.label.phone">Call or Text</span>
               <span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span>
             </div>
             <div>
-              <span class="detail-row__label">Email</span>
+              <span class="detail-row__label" data-edit="cta.label.email">Email</span>
               <span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span>
             </div>
             <div>
-              <span class="detail-row__label">Service Area</span>
-              <span class="detail-row__val">Catharine, Hays &amp; Midwest Kansas</span>
-              <span class="detail-row__sub">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span>
+              <span class="detail-row__label" data-edit="cta.label.area">Service Area</span>
+              <span class="detail-row__val" data-edit="business.area-heading">Catharine, Hays &amp; Midwest Kansas</span>
+              <span class="detail-row__sub" data-edit="business.area-towns">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span>
             </div>
           </div>
         </div>
@@ -647,7 +657,7 @@
         </div>
 
         <div class="footer-col">
-          <h3>What We Build</h3>
+          <h3 data-edit="footer.heading.build">What We Build</h3>
           <ul>
             <li><a href="services.html#kitchens" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</a></li>
             <li><a href="services.html#millwork" data-edit="menu.service-millwork-and-trim">Millwork &amp; Trim</a></li>
@@ -661,7 +671,7 @@
         </div>
 
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-edit="footer.heading.explore">Explore</h3>
           <ul>
             <li><a href="index.html" data-edit="menu.home">Home</a></li>
             <li><a href="services.html" data-edit="menu.all-services">All Services</a></li>
@@ -672,7 +682,7 @@
         </div>
 
         <div class="footer-col">
-          <h3>Contact &amp; Hours</h3>
+          <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
             <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
@@ -684,7 +694,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
+        <span data-edit="footer.copyright">&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
         <span data-edit="business.area">Serving Hays, Ellis County, Salina, Great Bend &amp; WaKeeney, Kansas.</span>
       </div>
     </div>

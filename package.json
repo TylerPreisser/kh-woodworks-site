@@ -9,7 +9,7 @@
     "dev": "npm run stage && wrangler pages dev dist"
   },
   "dependencies": {
-    "ownerkit": "github:TylerPreisser/ownerkit#v0.3.5"
+    "ownerkit": "github:TylerPreisser/ownerkit#v0.4.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

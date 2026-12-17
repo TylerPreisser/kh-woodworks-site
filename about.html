@@ -59,14 +59,19 @@
 
       <div class="nav-center">
         <div class="nav-dropdown-wrap" data-dropdown-wrap>
-          <button class="nav-drop-btn" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown">
-            <span data-edit="menu.services">Services</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
+          <div class="nav-drop-btn" data-dropdown-trigger>
+            <a class="nav-drop-btn__label" href="services.html" data-dropdown-label><span data-edit="menu.services">Services</span></a>
+            <button class="nav-drop-btn__toggle" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown" aria-label="Toggle Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
           <div class="nav-dropdown" id="servicesDropdown" data-dropdown-panel role="region" aria-label="All 8 KH Woodworks services">
             <div class="nav-dropdown__head">
-              <span class="nav-dropdown__kicker">What We Build</span>
-              <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+              <span class="nav-dropdown__kicker" data-edit="menu.what-we-build">What We Build</span>
+              <div class="nav-dropdown__head-actions">
+                <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+                <button class="nav-dropdown__close" type="button" data-dropdown-close aria-label="Close services menu">Close ×</button>
+              </div>
             </div>
             <div class="nav-dropdown__grid">
               <a class="nav-dropdown__item" href="services.html#kitchens"><span class="nav-dropdown__title" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</span><svg class="nav-dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -142,11 +147,11 @@
         <div class="about-diptych__grid">
           <figure class="about-diptych__frame about-diptych__frame--tall" data-aperture>
             <img src="assets/showcase/craftsman-slab.webp" srcset="assets/showcase/craftsman-slab-sm.webp 720w, assets/showcase/craftsman-slab.webp 1067w" sizes="(max-width: 1023px) 100vw, 56vw" width="1067" height="1600" fetchpriority="high" alt="Hand-shaping a live-edge hardwood slab inside the KH Woodworks shop in Catharine, Kansas" data-edit="about.photo.craftsman-slab" />
-            <figcaption>Hand-shaping a live-edge hardwood slab in our family workshop.</figcaption>
+            <figcaption data-edit="about.caption.craftsman-slab">Hand-shaping a live-edge hardwood slab in our family workshop.</figcaption>
           </figure>
           <figure class="about-diptych__frame about-diptych__frame--secondary" data-aperture>
             <img src="assets/showcase/pantry-pullout.webp" srcset="assets/showcase/pantry-pullout-sm.webp 720w, assets/showcase/pantry-pullout.webp 1024w" sizes="(max-width: 1023px) 44vw, 40vw" width="1024" height="1024" loading="eager" alt="Custom stained pantry cabinet with full-extension wooden roll-out trays" data-edit="about.photo.pantry-pullout" />
-            <figcaption>Thoughtful interior storage and custom details built to last a lifetime.</figcaption>
+            <figcaption data-edit="about.caption.pantry-pullout">Thoughtful interior storage and custom details built to last a lifetime.</figcaption>
           </figure>
         </div>
       </div>
@@ -172,7 +177,7 @@
 
         <div class="commitments-grid" data-story-pillars>
           <article class="commitment-card is-active" data-story-panel="0" data-reveal>
-            <span class="commitment-card__num tabular-nums">01 · QUALITY</span>
+            <span class="commitment-card__num tabular-nums" data-edit="about.pillar-1.label">01 · QUALITY</span>
             <h2 data-edit="about.commitment-to-quality.title">Commitment to Quality</h2>
             <p data-edit="about.commitment-to-quality.text">
               In a world of instant gratification, we spend the time required to ensure crisp fit, clean finishes, and lasting durability. Shortcuts are never part of our craft or our business model. We do things right the first time — and if you ever have a concern, we stand behind our work and make it right.
@@ -180,7 +185,7 @@
           </article>
 
           <article class="commitment-card" data-story-panel="1" data-reveal>
-            <span class="commitment-card__num tabular-nums">02 · SERVICE</span>
+            <span class="commitment-card__num tabular-nums" data-edit="about.pillar-2.label">02 · SERVICE</span>
             <h2 data-edit="about.commitment-to-customer.title">Commitment to Customer Service</h2>
             <p data-edit="about.commitment-to-customer.text">
               Entrusting a craftsman with your home or business is a meaningful investment. We value real relationships, listen closely to your vision, and communicate directly with you each step of the way so you have complete peace of mind from first measurement to final install.
@@ -188,7 +193,7 @@
           </article>
 
           <article class="commitment-card" data-story-panel="2" data-reveal>
-            <span class="commitment-card__num tabular-nums">03 · MIDWEST KANSAS</span>
+            <span class="commitment-card__num tabular-nums" data-edit="about.pillar-3.label">03 · MIDWEST KANSAS</span>
             <h2 data-edit="about.serving-kansas-communities.title">Serving Kansas Communities</h2>
             <p data-edit="about.serving-kansas-communities.text">
               Located right outside Hays in Catharine, KS, we proudly build for families and businesses across Hays, Ellis County, Salina, Great Bend, WaKeeney, and neighboring towns. Bring us your plans, or let us design around your specific space's dimensions.
@@ -211,9 +216,9 @@
             </div>
           </div>
           <div class="closing-cta__details">
-            <div><span class="detail-row__label">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
-            <div><span class="detail-row__label">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
-            <div><span class="detail-row__label">Service Area</span><span class="detail-row__val">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.phone">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.email">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.area">Service Area</span><span class="detail-row__val" data-edit="business.area-heading">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub" data-edit="business.area-towns">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
           </div>
         </div>
       </div>
@@ -232,7 +237,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h3>What We Build</h3>
+          <h3 data-edit="footer.heading.build">What We Build</h3>
           <ul>
             <li><a href="services.html#kitchens" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</a></li>
             <li><a href="services.html#millwork" data-edit="menu.service-millwork-and-trim">Millwork &amp; Trim</a></li>
@@ -245,7 +250,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-edit="footer.heading.explore">Explore</h3>
           <ul>
             <li><a href="index.html" data-edit="menu.home">Home</a></li>
             <li><a href="services.html" data-edit="menu.all-services">All Services</a></li>
@@ -255,7 +260,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Contact &amp; Hours</h3>
+          <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
             <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
@@ -266,7 +271,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
+        <span data-edit="footer.copyright">&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
         <span data-edit="business.area">Serving Hays, Ellis County, Salina, Great Bend &amp; WaKeeney, Kansas.</span>
       </div>
     </div>

@@ -59,14 +59,19 @@
 
       <div class="nav-center">
         <div class="nav-dropdown-wrap" data-dropdown-wrap>
-          <button class="nav-drop-btn is-current" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown">
-            <span data-edit="menu.services">Services</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
+          <div class="nav-drop-btn is-current" data-dropdown-trigger>
+            <a class="nav-drop-btn__label" href="services.html" data-dropdown-label><span data-edit="menu.services">Services</span></a>
+            <button class="nav-drop-btn__toggle" type="button" data-dropdown-btn aria-expanded="false" aria-controls="servicesDropdown" aria-label="Toggle Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
           <div class="nav-dropdown" id="servicesDropdown" data-dropdown-panel role="region" aria-label="All 8 KH Woodworks services">
             <div class="nav-dropdown__head">
-              <span class="nav-dropdown__kicker">What We Build</span>
-              <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+              <span class="nav-dropdown__kicker" data-edit="menu.what-we-build">What We Build</span>
+              <div class="nav-dropdown__head-actions">
+                <a class="nav-dropdown__all" href="services.html" data-edit="menu.all-services-arrow">All Services →</a>
+                <button class="nav-dropdown__close" type="button" data-dropdown-close aria-label="Close services menu">Close ×</button>
+              </div>
             </div>
             <div class="nav-dropdown__grid">
               <a class="nav-dropdown__item" href="#kitchens"><span class="nav-dropdown__title" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</span><svg class="nav-dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -160,10 +165,10 @@
     <section class="service-spotlight" data-service-spotlight data-ambient="gallery-light" aria-label="Selected service showcase">
       <div class="wrap">
         <div class="service-spotlight__hero">
-          <button class="service-spotlight__media" type="button" data-spot-lead-trigger data-lb-src="assets/showcase/green-island-kitchen.webp" data-lb-title="Custom Painted Island Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home." aria-label="Inspect full-screen photo">
+          <div class="service-spotlight__media" data-spot-lead-trigger>
             <img data-spot-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
-            <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
-          </button>
+            <button class="gallery-card__zoom" type="button" data-spot-lead-zoom aria-label="Inspect full-screen photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></button>
+          </div>
           <div class="service-spotlight__body">
             <span class="kicker" data-spot-kicker>01 / 08 · Kitchens</span>
             <h2 class="service-spotlight__title" data-spot-title>Kitchen Cabinets</h2>
@@ -178,7 +183,7 @@
 
         <div class="service-spotlight__gallery-head">
           <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading>Completed Kitchen Cabinets Builds</h3>
-          <span class="service-spotlight__gallery-note">Select any photo to inspect full-screen</span>
+          <span class="service-spotlight__gallery-note" data-edit="services.gallery-note">Select any photo to inspect full-screen</span>
         </div>
         <div class="service-spotlight__grid" data-spot-gallery></div>
 
@@ -263,13 +268,46 @@
             We create custom cabinets utilizing a variety of fine woods including cherry, hickory, ash, maple, oak, and more. We also offer a variety of door fronts, customized stains, and paint colors to help you achieve your perfect look. Contact us to discover your options for your space.
           </p>
           <ul class="service-feature__tags">
-            <li>Cherry, Hickory, Ash, Maple, Oak &amp; More</li>
-            <li>Custom Door Fronts</li>
-            <li>Custom Stains &amp; Paint Colors</li>
+            <li data-edit="services.kitchens.tag-1">Cherry, Hickory, Ash, Maple, Oak &amp; More</li>
+            <li data-edit="services.kitchens.tag-2">Custom Door Fronts</li>
+            <li data-edit="services.kitchens.tag-3">Custom Stains &amp; Paint Colors</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Kitchen%20Cabinets" data-edit="buttons.inquire-about-kitchens">Inquire About Kitchens</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=kitchens" data-edit="buttons.see-kitchen-photos">See Kitchen Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center 55%" data-build-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.">
+              <span data-edit="services.build.green-island-kitchen.title">Custom Painted Island Kitchen</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.">
+              <img src="assets/showcase/warm-oak-kitchen.webp" data-thumb="assets/showcase/warm-oak-kitchen-sm.webp" alt="Warm White-Oak Kitchen" data-edit="services.build.warm-oak-kitchen.photo" />
+              <span data-edit="services.build.warm-oak-kitchen.title">Warm White-Oak Kitchen</span>
+            </div>
+            <div data-build-item data-build-pos="center 42%" data-build-desc="Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.">
+              <img src="assets/showcase/hickory-black-island.webp" data-thumb="assets/showcase/hickory-black-island-sm.webp" alt="Knotty Hickory &amp; Black Island" data-edit="services.build.hickory-black-island.photo" />
+              <span data-edit="services.build.hickory-black-island.title">Knotty Hickory &amp; Black Island</span>
+            </div>
+            <div data-build-item data-build-pos="center 48%" data-build-desc="Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.">
+              <img src="assets/showcase/walnut-bar-pantry.webp" data-thumb="assets/showcase/walnut-bar-pantry-sm.webp" alt="Stained Bar &amp; Pantry Wall" data-edit="services.build.walnut-bar-pantry.photo" />
+              <span data-edit="services.build.walnut-bar-pantry.title">Stained Bar &amp; Pantry Wall</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Custom stained hardwood kitchen cabinets paired with floating open wood shelving.">
+              <img src="assets/showcase/farmhouse-kitchen.webp" data-thumb="assets/showcase/farmhouse-kitchen-sm.webp" alt="Warm Farmhouse Kitchen" data-edit="services.build.farmhouse-kitchen.photo" />
+              <span data-edit="services.build.farmhouse-kitchen.title">Warm Farmhouse Kitchen</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.">
+              <img src="assets/showcase/wood-kitchen.webp" data-thumb="assets/showcase/wood-kitchen-sm.webp" alt="Natural Hardwood Kitchen" data-edit="services.build.wood-kitchen.photo" />
+              <span data-edit="services.build.wood-kitchen.title">Natural Hardwood Kitchen</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.">
+              <img src="assets/showcase/espresso-kitchen.webp" data-thumb="assets/showcase/espresso-kitchen-sm.webp" alt="Espresso Custom Kitchen" data-edit="services.build.espresso-kitchen.photo" />
+              <span data-edit="services.build.espresso-kitchen.title">Espresso Custom Kitchen</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.">
+              <img src="assets/showcase/oak-range-hood.webp" data-thumb="assets/showcase/oak-range-hood-sm.webp" alt="Custom Wood Range Hood" data-edit="services.build.oak-range-hood.photo" />
+              <span data-edit="services.build.oak-range-hood.title">Custom Wood Range Hood</span>
+            </div>
           </div>
         </div>
       </article>
@@ -285,13 +323,18 @@
             Customized trim might be exactly what you need to bring a finishing touch to your space. We offer unlimited profiles and shapes to cater to a wide variety of residential and commercial styles across Hays and Ellis County.
           </p>
           <ul class="service-feature__tags">
-            <li>Unlimited Trim Profiles</li>
-            <li>Custom Shapes &amp; Casings</li>
-            <li>Tailored Stain &amp; Paint Match</li>
+            <li data-edit="services.millwork.tag-1">Unlimited Trim Profiles</li>
+            <li data-edit="services.millwork.tag-2">Custom Shapes &amp; Casings</li>
+            <li data-edit="services.millwork.tag-3">Tailored Stain &amp; Paint Match</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Millwork%20%26%20Trim" data-edit="buttons.inquire-about-millwork">Inquire About Millwork</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=millwork" data-edit="buttons.see-millwork-photos">See Millwork Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.">
+              <span data-edit="services.build.millwork-trim.title">Mitered Architectural Baseboard &amp; Trim</span>
+            </div>
           </div>
         </div>
       </article>
@@ -307,13 +350,22 @@
             Bathroom vanities are offered with a variety of different style options — single or double basins, open lower shelving, custom drawer banks, and tailored finishes sized directly for your bathroom layout.
           </p>
           <ul class="service-feature__tags">
-            <li>Single &amp; Double Vanities</li>
-            <li>Custom Layouts &amp; Heights</li>
-            <li>Multiple Style Options</li>
+            <li data-edit="services.vanities.tag-1">Single &amp; Double Vanities</li>
+            <li data-edit="services.vanities.tag-2">Custom Layouts &amp; Heights</li>
+            <li data-edit="services.vanities.tag-3">Multiple Style Options</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Bathroom%20Vanities" data-edit="buttons.inquire-about-vanities">Inquire About Vanities</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=bathrooms" data-edit="buttons.see-vanity-photos">See Vanity Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.">
+              <span data-edit="services.build.honey-oak-vanity.title">Honey Oak Bathroom Vanity</span>
+            </div>
+            <div data-build-item data-build-pos="center 62%" data-build-desc="Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.">
+              <img src="assets/showcase/dark-bath-vanity.webp" data-thumb="assets/showcase/dark-bath-vanity-sm.webp" alt="Dark-Stained Double Vanity" data-edit="services.build.dark-bath-vanity.photo" />
+              <span data-edit="services.build.dark-bath-vanity.title">Dark-Stained Double Vanity</span>
+            </div>
           </div>
         </div>
       </article>
@@ -329,13 +381,38 @@
             We offer a wide variety of built-in furniture — from library shelving, hidden pantries, and roll-out storage to window seating and entertainment centers — designed and built around your room's exact footprint.
           </p>
           <ul class="service-feature__tags">
-            <li>Library Shelving &amp; Bookcases</li>
-            <li>Hidden Pantries &amp; Pull-Outs</li>
-            <li>Entertainment Centers &amp; Window Seats</li>
+            <li data-edit="services.built-ins.tag-1">Library Shelving &amp; Bookcases</li>
+            <li data-edit="services.built-ins.tag-2">Hidden Pantries &amp; Pull-Outs</li>
+            <li data-edit="services.built-ins.tag-3">Entertainment Centers &amp; Window Seats</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Built-In%20Furniture" data-edit="buttons.inquire-about-built-ins">Inquire About Built-Ins</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=built-ins" data-edit="buttons.see-built-in-photos">See Built-In Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom white-oak living room built-ins flanking the fireplace hearth and windows.">
+              <span data-edit="services.build.window-builtins.title">Symmetrical Hearth &amp; Window Built-Ins</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.">
+              <img src="assets/showcase/hidden-pantry.webp" data-thumb="assets/showcase/hidden-pantry-sm.webp" alt="Concealed Walk-In Pantry Entry" data-edit="services.build.hidden-pantry.photo" />
+              <span data-edit="services.build.hidden-pantry.title">Concealed Walk-In Pantry Entry</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.">
+              <img src="assets/showcase/pantry-pullout.webp" data-thumb="assets/showcase/pantry-pullout-sm.webp" alt="Pantry Roll-Out Wood Trays" data-edit="services.build.pantry-pullout.photo" />
+              <span data-edit="services.build.pantry-pullout.title">Pantry Roll-Out Wood Trays</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.">
+              <img src="assets/showcase/drawer-storage.webp" data-thumb="assets/showcase/drawer-storage-sm.webp" alt="Two-Tier Divided Base Pull-Out" data-edit="services.build.drawer-storage.photo" />
+              <span data-edit="services.build.drawer-storage.title">Two-Tier Divided Base Pull-Out</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.">
+              <img src="assets/showcase/spice-pullout.webp" data-thumb="assets/showcase/spice-pullout-sm.webp" alt="Pull-Out Spice Organizer" data-edit="services.build.spice-pullout.photo" />
+              <span data-edit="services.build.spice-pullout.title">Pull-Out Spice Organizer</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.">
+              <img src="assets/showcase/sink-pullout.webp" data-thumb="assets/showcase/sink-pullout-sm.webp" alt="Integrated Pull-Out Waste Cabinet" data-edit="services.build.sink-pullout.photo" />
+              <span data-edit="services.build.sink-pullout.title">Integrated Pull-Out Waste Cabinet</span>
+            </div>
           </div>
         </div>
       </article>
@@ -351,13 +428,18 @@
             In small spaces, organization is key. We work with your exact room footprint and appliances to help you achieve style and everyday functionality inside your laundry room or mudroom.
           </p>
           <ul class="service-feature__tags">
-            <li>Appliance Surrounds &amp; Folding Counters</li>
-            <li>Floating Shelves &amp; Upper Storage</li>
-            <li>Custom Mudroom Lockers</li>
+            <li data-edit="services.laundry.tag-1">Appliance Surrounds &amp; Folding Counters</li>
+            <li data-edit="services.laundry.tag-2">Floating Shelves &amp; Upper Storage</li>
+            <li data-edit="services.laundry.tag-3">Custom Mudroom Lockers</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Laundry%20%26%20Mudrooms" data-edit="buttons.inquire-about-laundry">Inquire About Laundry</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=laundry" data-edit="buttons.see-laundry-photos">See Laundry Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center 45%" data-build-desc="Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.">
+              <span data-edit="services.build.laundry-mudroom.title">Custom Laundry &amp; Utility Cabinetry</span>
+            </div>
           </div>
         </div>
       </article>
@@ -373,13 +455,22 @@
             From farmhouse-rustic to sleek and simple, we will create a mantel that fits your space cleanly — even taking care to cut out the necessary indention for rock and stone fireplaces.
           </p>
           <ul class="service-feature__tags">
-            <li>Farmhouse-Rustic to Sleek &amp; Modern</li>
-            <li>Custom Rock &amp; Stone Cutouts</li>
-            <li>Beam &amp; Full Surround Builds</li>
+            <li data-edit="services.mantels.tag-1">Farmhouse-Rustic to Sleek &amp; Modern</li>
+            <li data-edit="services.mantels.tag-2">Custom Rock &amp; Stone Cutouts</li>
+            <li data-edit="services.mantels.tag-3">Beam &amp; Full Surround Builds</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Fireplace%20Mantels" data-edit="buttons.inquire-about-mantels">Inquire About Mantels</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=mantels" data-edit="buttons.see-mantel-photos">See Mantel Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.">
+              <span data-edit="services.build.fireplace-mantel-white.title">Stepped-Crown Painted Mantel</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.">
+              <img src="assets/showcase/oak-mantel-closeup.webp" data-thumb="assets/showcase/oak-mantel-closeup-sm.webp" alt="Natural Oak Fireplace Surround" data-edit="services.build.oak-mantel-closeup.photo" />
+              <span data-edit="services.build.oak-mantel-closeup.title">Natural Oak Fireplace Surround</span>
+            </div>
           </div>
         </div>
       </article>
@@ -395,13 +486,18 @@
             Needing trim, cabinetry, shelving, or desks for your business or commercial space? We craft durable, welcoming custom woodwork for companies and offices around the Hays, Kansas area.
           </p>
           <ul class="service-feature__tags">
-            <li>Reception Desks &amp; Counters</li>
-            <li>Office Shelving &amp; Cabinetry</li>
-            <li>Commercial Trim Packages</li>
+            <li data-edit="services.commercial.tag-1">Reception Desks &amp; Counters</li>
+            <li data-edit="services.commercial.tag-2">Office Shelving &amp; Cabinetry</li>
+            <li data-edit="services.commercial.tag-3">Commercial Trim Packages</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Commercial%20Spaces" data-edit="buttons.inquire-about-commercial">Inquire About Commercial</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=commercial" data-edit="buttons.see-commercial-photos">See Commercial Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.">
+              <span data-edit="services.build.commercial-reception.title">Two-Tier Commercial Reception Desk</span>
+            </div>
           </div>
         </div>
       </article>
@@ -417,13 +513,26 @@
             Whether you're hoping for a kitchen table large enough for family meals, a built-in banquette, a live-edge hardwood piece, or a conference table for your business, we strive to make your space both functional and beautiful.
           </p>
           <ul class="service-feature__tags">
-            <li>Family Dining Tables &amp; Banquettes</li>
-            <li>Live-Edge Hardwood Slabs</li>
-            <li>Conference &amp; Coffee Tables</li>
+            <li data-edit="services.tables.tag-1">Family Dining Tables &amp; Banquettes</li>
+            <li data-edit="services.tables.tag-2">Live-Edge Hardwood Slabs</li>
+            <li data-edit="services.tables.tag-3">Conference &amp; Coffee Tables</li>
           </ul>
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Custom%20Tables" data-edit="buttons.inquire-about-tables">Inquire About Tables</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=tables" data-edit="buttons.see-table-photos">See Table Photos</a>
+          </div>
+          <div class="service-feature__builds" data-service-builds hidden>
+            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Bookmatched black walnut live-edge slabs poured with dark translucent epoxy on a custom steel base.">
+              <span data-edit="services.build.live-edge-river-table.title">Live-Edge Walnut River Table</span>
+            </div>
+            <div data-build-item data-build-pos="center center" data-build-desc="Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.">
+              <img src="assets/showcase/banquette-table.webp" data-thumb="assets/showcase/banquette-table-sm.webp" alt="Custom X-Base Table &amp; Built-In Banquette" data-edit="services.build.banquette-table.photo" />
+              <span data-edit="services.build.banquette-table.title">Custom X-Base Table &amp; Built-In Banquette</span>
+            </div>
+            <div data-build-item data-build-pos="center 22%" data-build-desc="Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.">
+              <img src="assets/showcase/craftsman-slab.webp" data-thumb="assets/showcase/craftsman-slab-sm.webp" alt="Hand-Shaped Live-Edge Hardwood Slab" data-edit="services.build.craftsman-slab.photo" />
+              <span data-edit="services.build.craftsman-slab.title">Hand-Shaped Live-Edge Hardwood Slab</span>
+            </div>
           </div>
         </div>
       </article>
@@ -442,9 +551,9 @@
             </div>
           </div>
           <div class="closing-cta__details">
-            <div><span class="detail-row__label">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
-            <div><span class="detail-row__label">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
-            <div><span class="detail-row__label">Service Area</span><span class="detail-row__val">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.phone">Call or Text</span><span class="detail-row__val"><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.email">Email</span><span class="detail-row__val"><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></span></div>
+            <div><span class="detail-row__label" data-edit="cta.label.area">Service Area</span><span class="detail-row__val" data-edit="business.area-heading">Catharine, Hays &amp; Midwest Kansas</span><span class="detail-row__sub" data-edit="business.area-towns">Ellis County, Salina, Great Bend, WaKeeney &amp; surrounding towns</span></div>
           </div>
         </div>
       </div>
@@ -463,7 +572,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h3>What We Build</h3>
+          <h3 data-edit="footer.heading.build">What We Build</h3>
           <ul>
             <li><a href="#kitchens" data-edit="menu.service-kitchen-cabinets">Kitchen Cabinets</a></li>
             <li><a href="#millwork" data-edit="menu.service-millwork-and-trim">Millwork &amp; Trim</a></li>
@@ -476,7 +585,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-edit="footer.heading.explore">Explore</h3>
           <ul>
             <li><a href="index.html" data-edit="menu.home">Home</a></li>
             <li><a href="services.html" data-edit="menu.all-services">All Services</a></li>
@@ -486,7 +595,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Contact &amp; Hours</h3>
+          <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
             <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
@@ -497,7 +606,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
+        <span data-edit="footer.copyright">&copy; 2026 KH Woodworks. Family owned in Catharine, KS since 2020.</span>
         <span data-edit="business.area">Serving Hays, Ellis County, Salina, Great Bend &amp; WaKeeney, Kansas.</span>
       </div>
     </div>
@@ -547,51 +656,6 @@
       <a class="btn btn--light btn--sm" data-lb-cta href="contact.html" data-edit="buttons.inquire-about-similar">Inquire About Similar</a>
     </div>
   </div>
-
-  <script id="serviceCatalogData" type="application/json">
-  {
-    "kitchens": [
-      {"src":"assets/showcase/green-island-kitchen.webp","thumb":"assets/showcase/green-island-kitchen-sm.webp","title":"Custom Painted Island Kitchen","desc":"Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.","pos":"center 55%"},
-      {"src":"assets/showcase/warm-oak-kitchen.webp","thumb":"assets/showcase/warm-oak-kitchen-sm.webp","title":"Warm White-Oak Kitchen","desc":"Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.","pos":"center center"},
-      {"src":"assets/showcase/hickory-black-island.webp","thumb":"assets/showcase/hickory-black-island-sm.webp","title":"Knotty Hickory & Black Island","desc":"Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.","pos":"center 42%"},
-      {"src":"assets/showcase/walnut-bar-pantry.webp","thumb":"assets/showcase/walnut-bar-pantry-sm.webp","title":"Stained Bar & Pantry Wall","desc":"Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.","pos":"center 48%"},
-      {"src":"assets/showcase/farmhouse-kitchen.webp","thumb":"assets/showcase/farmhouse-kitchen-sm.webp","title":"Warm Farmhouse Kitchen","desc":"Custom stained hardwood kitchen cabinets paired with floating open wood shelving.","pos":"center center"},
-      {"src":"assets/showcase/wood-kitchen.webp","thumb":"assets/showcase/wood-kitchen-sm.webp","title":"Natural Hardwood Kitchen","desc":"Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.","pos":"center center"},
-      {"src":"assets/showcase/espresso-kitchen.webp","thumb":"assets/showcase/espresso-kitchen-sm.webp","title":"Espresso Custom Kitchen","desc":"Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.","pos":"center center"},
-      {"src":"assets/showcase/oak-range-hood.webp","thumb":"assets/showcase/oak-range-hood-sm.webp","title":"Custom Wood Range Hood","desc":"Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.","pos":"center center"}
-    ],
-    "millwork": [
-      {"src":"assets/showcase/millwork-trim.webp","thumb":"assets/showcase/millwork-trim-sm.webp","title":"Mitered Architectural Baseboard & Trim","desc":"Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.","pos":"center center"}
-    ],
-    "vanities": [
-      {"src":"assets/showcase/honey-oak-vanity.webp","thumb":"assets/showcase/honey-oak-vanity-sm.webp","title":"Honey Oak Bathroom Vanity","desc":"Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.","pos":"center center"},
-      {"src":"assets/showcase/dark-bath-vanity.webp","thumb":"assets/showcase/dark-bath-vanity-sm.webp","title":"Dark-Stained Double Vanity","desc":"Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.","pos":"center 62%"}
-    ],
-    "built-ins": [
-      {"src":"assets/showcase/window-builtins.webp","thumb":"assets/showcase/window-builtins-sm.webp","title":"Symmetrical Hearth & Window Built-Ins","desc":"Custom white-oak living room built-ins flanking the fireplace hearth and windows.","pos":"center center"},
-      {"src":"assets/showcase/hidden-pantry.webp","thumb":"assets/showcase/hidden-pantry-sm.webp","title":"Concealed Walk-In Pantry Entry","desc":"Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.","pos":"center center"},
-      {"src":"assets/showcase/pantry-pullout.webp","thumb":"assets/showcase/pantry-pullout-sm.webp","title":"Pantry Roll-Out Wood Trays","desc":"Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.","pos":"center center"},
-      {"src":"assets/showcase/drawer-storage.webp","thumb":"assets/showcase/drawer-storage-sm.webp","title":"Two-Tier Divided Base Pull-Out","desc":"Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.","pos":"center center"},
-      {"src":"assets/showcase/spice-pullout.webp","thumb":"assets/showcase/spice-pullout-sm.webp","title":"Pull-Out Spice Organizer","desc":"Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.","pos":"center center"},
-      {"src":"assets/showcase/sink-pullout.webp","thumb":"assets/showcase/sink-pullout-sm.webp","title":"Integrated Pull-Out Waste Cabinet","desc":"Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.","pos":"center center"}
-    ],
-    "laundry": [
-      {"src":"assets/showcase/laundry-mudroom.webp","thumb":"assets/showcase/laundry-mudroom-sm.webp","title":"Custom Laundry & Utility Cabinetry","desc":"Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.","pos":"center 45%"}
-    ],
-    "mantels": [
-      {"src":"assets/showcase/fireplace-mantel-white.webp","thumb":"assets/showcase/fireplace-mantel-white-sm.webp","title":"Stepped-Crown Painted Mantel","desc":"White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.","pos":"center center"},
-      {"src":"assets/showcase/oak-mantel-closeup.webp","thumb":"assets/showcase/oak-mantel-closeup-sm.webp","title":"Natural Oak Fireplace Surround","desc":"Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.","pos":"center center"}
-    ],
-    "commercial": [
-      {"src":"assets/showcase/commercial-reception.webp","thumb":"assets/showcase/commercial-reception-sm.webp","title":"Two-Tier Commercial Reception Desk","desc":"Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.","pos":"center center"}
-    ],
-    "tables": [
-      {"src":"assets/showcase/live-edge-river-table.webp","thumb":"assets/showcase/live-edge-river-table-sm.webp","title":"Live-Edge Walnut River Table","desc":"Bookmatched black walnut live-edge slabs poured with dark translucent epoxy on a custom steel base.","pos":"center center"},
-      {"src":"assets/showcase/banquette-table.webp","thumb":"assets/showcase/banquette-table-sm.webp","title":"Custom X-Base Table & Built-In Banquette","desc":"Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.","pos":"center center"},
-      {"src":"assets/showcase/craftsman-slab.webp","thumb":"assets/showcase/craftsman-slab-sm.webp","title":"Hand-Shaped Live-Edge Hardwood Slab","desc":"Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.","pos":"center 22%"}
-    ]
-  }
-  </script>
 
   <script src="assets/app.js" defer></script>
 </body>
