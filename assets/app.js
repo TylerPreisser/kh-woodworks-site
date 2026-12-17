@@ -325,7 +325,7 @@
         dropCloseTimer = null;
       }
       const currentlyOpen = dropPanel.classList.contains("is-open");
-      if (!isOkEditMode() && currentlyOpen && Date.now() - hoverOpenedAt < 450) {
+      if (currentlyOpen && Date.now() - hoverOpenedAt < 450) {
         return;
       }
       setDropdown(!currentlyOpen);
