@@ -1,19 +1,11 @@
 {
   "version": 1,
-  "include": [
-    "/",
-    "/index.html",
-    "/services",
-    "/services.html",
-    "/gallery",
-    "/gallery.html",
-    "/about",
-    "/about.html",
-    "/contact",
-    "/contact.html",
-    "/admin",
-    "/admin/*",
-    "/_ok/*"
-  ],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/site.webmanifest"
+  ]
 }
