@@ -2068,25 +2068,44 @@
   const galleryGrid = document.querySelector("[data-gallery-grid]");
   const filterBtns = Array.from(document.querySelectorAll("[data-gallery-filter]"));
   const galleryStatus = document.querySelector("[data-gallery-status]");
-  const galleryCards = galleryGrid ? Array.from(galleryGrid.querySelectorAll("[data-gallery-card]")) : [];
+  /* The cards are read from the page each time (never cached): the owner's editor and the kit's list rewrite add and
+     remove cards, and the status line and the chip counts must follow what is actually there. A card's kind is its
+     category words ("Built-Ins" -> built-ins), else its data-cat; a kind no chip has counts under All Work only. */
+  const galleryCardsNow = () => (galleryGrid ? Array.from(galleryGrid.querySelectorAll("[data-gallery-card]")) : []);
+  const slugKind = (t) => String(t || "").trim().toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  function cardKind(card) {
+    const words = card.querySelector(".gallery-card__cat");
+    return slugKind(words && words.textContent) || card.getAttribute("data-cat") || "";
+  }
+  let activeCat = "all";
 
   function applyFilter(cat) {
     if (!galleryGrid) return;
-    const isAll = !cat || cat === "all";
+    activeCat = cat || "all";
+    const isAll = activeCat === "all";
+    const cards = galleryCardsNow();
     galleryGrid.classList.toggle("is-filtered", !isAll);
     let shown = 0;
-    galleryCards.forEach((card) => {
-      const match = isAll || card.getAttribute("data-cat") === cat;
+    const counts = { all: cards.length };
+    cards.forEach((card) => {
+      const kind = cardKind(card);
+      counts[kind] = (counts[kind] || 0) + 1;
+      const match = isAll || kind === activeCat;
       card.classList.toggle("is-hidden", !match);
       if (match) shown++;
     });
     filterBtns.forEach((btn) => {
-      const on = btn.getAttribute("data-gallery-filter") === (cat || "all");
+      const key = btn.getAttribute("data-gallery-filter");
+      const on = key === activeCat;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      const n = btn.querySelector(".rail-chip__count");
+      const want = String(key === "all" ? counts.all : counts[key] || 0);
+      if (n && n.textContent !== want) n.textContent = want;
     });
     if (galleryStatus) {
-      galleryStatus.textContent = `Showing ${shown} of ${galleryCards.length} projects`;
+      const want = `Showing ${shown} of ${cards.length} projects`;
+      if (galleryStatus.textContent !== want) galleryStatus.textContent = want;
     }
     scheduleGeometryRefresh();
   }
@@ -2103,6 +2122,16 @@
     const initCat = new URLSearchParams(window.location.search).get("cat");
     if (initCat && filterBtns.some((b) => b.getAttribute("data-gallery-filter") === initCat)) {
       applyFilter(initCat);
+    }
+    /* The page's static numbers are only the no-script fallback: correct them now, and again whenever the list changes. */
+    applyFilter(activeCat);
+    if (window.MutationObserver) {
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; applyFilter(activeCat); });
+      }).observe(galleryGrid, { childList: true, subtree: true, characterData: true });
     }
   }
 
