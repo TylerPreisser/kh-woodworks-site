@@ -119,7 +119,7 @@
     <div class="arch-menu__foot">
       <div class="arch-menu__cta-row">
         <a class="btn btn--dark btn--sm arch-menu__primary" href="contact.html" data-edit="buttons.quote">Request a Quote</a>
-        <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call">Call</span> <span data-edit="business.phone">785-829-0504</span></a>
+        <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call">Call 785-829-0504</span></a>
       </div>
       <p class="arch-menu__meta" data-edit="business.hours.menu">Catharine &amp; Hays, KS · Mon–Sat 8:00 am – 7:00 pm</p>
     </div>
@@ -149,14 +149,14 @@
     <div class="rail-wrap">
       <div class="wrap">
         <nav class="rail" aria-label="Select a service">
-          <a class="rail-chip is-active" href="#kitchens" data-service-chip aria-current="location">01 <span data-edit="filters.kitchens">Kitchens</span></a>
-          <a class="rail-chip" href="#millwork" data-service-chip>02 <span data-edit="filters.millwork-and-trim">Millwork &amp; Trim</span></a>
-          <a class="rail-chip" href="#vanities" data-service-chip>03 <span data-edit="filters.vanities">Vanities</span></a>
-          <a class="rail-chip" href="#built-ins" data-service-chip>04 <span data-edit="filters.built-ins">Built-Ins</span></a>
-          <a class="rail-chip" href="#laundry" data-service-chip>05 <span data-edit="filters.laundry-and-mudrooms">Laundry &amp; Mudrooms</span></a>
-          <a class="rail-chip" href="#mantels" data-service-chip>06 <span data-edit="filters.mantels">Mantels</span></a>
-          <a class="rail-chip" href="#commercial" data-service-chip>07 <span data-edit="filters.commercial">Commercial</span></a>
-          <a class="rail-chip" href="#tables" data-service-chip>08 <span data-edit="filters.custom-tables">Custom Tables</span></a>
+          <button class="rail-chip is-active" type="button" data-service-chip data-service-target="kitchens" data-num="01" aria-pressed="true"><span data-edit="filters.kitchens">Kitchens</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="millwork" data-num="02" aria-pressed="false"><span data-edit="filters.millwork-and-trim">Millwork &amp; Trim</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="vanities" data-num="03" aria-pressed="false"><span data-edit="filters.vanities">Vanities</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="built-ins" data-num="04" aria-pressed="false"><span data-edit="filters.built-ins">Built-Ins</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="laundry" data-num="05" aria-pressed="false"><span data-edit="filters.laundry-and-mudrooms">Laundry &amp; Mudrooms</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="mantels" data-num="06" aria-pressed="false"><span data-edit="filters.mantels">Mantels</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="commercial" data-num="07" aria-pressed="false"><span data-edit="filters.commercial">Commercial</span></button>
+          <button class="rail-chip" type="button" data-service-chip data-service-target="tables" data-num="08" aria-pressed="false"><span data-edit="filters.custom-tables">Custom Tables</span></button>
         </nav>
       </div>
     </div>
@@ -165,10 +165,10 @@
     <section class="service-spotlight" data-service-spotlight data-ambient="gallery-light" aria-label="Selected service showcase">
       <div class="wrap">
         <div class="service-spotlight__hero">
-          <div class="service-spotlight__media" data-spot-lead-trigger>
+          <button class="service-spotlight__media" type="button" data-spot-lead-trigger aria-label="Inspect full-screen photo">
             <img data-spot-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
-            <button class="gallery-card__zoom" type="button" data-spot-lead-zoom aria-label="Inspect full-screen photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></button>
-          </div>
+            <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+          </button>
           <div class="service-spotlight__body">
             <span class="kicker" data-spot-kicker>01 / 08 · Kitchens</span>
             <h2 class="service-spotlight__title" data-spot-title>Kitchen Cabinets</h2>
@@ -182,14 +182,295 @@
         </div>
 
         <div class="service-spotlight__gallery-head">
-          <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading>Completed Kitchen Cabinets Builds</h3>
+          <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading><span data-spot-gallery-name data-edit="services.kitchen-cabinets.title">Kitchen Cabinets</span><span aria-hidden="true"> — </span><span class="tabular-nums" data-spot-gallery-count>8</span> <span data-edit="services.builds-label-plural" data-spot-gallery-plural>Completed Builds</span><span data-edit="services.builds-label-single" data-spot-gallery-single hidden>Featured Build</span></h3>
           <span class="service-spotlight__gallery-note" data-edit="services.gallery-note">Select any photo to inspect full-screen</span>
         </div>
-        <div class="service-spotlight__grid" data-spot-gallery></div>
+
+        <div class="service-spotlight__grids" data-spot-grids>
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="kitchens">
+            <div class="service-spotlight__grid" data-service-grid="kitchens" data-edit-list="builds-kitchens">
+              <template data-edit-template="builds-kitchens">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="green-island-kitchen" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/green-island-kitchen.webp" data-lb-title="Custom Painted Island Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.">
+                  <img data-edit-field="photo" src="assets/showcase/green-island-kitchen-sm.webp" srcset="assets/showcase/green-island-kitchen-sm.webp 540w, assets/showcase/green-island-kitchen.webp 864w" sizes="(max-width: 767px) 100vw, 33vw" loading="lazy" decoding="async" alt="Custom Painted Island Kitchen" style="object-position: center 55%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Custom Painted Island Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="warm-oak-kitchen" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/warm-oak-kitchen.webp" data-lb-title="Warm White-Oak Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.">
+                  <img data-edit-field="photo" src="assets/showcase/warm-oak-kitchen-sm.webp" loading="lazy" decoding="async" alt="Warm White-Oak Kitchen" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Warm White-Oak Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="hickory-black-island" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/hickory-black-island.webp" data-lb-title="Knotty Hickory &amp; Black Island" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.">
+                  <img data-edit-field="photo" src="assets/showcase/hickory-black-island-sm.webp" loading="lazy" decoding="async" alt="Knotty Hickory &amp; Black Island" style="object-position: center 42%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Knotty Hickory &amp; Black Island</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="walnut-bar-pantry" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/walnut-bar-pantry.webp" data-lb-title="Stained Bar &amp; Pantry Wall" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.">
+                  <img data-edit-field="photo" src="assets/showcase/walnut-bar-pantry-sm.webp" loading="lazy" decoding="async" alt="Stained Bar &amp; Pantry Wall" style="object-position: center 48%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Stained Bar &amp; Pantry Wall</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="farmhouse-kitchen" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/farmhouse-kitchen.webp" data-lb-title="Warm Farmhouse Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom stained hardwood kitchen cabinets paired with floating open wood shelving.">
+                  <img data-edit-field="photo" src="assets/showcase/farmhouse-kitchen-sm.webp" loading="lazy" decoding="async" alt="Warm Farmhouse Kitchen" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Warm Farmhouse Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="wood-kitchen" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/wood-kitchen.webp" data-lb-title="Natural Hardwood Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.">
+                  <img data-edit-field="photo" src="assets/showcase/wood-kitchen-sm.webp" loading="lazy" decoding="async" alt="Natural Hardwood Kitchen" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Natural Hardwood Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="espresso-kitchen" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/espresso-kitchen.webp" data-lb-title="Espresso Custom Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.">
+                  <img data-edit-field="photo" src="assets/showcase/espresso-kitchen-sm.webp" loading="lazy" decoding="async" alt="Espresso Custom Kitchen" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Espresso Custom Kitchen</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+              <figure data-edit-item="oak-range-hood" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/oak-range-hood.webp" data-lb-title="Custom Wood Range Hood" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.">
+                  <img data-edit-field="photo" src="assets/showcase/oak-range-hood-sm.webp" loading="lazy" decoding="async" alt="Custom Wood Range Hood" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Custom Wood Range Hood</span><span class="gallery-card__cat" data-edit-field="category">Kitchen Cabinets</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="millwork" hidden>
+            <div class="service-spotlight__grid is-single" data-service-grid="millwork" data-edit-list="builds-millwork">
+              <template data-edit-template="builds-millwork">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Millwork &amp; Trim" data-lb-project="Millwork &amp; Trim" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Millwork &amp; Trim</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="millwork-trim" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/millwork-trim.webp" data-lb-title="Mitered Architectural Baseboard &amp; Trim" data-lb-cat="Millwork &amp; Trim" data-lb-project="Millwork &amp; Trim" data-lb-desc="Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.">
+                  <img data-edit-field="photo" src="assets/showcase/millwork-trim-sm.webp" loading="lazy" decoding="async" alt="Mitered Architectural Baseboard &amp; Trim" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Mitered Architectural Baseboard &amp; Trim</span><span class="gallery-card__cat" data-edit-field="category">Millwork &amp; Trim</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="vanities" hidden>
+            <div class="service-spotlight__grid is-pair" data-service-grid="vanities" data-edit-list="builds-vanities">
+              <template data-edit-template="builds-vanities">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Bathroom Vanities" data-lb-project="Bathroom Vanities" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Bathroom Vanities</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="honey-oak-vanity" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/honey-oak-vanity.webp" data-lb-title="Honey Oak Bathroom Vanity" data-lb-cat="Bathroom Vanities" data-lb-project="Bathroom Vanities" data-lb-desc="Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.">
+                  <img data-edit-field="photo" src="assets/showcase/honey-oak-vanity-sm.webp" loading="lazy" decoding="async" alt="Honey Oak Bathroom Vanity" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Honey Oak Bathroom Vanity</span><span class="gallery-card__cat" data-edit-field="category">Bathroom Vanities</span></figcaption>
+              </figure>
+              <figure data-edit-item="dark-bath-vanity" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/dark-bath-vanity.webp" data-lb-title="Dark-Stained Double Vanity" data-lb-cat="Bathroom Vanities" data-lb-project="Bathroom Vanities" data-lb-desc="Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.">
+                  <img data-edit-field="photo" src="assets/showcase/dark-bath-vanity-sm.webp" loading="lazy" decoding="async" alt="Dark-Stained Double Vanity" style="object-position: center 62%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Dark-Stained Double Vanity</span><span class="gallery-card__cat" data-edit-field="category">Bathroom Vanities</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="built-ins" hidden>
+            <div class="service-spotlight__grid" data-service-grid="built-ins" data-edit-list="builds-built-ins">
+              <template data-edit-template="builds-built-ins">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="window-builtins" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/window-builtins.webp" data-lb-title="Symmetrical Hearth &amp; Window Built-Ins" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Custom white-oak living room built-ins flanking the fireplace hearth and windows.">
+                  <img data-edit-field="photo" src="assets/showcase/window-builtins-sm.webp" loading="lazy" decoding="async" alt="Symmetrical Hearth &amp; Window Built-Ins" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Symmetrical Hearth &amp; Window Built-Ins</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              <figure data-edit-item="hidden-pantry" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/hidden-pantry.webp" data-lb-title="Concealed Walk-In Pantry Entry" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.">
+                  <img data-edit-field="photo" src="assets/showcase/hidden-pantry-sm.webp" loading="lazy" decoding="async" alt="Concealed Walk-In Pantry Entry" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Concealed Walk-In Pantry Entry</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              <figure data-edit-item="pantry-pullout" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/pantry-pullout.webp" data-lb-title="Pantry Roll-Out Wood Trays" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.">
+                  <img data-edit-field="photo" src="assets/showcase/pantry-pullout-sm.webp" loading="lazy" decoding="async" alt="Pantry Roll-Out Wood Trays" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Pantry Roll-Out Wood Trays</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              <figure data-edit-item="drawer-storage" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/drawer-storage.webp" data-lb-title="Two-Tier Divided Base Pull-Out" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.">
+                  <img data-edit-field="photo" src="assets/showcase/drawer-storage-sm.webp" loading="lazy" decoding="async" alt="Two-Tier Divided Base Pull-Out" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Two-Tier Divided Base Pull-Out</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              <figure data-edit-item="spice-pullout" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/spice-pullout.webp" data-lb-title="Pull-Out Spice Organizer" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.">
+                  <img data-edit-field="photo" src="assets/showcase/spice-pullout-sm.webp" loading="lazy" decoding="async" alt="Pull-Out Spice Organizer" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Pull-Out Spice Organizer</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+              <figure data-edit-item="sink-pullout" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/sink-pullout.webp" data-lb-title="Integrated Pull-Out Waste Cabinet" data-lb-cat="Built-In Furniture" data-lb-project="Built-In Furniture" data-lb-desc="Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.">
+                  <img data-edit-field="photo" src="assets/showcase/sink-pullout-sm.webp" loading="lazy" decoding="async" alt="Integrated Pull-Out Waste Cabinet" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Integrated Pull-Out Waste Cabinet</span><span class="gallery-card__cat" data-edit-field="category">Built-In Furniture</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="laundry" hidden>
+            <div class="service-spotlight__grid is-single" data-service-grid="laundry" data-edit-list="builds-laundry">
+              <template data-edit-template="builds-laundry">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Laundry Rooms &amp; Mudrooms" data-lb-project="Laundry &amp; Mudrooms" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Laundry Rooms &amp; Mudrooms</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="laundry-mudroom" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/laundry-mudroom.webp" data-lb-title="Custom Laundry &amp; Utility Cabinetry" data-lb-cat="Laundry Rooms &amp; Mudrooms" data-lb-project="Laundry &amp; Mudrooms" data-lb-desc="Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.">
+                  <img data-edit-field="photo" src="assets/showcase/laundry-mudroom-sm.webp" loading="lazy" decoding="async" alt="Custom Laundry &amp; Utility Cabinetry" style="object-position: center 45%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Custom Laundry &amp; Utility Cabinetry</span><span class="gallery-card__cat" data-edit-field="category">Laundry Rooms &amp; Mudrooms</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="mantels" hidden>
+            <div class="service-spotlight__grid is-pair" data-service-grid="mantels" data-edit-list="builds-mantels">
+              <template data-edit-template="builds-mantels">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Fireplace Mantels" data-lb-project="Fireplace Mantels" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Fireplace Mantels</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="fireplace-mantel-white" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/fireplace-mantel-white.webp" data-lb-title="Stepped-Crown Painted Mantel" data-lb-cat="Fireplace Mantels" data-lb-project="Fireplace Mantels" data-lb-desc="White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.">
+                  <img data-edit-field="photo" src="assets/showcase/fireplace-mantel-white-sm.webp" loading="lazy" decoding="async" alt="Stepped-Crown Painted Mantel" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Stepped-Crown Painted Mantel</span><span class="gallery-card__cat" data-edit-field="category">Fireplace Mantels</span></figcaption>
+              </figure>
+              <figure data-edit-item="oak-mantel-closeup" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/oak-mantel-closeup.webp" data-lb-title="Natural Oak Fireplace Surround" data-lb-cat="Fireplace Mantels" data-lb-project="Fireplace Mantels" data-lb-desc="Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.">
+                  <img data-edit-field="photo" src="assets/showcase/oak-mantel-closeup-sm.webp" loading="lazy" decoding="async" alt="Natural Oak Fireplace Surround" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Natural Oak Fireplace Surround</span><span class="gallery-card__cat" data-edit-field="category">Fireplace Mantels</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="commercial" hidden>
+            <div class="service-spotlight__grid is-single" data-service-grid="commercial" data-edit-list="builds-commercial">
+              <template data-edit-template="builds-commercial">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Commercial Spaces" data-lb-project="Commercial Spaces" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Commercial Spaces</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="commercial-reception" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/commercial-reception.webp" data-lb-title="Two-Tier Commercial Reception Desk" data-lb-cat="Commercial Spaces" data-lb-project="Commercial Spaces" data-lb-desc="Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.">
+                  <img data-edit-field="photo" src="assets/showcase/commercial-reception-sm.webp" loading="lazy" decoding="async" alt="Two-Tier Commercial Reception Desk" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Two-Tier Commercial Reception Desk</span><span class="gallery-card__cat" data-edit-field="category">Commercial Spaces</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="service-spotlight__grid-wrap" data-service-grid-wrap="tables" hidden>
+            <div class="service-spotlight__grid" data-service-grid="tables" data-edit-list="builds-tables">
+              <template data-edit-template="builds-tables">
+              <figure class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="" data-lb-title="" data-lb-cat="Custom Tables" data-lb-project="Custom Tables" data-lb-desc="">
+                  <img data-edit-field="photo" src="" loading="lazy" alt="" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title"></span><span class="gallery-card__cat" data-edit-field="category">Custom Tables</span></figcaption>
+              </figure>
+              </template>
+              <figure data-edit-item="live-edge-river-table" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/live-edge-river-table.webp" data-lb-title="Live-Edge Walnut River Table" data-lb-cat="Custom Tables" data-lb-project="Custom Tables" data-lb-desc="Bookmatched black walnut live-edge slabs poured with dark translucent epoxy on a custom steel base.">
+                  <img data-edit-field="photo" src="assets/showcase/live-edge-river-table-sm.webp" loading="lazy" decoding="async" alt="Live-Edge Walnut River Table" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Live-Edge Walnut River Table</span><span class="gallery-card__cat" data-edit-field="category">Custom Tables</span></figcaption>
+              </figure>
+              <figure data-edit-item="banquette-table" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/banquette-table.webp" data-lb-title="Custom X-Base Table &amp; Built-In Banquette" data-lb-cat="Custom Tables" data-lb-project="Custom Tables" data-lb-desc="Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.">
+                  <img data-edit-field="photo" src="assets/showcase/banquette-table-sm.webp" loading="lazy" decoding="async" alt="Custom X-Base Table &amp; Built-In Banquette" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Custom X-Base Table &amp; Built-In Banquette</span><span class="gallery-card__cat" data-edit-field="category">Custom Tables</span></figcaption>
+              </figure>
+              <figure data-edit-item="craftsman-slab" class="service-spotlight__card" data-service-build-card>
+                <button class="gallery-card__trigger" type="button" data-edit-field-attr="data-lb-src:photo, data-lb-title:title, data-lb-cat:category, data-lb-desc:description" data-lb-src="assets/showcase/craftsman-slab.webp" data-lb-title="Hand-Shaped Live-Edge Hardwood Slab" data-lb-cat="Custom Tables" data-lb-project="Custom Tables" data-lb-desc="Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.">
+                  <img data-edit-field="photo" src="assets/showcase/craftsman-slab-sm.webp" loading="lazy" decoding="async" alt="Hand-Shaped Live-Edge Hardwood Slab" style="object-position: center 22%;" />
+                  <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+                </button>
+                <figcaption class="gallery-card__cap"><span class="gallery-card__title" data-edit-field="title">Hand-Shaped Live-Edge Hardwood Slab</span><span class="gallery-card__cat" data-edit-field="category">Custom Tables</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
 
         <div class="service-spotlight__pager">
-          <button class="btn btn--outline btn--sm" type="button" data-spot-prev>← Previous Service</button>
-          <button class="btn btn--outline btn--sm" type="button" data-spot-next>Next Service →</button>
+          <button class="btn btn--outline btn--sm" type="button" data-spot-prev><span aria-hidden="true">← </span><span data-spot-prev-label data-edit="services.custom-tables.title">Custom Tables</span></button>
+          <button class="btn btn--outline btn--sm" type="button" data-spot-next><span data-spot-next-label data-edit="services.millwork-trim.title">Millwork &amp; Trim</span><span aria-hidden="true"> →</span></button>
         </div>
       </div>
     </section>
@@ -276,39 +557,6 @@
             <a class="btn btn--dark btn--sm" href="contact.html?project=Kitchen%20Cabinets" data-edit="buttons.inquire-about-kitchens">Inquire About Kitchens</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=kitchens" data-edit="buttons.see-kitchen-photos">See Kitchen Photos</a>
           </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center 55%" data-build-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.">
-              <span data-edit="services.build.green-island-kitchen.title">Custom Painted Island Kitchen</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.">
-              <img src="assets/showcase/warm-oak-kitchen-sm.webp" data-full="assets/showcase/warm-oak-kitchen.webp" loading="lazy" decoding="async" alt="Warm White-Oak Kitchen" data-edit="services.build.warm-oak-kitchen.photo" />
-              <span data-edit="services.build.warm-oak-kitchen.title">Warm White-Oak Kitchen</span>
-            </div>
-            <div data-build-item data-build-pos="center 42%" data-build-desc="Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.">
-              <img src="assets/showcase/hickory-black-island-sm.webp" data-full="assets/showcase/hickory-black-island.webp" loading="lazy" decoding="async" alt="Knotty Hickory &amp; Black Island" data-edit="services.build.hickory-black-island.photo" />
-              <span data-edit="services.build.hickory-black-island.title">Knotty Hickory &amp; Black Island</span>
-            </div>
-            <div data-build-item data-build-pos="center 48%" data-build-desc="Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.">
-              <img src="assets/showcase/walnut-bar-pantry-sm.webp" data-full="assets/showcase/walnut-bar-pantry.webp" loading="lazy" decoding="async" alt="Stained Bar &amp; Pantry Wall" data-edit="services.build.walnut-bar-pantry.photo" />
-              <span data-edit="services.build.walnut-bar-pantry.title">Stained Bar &amp; Pantry Wall</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Custom stained hardwood kitchen cabinets paired with floating open wood shelving.">
-              <img src="assets/showcase/farmhouse-kitchen-sm.webp" data-full="assets/showcase/farmhouse-kitchen.webp" loading="lazy" decoding="async" alt="Warm Farmhouse Kitchen" data-edit="services.build.farmhouse-kitchen.photo" />
-              <span data-edit="services.build.farmhouse-kitchen.title">Warm Farmhouse Kitchen</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.">
-              <img src="assets/showcase/wood-kitchen-sm.webp" data-full="assets/showcase/wood-kitchen.webp" loading="lazy" decoding="async" alt="Natural Hardwood Kitchen" data-edit="services.build.wood-kitchen.photo" />
-              <span data-edit="services.build.wood-kitchen.title">Natural Hardwood Kitchen</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.">
-              <img src="assets/showcase/espresso-kitchen-sm.webp" data-full="assets/showcase/espresso-kitchen.webp" loading="lazy" decoding="async" alt="Espresso Custom Kitchen" data-edit="services.build.espresso-kitchen.photo" />
-              <span data-edit="services.build.espresso-kitchen.title">Espresso Custom Kitchen</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.">
-              <img src="assets/showcase/oak-range-hood-sm.webp" data-full="assets/showcase/oak-range-hood.webp" loading="lazy" decoding="async" alt="Custom Wood Range Hood" data-edit="services.build.oak-range-hood.photo" />
-              <span data-edit="services.build.oak-range-hood.title">Custom Wood Range Hood</span>
-            </div>
-          </div>
         </div>
       </article>
 
@@ -330,11 +578,6 @@
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Millwork%20%26%20Trim" data-edit="buttons.inquire-about-millwork">Inquire About Millwork</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=millwork" data-edit="buttons.see-millwork-photos">See Millwork Photos</a>
-          </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.">
-              <span data-edit="services.build.millwork-trim.title">Mitered Architectural Baseboard &amp; Trim</span>
-            </div>
           </div>
         </div>
       </article>
@@ -358,15 +601,6 @@
             <a class="btn btn--dark btn--sm" href="contact.html?project=Bathroom%20Vanities" data-edit="buttons.inquire-about-vanities">Inquire About Vanities</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=bathrooms" data-edit="buttons.see-vanity-photos">See Vanity Photos</a>
           </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.">
-              <span data-edit="services.build.honey-oak-vanity.title">Honey Oak Bathroom Vanity</span>
-            </div>
-            <div data-build-item data-build-pos="center 62%" data-build-desc="Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.">
-              <img src="assets/showcase/dark-bath-vanity-sm.webp" data-full="assets/showcase/dark-bath-vanity.webp" loading="lazy" decoding="async" alt="Dark-Stained Double Vanity" data-edit="services.build.dark-bath-vanity.photo" />
-              <span data-edit="services.build.dark-bath-vanity.title">Dark-Stained Double Vanity</span>
-            </div>
-          </div>
         </div>
       </article>
 
@@ -388,31 +622,6 @@
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Built-In%20Furniture" data-edit="buttons.inquire-about-built-ins">Inquire About Built-Ins</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=built-ins" data-edit="buttons.see-built-in-photos">See Built-In Photos</a>
-          </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom white-oak living room built-ins flanking the fireplace hearth and windows.">
-              <span data-edit="services.build.window-builtins.title">Symmetrical Hearth &amp; Window Built-Ins</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.">
-              <img src="assets/showcase/hidden-pantry-sm.webp" data-full="assets/showcase/hidden-pantry.webp" loading="lazy" decoding="async" alt="Concealed Walk-In Pantry Entry" data-edit="services.build.hidden-pantry.photo" />
-              <span data-edit="services.build.hidden-pantry.title">Concealed Walk-In Pantry Entry</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.">
-              <img src="assets/showcase/pantry-pullout-sm.webp" data-full="assets/showcase/pantry-pullout.webp" loading="lazy" decoding="async" alt="Pantry Roll-Out Wood Trays" data-edit="services.build.pantry-pullout.photo" />
-              <span data-edit="services.build.pantry-pullout.title">Pantry Roll-Out Wood Trays</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.">
-              <img src="assets/showcase/drawer-storage-sm.webp" data-full="assets/showcase/drawer-storage.webp" loading="lazy" decoding="async" alt="Two-Tier Divided Base Pull-Out" data-edit="services.build.drawer-storage.photo" />
-              <span data-edit="services.build.drawer-storage.title">Two-Tier Divided Base Pull-Out</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.">
-              <img src="assets/showcase/spice-pullout-sm.webp" data-full="assets/showcase/spice-pullout.webp" loading="lazy" decoding="async" alt="Pull-Out Spice Organizer" data-edit="services.build.spice-pullout.photo" />
-              <span data-edit="services.build.spice-pullout.title">Pull-Out Spice Organizer</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.">
-              <img src="assets/showcase/sink-pullout-sm.webp" data-full="assets/showcase/sink-pullout.webp" loading="lazy" decoding="async" alt="Integrated Pull-Out Waste Cabinet" data-edit="services.build.sink-pullout.photo" />
-              <span data-edit="services.build.sink-pullout.title">Integrated Pull-Out Waste Cabinet</span>
-            </div>
           </div>
         </div>
       </article>
@@ -436,11 +645,6 @@
             <a class="btn btn--dark btn--sm" href="contact.html?project=Laundry%20%26%20Mudrooms" data-edit="buttons.inquire-about-laundry">Inquire About Laundry</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=laundry" data-edit="buttons.see-laundry-photos">See Laundry Photos</a>
           </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center 45%" data-build-desc="Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.">
-              <span data-edit="services.build.laundry-mudroom.title">Custom Laundry &amp; Utility Cabinetry</span>
-            </div>
-          </div>
         </div>
       </article>
 
@@ -462,15 +666,6 @@
           <div class="service-feature__foot">
             <a class="btn btn--dark btn--sm" href="contact.html?project=Fireplace%20Mantels" data-edit="buttons.inquire-about-mantels">Inquire About Mantels</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=mantels" data-edit="buttons.see-mantel-photos">See Mantel Photos</a>
-          </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.">
-              <span data-edit="services.build.fireplace-mantel-white.title">Stepped-Crown Painted Mantel</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.">
-              <img src="assets/showcase/oak-mantel-closeup-sm.webp" data-full="assets/showcase/oak-mantel-closeup.webp" loading="lazy" decoding="async" alt="Natural Oak Fireplace Surround" data-edit="services.build.oak-mantel-closeup.photo" />
-              <span data-edit="services.build.oak-mantel-closeup.title">Natural Oak Fireplace Surround</span>
-            </div>
           </div>
         </div>
       </article>
@@ -494,11 +689,6 @@
             <a class="btn btn--dark btn--sm" href="contact.html?project=Commercial%20Spaces" data-edit="buttons.inquire-about-commercial">Inquire About Commercial</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=commercial" data-edit="buttons.see-commercial-photos">See Commercial Photos</a>
           </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.">
-              <span data-edit="services.build.commercial-reception.title">Two-Tier Commercial Reception Desk</span>
-            </div>
-          </div>
         </div>
       </article>
 
@@ -521,19 +711,6 @@
             <a class="btn btn--dark btn--sm" href="contact.html?project=Custom%20Tables" data-edit="buttons.inquire-about-tables">Inquire About Tables</a>
             <a class="btn btn--outline btn--sm" href="gallery.html?cat=tables" data-edit="buttons.see-table-photos">See Table Photos</a>
           </div>
-          <div class="service-feature__builds" data-service-builds hidden>
-            <div data-build-item data-build-lead="1" data-build-pos="center center" data-build-desc="Bookmatched black walnut live-edge slabs poured with dark translucent epoxy on a custom steel base.">
-              <span data-edit="services.build.live-edge-river-table.title">Live-Edge Walnut River Table</span>
-            </div>
-            <div data-build-item data-build-pos="center center" data-build-desc="Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.">
-              <img src="assets/showcase/banquette-table-sm.webp" data-full="assets/showcase/banquette-table.webp" loading="lazy" decoding="async" alt="Custom X-Base Table &amp; Built-In Banquette" data-edit="services.build.banquette-table.photo" />
-              <span data-edit="services.build.banquette-table.title">Custom X-Base Table &amp; Built-In Banquette</span>
-            </div>
-            <div data-build-item data-build-pos="center 22%" data-build-desc="Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.">
-              <img src="assets/showcase/craftsman-slab-sm.webp" data-full="assets/showcase/craftsman-slab.webp" loading="lazy" decoding="async" alt="Hand-Shaped Live-Edge Hardwood Slab" data-edit="services.build.craftsman-slab.photo" />
-              <span data-edit="services.build.craftsman-slab.title">Hand-Shaped Live-Edge Hardwood Slab</span>
-            </div>
-          </div>
         </div>
       </article>
     </section>
@@ -547,7 +724,7 @@
             <p class="closing-cta__desc desktop-only" data-edit="services.let-s-plan.text">Every project begins with a straightforward conversation about your room, dimensions, and finish options — call, text, or send us a note directly.</p>
             <div class="closing-cta__btns">
               <a class="btn btn--dark" href="contact.html" data-edit="buttons.quote">Request a Quote</a>
-              <a class="btn btn--outline" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call-or-text">Call or Text</span> <span data-edit="business.phone">785-829-0504</span></a>
+              <a class="btn btn--outline" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call-or-text">Call or Text 785-829-0504</span></a>
             </div>
           </div>
           <div class="closing-cta__details">
@@ -597,7 +774,7 @@
         <div class="footer-col">
           <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
-            <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
+            <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> <span data-edit="footer.phone-note">(Call or Text)</span></li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
             <li data-edit="business.location">Catharine, Kansas</li>
             <li data-edit="business.hours.weekdays">Mon – Saturday: 8:00 am – 7:00 pm</li>

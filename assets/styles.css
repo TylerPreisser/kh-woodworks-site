@@ -1223,6 +1223,11 @@ body.is-on-dark .arch-menu__call {
 .hero__video.is-playing {
   opacity: 1;
 }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html.is-ok-edit .hero__video {
+    pointer-events: auto;
+  }
+}
 
 /* Mobile-only bright architectural carousel & soft plaster dissolve (hidden on desktop >= 768px) */
 .hero-carousel,
@@ -1673,11 +1678,13 @@ html.js-ready .triptych__item[data-aperture] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.5vw, 22px);
+  counter-reset: offering-num;
 }
 
 .offering-card {
   display: flex;
   flex-direction: column;
+  counter-increment: offering-num;
   background: rgba(255, 254, 251, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -1692,6 +1699,11 @@ html.js-ready .triptych__item[data-aperture] {
   background: rgba(255, 255, 255, 0.96);
   border-color: rgba(255, 255, 255, 0.96);
   box-shadow: 0 24px 52px rgba(23, 20, 16, 0.11);
+}
+html.is-ok-edit .offering-card:hover,
+html.is-ok-edit .service-spotlight__card:hover,
+html.is-ok-edit .gallery-card:hover {
+  transform: none;
 }
 
 .offering-card__media {
@@ -1710,10 +1722,13 @@ html.js-ready .triptych__item[data-aperture] {
   transform: scale(1.05);
 }
 
-.offering-card__num {
+.offering-card__num,
+.offering-card__media::after {
+  content: counter(offering-num, decimal-leading-zero);
   position: absolute;
   top: 12px;
   left: 12px;
+  z-index: 2;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: rgba(23, 22, 20, 0.72);
@@ -1724,6 +1739,8 @@ html.js-ready .triptych__item[data-aperture] {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 .offering-card__body {
@@ -2164,6 +2181,11 @@ html.is-ok-edit .story-copy__logo-slot:has(> img[hidden]) {
 /* The service chips read "01 Kitchens"; the words sit in their own span so the owner can retype them. The space that used to sit inside one text run is now the margin, so the chip keeps its old width. */
 .rail-chip[data-service-chip] {
   gap: 0;
+  cursor: pointer;
+}
+.rail-chip[data-service-chip][data-num]::before {
+  content: attr(data-num);
+  font-variant-numeric: tabular-nums;
 }
 .rail-chip[data-service-chip] > span {
   margin-left: 0.23em;
@@ -2218,6 +2240,9 @@ html.js-ready .services-list {
   background: var(--stone);
   overflow: hidden;
   cursor: pointer;
+  text-align: left;
+  font: inherit;
+  appearance: none;
 }
 .service-spotlight__media img {
   width: 100%;
@@ -2256,6 +2281,14 @@ html.js-ready .services-list {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 20px;
+}
+html.is-ok-edit .service-spotlight__gallery-head {
+  justify-content: flex-start;
+  gap: 8px 24px;
+  padding-right: 176px;
+}
+.service-spotlight__grid-wrap[hidden] {
+  display: none !important;
 }
 .service-spotlight__gallery-title {
   font-family: var(--font-display);
@@ -2409,6 +2442,18 @@ html.js-ready .services-list {
   margin-bottom: 20px;
   font-size: 0.86rem;
   color: var(--ink-muted);
+}
+.gallery-bar__title {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+html.is-ok-edit .gallery-bar {
+  justify-content: flex-start;
+  gap: 10px 24px;
+  padding-right: 176px;
 }
 
 .gallery-grid {
@@ -2674,6 +2719,9 @@ html.js-ready .services-list {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink);
+}
+html.is-ok-edit .field label {
+  width: fit-content;
 }
 .field input,
 .field select,
@@ -3589,7 +3637,8 @@ body.is-on-dark .mobile-dock__quote {
   .offering-card {
     border-radius: 14px;
   }
-  .offering-card__num {
+  .offering-card__num,
+  .offering-card__media::after {
     top: 8px;
     left: 8px;
     padding: 3px 8px;

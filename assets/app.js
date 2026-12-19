@@ -349,6 +349,7 @@
 
     dropWrap.addEventListener("mouseenter", () => {
       if (window.innerWidth >= 1024) {
+        if (isOkEditMode()) return;
         if (dropCloseTimer) {
           clearTimeout(dropCloseTimer);
           dropCloseTimer = null;
@@ -387,8 +388,8 @@
       }
     });
 
-    onOkEditChange((editing) => {
-      if (!editing) setDropdown(false);
+    onOkEditChange(() => {
+      setDropdown(false);
     });
   }
 
@@ -1243,11 +1244,15 @@
   const spotlightStage = document.querySelector("[data-service-spotlight]");
   const flipStage = document.querySelector("[data-service-flip-stage]");
   if (serviceChips.length && (spotlightStage || flipStage)) {
+    const chipTargetId = (chip) =>
+      chip.getAttribute("data-service-target") ||
+      (chip.getAttribute("href") || "").replace(/^#/, "");
+
     const targets = serviceChips
-      .map((chip) => ({
-        chip,
-        el: document.querySelector(chip.getAttribute("href")),
-      }))
+      .map((chip) => {
+        const id = chipTargetId(chip);
+        return { chip, id, el: id ? document.getElementById(id) : null };
+      })
       .filter((t) => t.el);
 
     const normalizeHtml = (raw) => {
@@ -1261,6 +1266,35 @@
       else el.removeAttribute("data-edit");
     };
 
+    const readBuildPhotos = (serviceId, fallbackPhoto) => {
+      const grid = spotlightStage ? spotlightStage.querySelector('[data-service-grid="' + serviceId + '"]') : null;
+      const cards = grid ? Array.from(grid.querySelectorAll("[data-service-build-card]")) : [];
+      if (!cards.length) return [fallbackPhoto];
+      return cards.map((card) => {
+        const trigger = card.querySelector(".gallery-card__trigger");
+        const bImg = card.querySelector("img");
+        const bTitle = card.querySelector(".gallery-card__title");
+        const rawSrc = bImg ? (bImg.getAttribute("src") || "") : "";
+        const rawSrcset = bImg ? (bImg.getAttribute("srcset") || "") : "";
+        const isOwnerPhoto = /^\/_ok\/|^blob:|^data:/i.test(rawSrc);
+        const fullSrc = isOwnerPhoto ? rawSrc : ((trigger && trigger.getAttribute("data-lb-src")) || rawSrc);
+        const thumb = rawSrc || fullSrc;
+        const tText = bTitle ? bTitle.textContent.trim() : ((trigger && trigger.getAttribute("data-lb-title")) || "");
+        return {
+          src: fullSrc,
+          srcset: isOwnerPhoto ? rawSrcset : "",
+          thumb,
+          photoKey: "",
+          titleKey: "",
+          title: tText,
+          alt: (bImg && bImg.getAttribute("alt")) || tText,
+          desc: (trigger && trigger.getAttribute("data-lb-desc")) || "",
+          pos: (bImg && bImg.style.objectPosition) || "center center",
+          hidden: !!(bImg && bImg.hasAttribute("hidden")),
+        };
+      });
+    };
+
     const readService = (el) => {
       const img = el.querySelector(".service-feature__media img");
       const kicker = el.querySelector(".service-feature__body .kicker");
@@ -1268,11 +1302,10 @@
       const desc = el.querySelector(".service-feature__desc");
       const tagEls = Array.from(el.querySelectorAll(".service-feature__tags li"));
       const links = Array.from(el.querySelectorAll(".service-feature__foot a"));
-      const buildEls = Array.from(el.querySelectorAll("[data-service-builds] [data-build-item]"));
       const leadSrc = img ? (img.getAttribute("src") || "") : "";
       const leadSrcset = img ? (img.getAttribute("srcset") || "") : "";
       const leadPhotoKey = img ? (img.getAttribute("data-edit") || "") : "";
-      const fallbackPhoto = {
+      const leadPhoto = {
         src: leadSrc,
         srcset: leadSrcset,
         thumb: leadSrc,
@@ -1284,33 +1317,10 @@
         pos: img && img.style.objectPosition ? img.style.objectPosition : "center center",
         hidden: !!(img && img.hasAttribute("hidden")),
       };
-      const photos = buildEls.length
-        ? buildEls.map((b) => {
-            const isLead = b.getAttribute("data-build-lead") === "1";
-            const bImg = isLead ? img : b.querySelector("img");
-            const bTitle = b.querySelector("span[data-edit]") || b.querySelector("span");
-            const rawSrc = bImg ? (bImg.getAttribute("src") || "") : "";
-            const rawSrcset = bImg ? (bImg.getAttribute("srcset") || "") : "";
-            const isOwnerPhoto = /^\/_ok\/|^blob:|^data:/i.test(rawSrc);
-            const fullSrc = isOwnerPhoto ? rawSrc : ((bImg && bImg.getAttribute("data-full")) || rawSrc);
-            const thumb = isOwnerPhoto ? rawSrc : ((bImg && bImg.getAttribute("data-thumb")) || rawSrc);
-            const tText = bTitle ? bTitle.textContent.trim() : "";
-            return {
-              src: fullSrc,
-              srcset: isOwnerPhoto ? rawSrcset : "",
-              thumb,
-              photoKey: bImg ? (bImg.getAttribute("data-edit") || "") : "",
-              titleKey: bTitle ? (bTitle.getAttribute("data-edit") || "") : "",
-              title: tText,
-              alt: (bImg && bImg.getAttribute("alt")) || tText,
-              desc: b.getAttribute("data-build-desc") || "",
-              pos: (bImg && bImg.style.objectPosition) || b.getAttribute("data-build-pos") || "center center",
-              hidden: !!(bImg && bImg.hasAttribute("hidden")),
-            };
-          })
-        : [fallbackPhoto];
+      const photos = readBuildPhotos(el.id, leadPhoto);
       return {
         id: el.id,
+        leadPhoto,
         kickerKey: kicker ? (kicker.getAttribute("data-edit") || "") : "",
         kicker: kicker ? kicker.textContent.trim() : "",
         titleKey: title ? (title.getAttribute("data-edit") || "") : "",
@@ -1339,32 +1349,6 @@
       }
     };
 
-    const syncServiceChipsForEditMode = () => {
-      const editing = isOkEditMode();
-      let changed = false;
-      serviceChips.forEach((chip) => {
-        const span = chip.querySelector("span");
-        if (!span) return;
-        const active = chip.classList.contains("is-active");
-        if (editing && !active) {
-          const cur = span.getAttribute("data-edit");
-          if (cur) {
-            span.setAttribute("data-edit-paused", cur);
-            span.removeAttribute("data-edit");
-            changed = true;
-          }
-        } else {
-          const paused = span.getAttribute("data-edit-paused");
-          if (paused) {
-            span.setAttribute("data-edit", paused);
-            span.removeAttribute("data-edit-paused");
-            changed = true;
-          }
-        }
-      });
-      if (changed) notifyOkRescan();
-    };
-
     const spotLeadTrigger = spotlightStage ? spotlightStage.querySelector("[data-spot-lead-trigger]") : null;
     const spotImg = spotlightStage ? spotlightStage.querySelector("[data-spot-img]") : null;
     const spotKicker = spotlightStage ? spotlightStage.querySelector("[data-spot-kicker]") : null;
@@ -1372,8 +1356,12 @@
     const spotDesc = spotlightStage ? spotlightStage.querySelector("[data-spot-desc]") : null;
     const spotTags = spotlightStage ? spotlightStage.querySelector("[data-spot-tags]") : null;
     const spotInquire = spotlightStage ? spotlightStage.querySelector("[data-spot-inquire]") : null;
-    const spotGalleryHead = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-heading]") : null;
-    const spotGallery = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery]") : null;
+    const spotGalleryName = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-name]") : null;
+    const spotGalleryCount = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-count]") : null;
+    const spotGalleryPlural = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-plural]") : null;
+    const spotGallerySingle = spotlightStage ? spotlightStage.querySelector("[data-spot-gallery-single]") : null;
+    const spotGrids = spotlightStage ? spotlightStage.querySelector("[data-spot-grids]") : null;
+    const spotGridWraps = spotlightStage ? Array.from(spotlightStage.querySelectorAll("[data-service-grid-wrap]")) : [];
     const spotPrev = spotlightStage ? spotlightStage.querySelector("[data-spot-prev]") : null;
     const spotNext = spotlightStage ? spotlightStage.querySelector("[data-spot-next]") : null;
 
@@ -1775,11 +1763,11 @@
       glideToTarget(resolveSwipeTarget(dir), dir);
     };
 
-    function setActiveChip(href, scrollChipIntoView) {
+    function setActiveChip(targetId, scrollChipIntoView) {
       serviceChips.forEach((c) => {
-        const match = c.getAttribute("href") === href;
+        const match = chipTargetId(c) === targetId;
         c.classList.toggle("is-active", match);
-        c.setAttribute("aria-current", match ? "location" : "false");
+        c.setAttribute("aria-pressed", match ? "true" : "false");
         if (match && scrollChipIntoView && window.innerWidth <= 767 && typeof c.scrollIntoView === "function") {
           c.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
         }
@@ -1814,6 +1802,20 @@
       commitSwipeSettle({ serviceIdx: activeServiceIdx, photoIdx }, false);
     }
 
+    function syncActiveBuildsMeta() {
+      const item = serviceData[activeServiceIdx];
+      if (!item || !spotlightStage) return;
+      const activeGrid = spotlightStage.querySelector('[data-service-grid="' + item.id + '"]');
+      const count = activeGrid ? activeGrid.querySelectorAll("[data-service-build-card]").length : item.photos.length;
+      if (activeGrid) {
+        activeGrid.classList.toggle("is-pair", count === 2);
+        activeGrid.classList.toggle("is-single", count === 1);
+      }
+      if (spotGalleryCount) spotGalleryCount.textContent = String(count);
+      if (spotGalleryPlural) spotGalleryPlural.hidden = count === 1;
+      if (spotGallerySingle) spotGallerySingle.hidden = count !== 1;
+    }
+
     function renderServiceView(idx, opts) {
       if (!serviceData.length) return;
       refreshServiceData();
@@ -1824,7 +1826,7 @@
         ? Math.max(0, Math.min(item.photos.length - 1, options.startPhotoIdx))
         : 0;
       activePhotoIdx = initPhoto;
-      const lead = item.photos[0];
+      const lead = item.leadPhoto || item.photos[0];
       const padNum = `${String(activeServiceIdx + 1).padStart(2, "0")} / ${String(serviceData.length).padStart(2, "0")}`;
 
       /* 1. Desktop Focused Service Spotlight + Multi-Photo Project Gallery */
@@ -1845,8 +1847,7 @@
           spotImg.style.objectPosition = lead.pos || "center center";
         }
         if (spotLeadTrigger) {
-          const zoomBtn = spotLeadTrigger.querySelector("[data-spot-lead-zoom]");
-          if (zoomBtn) zoomBtn.setAttribute("aria-label", `Inspect ${lead.title || item.title} full-screen`);
+          spotLeadTrigger.setAttribute("aria-label", `Inspect ${item.title} full-screen`);
         }
         if (spotKicker) {
           bindEdit(spotKicker, item.kickerKey);
@@ -1874,71 +1875,33 @@
           spotInquire.href = item.inquireHref;
           spotInquire.textContent = item.inquireText;
         }
-        if (spotGalleryHead) {
-          const countLabel = item.photos.length === 1 ? "1 Featured Build" : `${item.photos.length} Completed Builds`;
-          spotGalleryHead.textContent = `${item.title} — ${countLabel}`;
+        if (spotGalleryName) {
+          bindEdit(spotGalleryName, item.titleKey);
+          spotGalleryName.textContent = item.title;
         }
-        if (spotGallery) {
-          spotGallery.classList.toggle("is-pair", item.photos.length === 2);
-          spotGallery.classList.toggle("is-single", item.photos.length === 1);
-          spotGallery.innerHTML = "";
-          item.photos.forEach((ph) => {
-            const fig = document.createElement("figure");
-            fig.className = "service-spotlight__card";
-
-            const trigger = document.createElement("div");
-            trigger.className = "gallery-card__trigger";
-            trigger.setAttribute("data-lb-src", ph.src);
-            trigger.setAttribute("data-lb-title", ph.title);
-            trigger.setAttribute("data-lb-cat", item.title);
-            trigger.setAttribute("data-lb-project", item.title);
-            trigger.setAttribute("data-lb-desc", ph.desc || item.desc);
-
-            const imgEl = document.createElement("img");
-            bindEdit(imgEl, ph.photoKey);
-            imgEl.src = ph.thumb || ph.src;
-            if (ph.srcset) imgEl.setAttribute("srcset", ph.srcset);
-            imgEl.alt = ph.alt || ph.title;
-            imgEl.loading = "lazy";
-            if (ph.pos) imgEl.style.objectPosition = ph.pos;
-            if (ph.hidden) {
-              imgEl.setAttribute("hidden", "");
-              imgEl.style.display = "none";
-            }
-
-            const zoom = document.createElement("button");
-            zoom.className = "gallery-card__zoom";
-            zoom.type = "button";
-            zoom.setAttribute("aria-label", `Inspect ${ph.title || item.title} full-screen`);
-            zoom.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>';
-
-            trigger.appendChild(imgEl);
-            trigger.appendChild(zoom);
-
-            const cap = document.createElement("figcaption");
-            cap.className = "gallery-card__cap";
-            const capTitle = document.createElement("span");
-            capTitle.className = "gallery-card__title";
-            bindEdit(capTitle, ph.titleKey);
-            capTitle.textContent = ph.title;
-            const capCat = document.createElement("span");
-            capCat.className = "gallery-card__cat";
-            capCat.textContent = item.title;
-            cap.appendChild(capTitle);
-            cap.appendChild(capCat);
-
-            fig.appendChild(trigger);
-            fig.appendChild(cap);
-            spotGallery.appendChild(fig);
-          });
-        }
+        spotGridWraps.forEach((wrap) => {
+          wrap.hidden = wrap.getAttribute("data-service-grid-wrap") !== item.id;
+        });
+        syncActiveBuildsMeta();
         if (spotPrev) {
           const prevItem = serviceData[(activeServiceIdx - 1 + serviceData.length) % serviceData.length];
-          spotPrev.textContent = `← ${prevItem.title}`;
+          const prevLabel = spotPrev.querySelector("[data-spot-prev-label]");
+          if (prevLabel) {
+            bindEdit(prevLabel, prevItem.titleKey);
+            prevLabel.textContent = prevItem.title;
+          } else {
+            spotPrev.textContent = `← ${prevItem.title}`;
+          }
         }
         if (spotNext) {
           const nextItem = serviceData[(activeServiceIdx + 1) % serviceData.length];
-          spotNext.textContent = `${nextItem.title} →`;
+          const nextLabel = spotNext.querySelector("[data-spot-next-label]");
+          if (nextLabel) {
+            bindEdit(nextLabel, nextItem.titleKey);
+            nextLabel.textContent = nextItem.title;
+          } else {
+            spotNext.textContent = `${nextItem.title} →`;
+          }
         }
       }
 
@@ -2032,8 +1995,7 @@
         }
       }
 
-      setActiveChip("#" + item.id, Boolean(options.scrollChip));
-      syncServiceChipsForEditMode();
+      setActiveChip(item.id, Boolean(options.scrollChip));
       notifyOkRescan();
       if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", "#" + item.id);
@@ -2052,23 +2014,25 @@
       if (spotLeadTrigger) {
         spotLeadTrigger.removeAttribute("data-lb-src");
         spotLeadTrigger.addEventListener("click", () => {
-          if (isOkEditMode()) return;
-          const firstCardTrigger = spotGallery ? spotGallery.querySelector("[data-lb-src]") : null;
+          const item = serviceData[activeServiceIdx];
+          const activeGrid = item && spotlightStage ? spotlightStage.querySelector('[data-service-grid="' + item.id + '"]') : null;
+          const firstCardTrigger = activeGrid ? activeGrid.querySelector("[data-lb-src]") : null;
           if (firstCardTrigger) firstCardTrigger.click();
         });
       }
-      if (spotTitle) {
-        const syncHeading = () => {
-          const item = serviceData[activeServiceIdx];
-          if (!item || !spotGalleryHead) return;
-          const liveTitle = spotTitle.textContent.trim() || item.title;
-          const countLabel = item.photos.length === 1 ? "1 Featured Build" : `${item.photos.length} Completed Builds`;
-          spotGalleryHead.textContent = `${liveTitle} — ${countLabel}`;
-        };
-        spotTitle.addEventListener("input", syncHeading);
-        spotTitle.addEventListener("focusout", syncHeading);
+      if (spotGrids && window.MutationObserver) {
+        let gridsQueued = false;
+        new MutationObserver(() => {
+          if (gridsQueued) return;
+          gridsQueued = true;
+          requestAnimationFrame(() => {
+            gridsQueued = false;
+            refreshServiceData();
+            syncActiveBuildsMeta();
+            scheduleGeometryRefresh();
+          });
+        }).observe(spotGrids, { childList: true, subtree: true });
       }
-      onOkEditChange(syncServiceChipsForEditMode);
       if (spotPrev) {
         spotPrev.addEventListener("click", () => renderServiceView(activeServiceIdx - 1, { scrollChip: true, updateHash: true, scrollTop: true }));
       }
@@ -2371,32 +2335,6 @@
     }
   }
 
-  function syncGalleryFiltersForEditMode() {
-    const editing = isOkEditMode();
-    let changed = false;
-    filterBtns.forEach((btn) => {
-      const span = btn.querySelector("span:first-child");
-      if (!span) return;
-      const active = btn.classList.contains("is-active");
-      if (editing && !active) {
-        const cur = span.getAttribute("data-edit");
-        if (cur) {
-          span.setAttribute("data-edit-paused", cur);
-          span.removeAttribute("data-edit");
-          changed = true;
-        }
-      } else {
-        const paused = span.getAttribute("data-edit-paused");
-        if (paused) {
-          span.setAttribute("data-edit", paused);
-          span.removeAttribute("data-edit-paused");
-          changed = true;
-        }
-      }
-    });
-    if (changed) notifyOkRescan();
-  }
-
   function applyFilter(cat) {
     if (!galleryGrid) return;
     activeCat = cat || "all";
@@ -2423,10 +2361,18 @@
       if (n && n.textContent !== want) n.textContent = want;
     });
     if (galleryStatus) {
-      const want = `Showing ${visibleCards.length} of ${cards.length} projects`;
-      if (galleryStatus.textContent !== want) galleryStatus.textContent = want;
+      const shownEl = galleryStatus.querySelector("[data-gallery-shown]");
+      const totalEl = galleryStatus.querySelector("[data-gallery-total]");
+      if (shownEl && totalEl) {
+        const s = String(visibleCards.length);
+        const t = String(cards.length);
+        if (shownEl.textContent !== s) shownEl.textContent = s;
+        if (totalEl.textContent !== t) totalEl.textContent = t;
+      } else {
+        const want = `Showing ${visibleCards.length} of ${cards.length} projects`;
+        if (galleryStatus.textContent !== want) galleryStatus.textContent = want;
+      }
     }
-    syncGalleryFiltersForEditMode();
     scheduleGeometryRefresh();
   }
 
@@ -2439,7 +2385,6 @@
         }
       });
     });
-    onOkEditChange(syncGalleryFiltersForEditMode);
     const initCat = new URLSearchParams(window.location.search).get("cat");
     if (initCat && filterBtns.some((b) => b.getAttribute("data-gallery-filter") === initCat)) {
       applyFilter(initCat);
@@ -2476,13 +2421,27 @@
     const lbPrevs = Array.from(lb.querySelectorAll("[data-lb-prev]"));
     const lbNexts = Array.from(lb.querySelectorAll("[data-lb-next]"));
 
+    const lbBar = lb.querySelector(".lightbox__bar");
     let items = [];
     let activeIdx = 0;
     let lbFocusReturn = null;
     let lbTouchX = 0;
 
+    function clearLbBindings() {
+      if (lbBar) {
+        lbBar.removeAttribute("data-edit-collection");
+        lbBar.removeAttribute("data-edit-item");
+      }
+      [lbCat, lbTitle, lbDesc].forEach((node) => {
+        if (!node) return;
+        node.removeAttribute("data-edit");
+        node.removeAttribute("data-edit-field");
+      });
+    }
+
     function collectVisibleTriggers() {
       return Array.from(document.querySelectorAll("[data-lb-src]")).filter((el) => {
+        if (el.closest("[hidden]")) return false;
         const card = el.closest("[data-gallery-card]");
         return !card || !card.classList.contains("is-hidden");
       });
@@ -2492,11 +2451,38 @@
       if (!items.length) return;
       activeIdx = (idx + items.length) % items.length;
       const el = items[activeIdx];
+      const itemEl = el.closest("[data-edit-item]");
+      const listEl = itemEl ? itemEl.closest("[data-edit-list]") : null;
+      const listName = listEl ? listEl.getAttribute("data-edit-list") : "";
+      const itemId = itemEl ? itemEl.getAttribute("data-edit-item") : "";
+
       const src = el.getAttribute("data-lb-src") || "";
-      const title = el.getAttribute("data-lb-title") || "";
-      const cat = el.getAttribute("data-lb-cat") || "";
+      const liveTitleEl = itemEl
+        ? itemEl.querySelector('[data-edit-field="title"]')
+        : el.querySelector(".triptych__title");
+      const liveCatEl = itemEl
+        ? itemEl.querySelector('[data-edit-field="category"]')
+        : el.querySelector(".triptych__cat");
+      const title = (liveTitleEl && liveTitleEl.textContent.trim()) || el.getAttribute("data-lb-title") || "";
+      const cat = (liveCatEl && liveCatEl.textContent.trim()) || el.getAttribute("data-lb-cat") || "";
       const desc = el.getAttribute("data-lb-desc") || "";
       const proj = el.getAttribute("data-lb-project") || cat;
+
+      clearLbBindings();
+      if (listName && itemId && lbBar) {
+        lbBar.setAttribute("data-edit-collection", listName);
+        lbBar.setAttribute("data-edit-item", itemId);
+        if (lbCat) lbCat.setAttribute("data-edit-field", "category");
+        if (lbTitle) lbTitle.setAttribute("data-edit-field", "title");
+        if (lbDesc) lbDesc.setAttribute("data-edit-field", "description");
+      } else {
+        const kCat = el.getAttribute("data-lb-key-cat");
+        const kTitle = el.getAttribute("data-lb-key-title");
+        const kDesc = el.getAttribute("data-lb-key-desc");
+        if (lbCat && kCat) lbCat.setAttribute("data-edit", kCat);
+        if (lbTitle && kTitle) lbTitle.setAttribute("data-edit", kTitle);
+        if (lbDesc && kDesc) lbDesc.setAttribute("data-edit", kDesc);
+      }
 
       if (lbImg) {
         lbImg.src = src;
@@ -2507,6 +2493,7 @@
       if (lbDesc) lbDesc.textContent = desc;
       if (lbCounter) lbCounter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
       if (lbCta) lbCta.href = `contact.html?project=${encodeURIComponent(proj)}`;
+      notifyOkRescan();
     }
 
     function openLb(trigger) {
@@ -2523,13 +2510,15 @@
     function closeLb() {
       if (lb.hidden) return;
       lb.hidden = true;
+      clearLbBindings();
       document.body.classList.remove("is-locked");
       requestEnvSync();
+      notifyOkRescan();
       if (lbFocusReturn && typeof lbFocusReturn.focus === "function") lbFocusReturn.focus();
     }
 
     document.addEventListener("click", (e) => {
-      if (isOkEditMode()) return;
+      if (isInsideOwnerKit(e)) return;
       const trigger = e.target.closest("[data-lb-src]");
       if (trigger) {
         e.preventDefault();
@@ -2566,6 +2555,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (lb.hidden) return;
+      if (isInsideOwnerKit(e) || (e.target && e.target.isContentEditable)) return;
       if (e.key === "Escape") closeLb();
       else if (e.key === "ArrowRight") renderLb(activeIdx + 1);
       else if (e.key === "ArrowLeft") renderLb(activeIdx - 1);
@@ -2605,6 +2595,7 @@
 
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
+        if (isOkEditMode()) return;
         const on = chip.getAttribute("aria-pressed") === "true";
         chip.setAttribute("aria-pressed", on ? "false" : "true");
       });
@@ -2654,6 +2645,7 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (isOkEditMode()) return;
       const data = buildSummary();
       if (!data.name || !data.email || !data.email.includes("@")) {
         if (errorBox) {

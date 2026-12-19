@@ -143,7 +143,7 @@
     <div class="arch-menu__foot">
       <div class="arch-menu__cta-row">
         <a class="btn btn--dark btn--sm arch-menu__primary" href="contact.html" data-edit="buttons.quote">Request a Quote</a>
-        <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call">Call</span> <span data-edit="business.phone">785-829-0504</span></a>
+        <a class="btn btn--outline btn--sm arch-menu__call" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call">Call 785-829-0504</span></a>
       </div>
       <p class="arch-menu__meta" data-edit="business.hours.menu">Catharine &amp; Hays, KS · Mon–Sat 8:00 am – 7:00 pm</p>
     </div>
@@ -258,11 +258,14 @@
 
     <section class="triptych-band" aria-label="Featured recent work">
       <div class="triptych" data-triptych-strip>
-        <div class="triptych__item" tabindex="0" data-aperture
-          data-edit-attr="data-lb-src:home.photo.oak-mantel-closeup, data-lb-title:home.triptych-1.title, data-lb-cat:home.triptych-1.cat"
+        <div class="triptych__item" role="button" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.oak-mantel-closeup, data-lb-title:home.triptych-1.title, data-lb-cat:home.triptych-1.cat, data-lb-desc:home.triptych-1.desc"
+          data-lb-key-title="home.triptych-1.title"
+          data-lb-key-cat="home.triptych-1.cat"
+          data-lb-key-desc="home.triptych-1.desc"
           data-lb-src="assets/showcase/oak-mantel-closeup.webp"
           data-lb-title="Natural Oak Fireplace Surround"
-          data-lb-cat="Fireplace Mantels"
+          data-lb-cat="Mantels"
           data-lb-project="Fireplace Mantels"
           data-lb-desc="Clean-lined natural oak fireplace surround and flanking window built-ins tailored seamlessly to the room.">
           <img src="assets/showcase/oak-mantel-closeup-sm.webp" srcset="assets/showcase/oak-mantel-closeup-sm.webp 720w, assets/showcase/oak-mantel-closeup.webp 1024w" sizes="(max-width: 767px) 84vw, 33vw" width="1024" height="1024" loading="eager" alt="Custom natural oak fireplace mantel surround crafted by KH Woodworks" data-parallax="0.09" data-edit="home.photo.oak-mantel-closeup" />
@@ -272,11 +275,14 @@
           </span>
         </div>
 
-        <div class="triptych__item" tabindex="0" data-aperture
-          data-edit-attr="data-lb-src:home.photo.walnut-bar-pantry, data-lb-title:home.triptych-2.title, data-lb-cat:home.triptych-2.cat"
+        <div class="triptych__item" role="button" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.walnut-bar-pantry, data-lb-title:home.triptych-2.title, data-lb-cat:home.triptych-2.cat, data-lb-desc:home.triptych-2.desc"
+          data-lb-key-title="home.triptych-2.title"
+          data-lb-key-cat="home.triptych-2.cat"
+          data-lb-key-desc="home.triptych-2.desc"
           data-lb-src="assets/showcase/walnut-bar-pantry.webp"
-          data-lb-title="Stained Beverage Bar &amp; Pantry Wall"
-          data-lb-cat="Kitchen Cabinets"
+          data-lb-title="Stained Bar &amp; Pantry Wall"
+          data-lb-cat="Kitchens &amp; Storage"
           data-lb-project="Kitchen Cabinets"
           data-lb-desc="Custom dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry storage crafted to fit the space.">
           <img src="assets/showcase/walnut-bar-pantry-sm.webp" srcset="assets/showcase/walnut-bar-pantry-sm.webp 720w, assets/showcase/walnut-bar-pantry.webp 1152w" sizes="(max-width: 767px) 84vw, 33vw" width="1152" height="864" loading="eager" alt="Custom dark-stained beverage bar and tall pantry cabinetry crafted by KH Woodworks" style="object-position: center 48%;" data-parallax="0.06" data-edit="home.photo.walnut-bar-pantry" />
@@ -286,10 +292,13 @@
           </span>
         </div>
 
-        <div class="triptych__item" tabindex="0" data-aperture
-          data-edit-attr="data-lb-src:home.photo.banquette-table, data-lb-title:home.triptych-3.title, data-lb-cat:home.triptych-3.cat"
+        <div class="triptych__item" role="button" tabindex="0" data-aperture
+          data-edit-attr="data-lb-src:home.photo.banquette-table, data-lb-title:home.triptych-3.title, data-lb-cat:home.triptych-3.cat, data-lb-desc:home.triptych-3.desc"
+          data-lb-key-title="home.triptych-3.title"
+          data-lb-key-cat="home.triptych-3.cat"
+          data-lb-key-desc="home.triptych-3.desc"
           data-lb-src="assets/showcase/banquette-table.webp"
-          data-lb-title="Custom X-Base Table &amp; Built-In Banquette"
+          data-lb-title="Dining Table &amp; Banquette"
           data-lb-cat="Custom Tables"
           data-lb-project="Custom Tables"
           data-lb-desc="Custom solid hardwood X-base dining table paired with a built-in L-shaped corner banquette bench.">
@@ -430,100 +439,105 @@
           </div>
         </div>
 
-        <div class="offerings-grid">
-          <a class="offering-card" href="services.html#kitchens" data-reveal>
+        <div class="offerings-grid" data-edit-list="offerings" data-reveal>
+          <template data-edit-template="offerings">
+          <a class="offering-card" href="services.html" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">01</span>
-              <img src="assets/showcase/farmhouse-kitchen-sm.webp" width="720" height="540" loading="lazy" alt="Warm stained custom farmhouse kitchen cabinetry with floating wood shelves" data-edit="home.photo.farmhouse-kitchen" />
+              <img src="" width="720" height="540" loading="lazy" alt="" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.kitchen-cabinets.title">Kitchen Cabinets</h3>
-              <p class="offering-card__desc" data-edit="home.kitchen-cabinets.text">Fine woods including cherry, hickory, ash, maple, oak, and more — with custom door fronts, stains, and paint colors.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-kitchens">Explore kitchens</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title"></h3>
+              <p class="offering-card__desc" data-edit-field="text"></p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore service</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </div>
+          </a>
+          </template>
+
+          <a class="offering-card" data-edit-item="kitchen-cabinets" href="services.html#kitchens" data-edit-field-href="href">
+            <div class="offering-card__media">
+              <img src="assets/showcase/farmhouse-kitchen-sm.webp" width="720" height="540" loading="lazy" alt="Warm stained custom farmhouse kitchen cabinetry with floating wood shelves" data-edit-field="photo" />
+            </div>
+            <div class="offering-card__body">
+              <h3 class="offering-card__title" data-edit-field="title">Kitchen Cabinets</h3>
+              <p class="offering-card__desc" data-edit-field="text">Fine woods including cherry, hickory, ash, maple, oak, and more — with custom door fronts, stains, and paint colors.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore kitchens</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#millwork" data-reveal>
+          <a class="offering-card" data-edit-item="millwork-trim" href="services.html#millwork" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">02</span>
-              <img src="assets/showcase/millwork-trim-sm.webp" width="720" height="540" loading="lazy" alt="Custom hardwood architectural trim and baseboard millwork" data-edit="home.photo.millwork-trim" />
+              <img src="assets/showcase/millwork-trim-sm.webp" width="720" height="540" loading="lazy" alt="Custom hardwood architectural trim and baseboard millwork" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.millwork-trim.title">Millwork &amp; Trim</h3>
-              <p class="offering-card__desc" data-edit="home.millwork-trim.text">Unlimited profiles and shapes to bring a tailored finishing touch to homes and businesses around Hays, KS.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-millwork">Explore millwork</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Millwork &amp; Trim</h3>
+              <p class="offering-card__desc" data-edit-field="text">Unlimited profiles and shapes to bring a tailored finishing touch to homes and businesses around Hays, KS.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore millwork</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#vanities" data-reveal>
+          <a class="offering-card" data-edit-item="bathroom-vanities" href="services.html#vanities" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">03</span>
-              <img src="assets/showcase/honey-oak-vanity-sm.webp" width="720" height="540" loading="lazy" alt="Custom natural hardwood bathroom vanity with open lower shelf" data-edit="home.photo.honey-oak-vanity" />
+              <img src="assets/showcase/honey-oak-vanity-sm.webp" width="720" height="540" loading="lazy" alt="Custom natural hardwood bathroom vanity with open lower shelf" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.bathroom-vanities.title">Bathroom Vanities</h3>
-              <p class="offering-card__desc" data-edit="home.bathroom-vanities.text">Offered with a wide variety of custom style, storage, and finish options designed specifically for your bathroom.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-vanities">Explore vanities</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Bathroom Vanities</h3>
+              <p class="offering-card__desc" data-edit-field="text">Offered with a wide variety of custom style, storage, and finish options designed specifically for your bathroom.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore vanities</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#built-ins" data-reveal>
+          <a class="offering-card" data-edit-item="built-in-furniture" href="services.html#built-ins" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">04</span>
-              <img src="assets/showcase/pantry-pullout-sm.webp" width="720" height="720" loading="lazy" alt="Custom built-in pantry cabinetry with roll-out wood trays" data-edit="home.photo.pantry-pullout" />
+              <img src="assets/showcase/pantry-pullout-sm.webp" width="720" height="720" loading="lazy" alt="Custom built-in pantry cabinetry with roll-out wood trays" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.built-in-furniture.title">Built-In Furniture</h3>
-              <p class="offering-card__desc" data-edit="home.built-in-furniture.text">Library shelving, hidden pantries, roll-out storage, window seats, and entertainment centers built around your layout.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-built-ins">Explore built-ins</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Built-In Furniture</h3>
+              <p class="offering-card__desc" data-edit-field="text">Library shelving, hidden pantries, roll-out storage, window seats, and entertainment centers built around your layout.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore built-ins</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#laundry" data-reveal>
+          <a class="offering-card" data-edit-item="laundry-mudrooms" href="services.html#laundry" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">05</span>
-              <img src="assets/showcase/laundry-mudroom-sm.webp" width="540" height="720" loading="lazy" alt="Custom laundry room and mudroom cabinetry with sink and shelves" style="object-position: center 45%;" data-edit="home.photo.laundry-mudroom" />
+              <img src="assets/showcase/laundry-mudroom-sm.webp" width="540" height="720" loading="lazy" alt="Custom laundry room and mudroom cabinetry with sink and shelves" style="object-position: center 45%;" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.laundry-mudrooms.title">Laundry &amp; Mudrooms</h3>
-              <p class="offering-card__desc" data-edit="home.laundry-mudrooms.text">In small spaces, organization is key — achieving practical daily functionality and lasting style in your utility space.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-laundry">Explore laundry</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Laundry &amp; Mudrooms</h3>
+              <p class="offering-card__desc" data-edit-field="text">In small spaces, organization is key — achieving practical daily functionality and lasting style in your utility space.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore laundry</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#mantels" data-reveal>
+          <a class="offering-card" data-edit-item="fireplace-mantels" href="services.html#mantels" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">06</span>
-              <img src="assets/showcase/oak-mantel-closeup-sm.webp" width="720" height="720" loading="lazy" alt="Custom natural oak fireplace surround crafted by KH Woodworks" data-edit="home.photo.oak-mantel-closeup-2" />
+              <img src="assets/showcase/oak-mantel-closeup-sm.webp" width="720" height="720" loading="lazy" alt="Custom natural oak fireplace surround crafted by KH Woodworks" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.fireplace-mantels.title-2">Fireplace Mantels</h3>
-              <p class="offering-card__desc" data-edit="home.laundry-mudrooms.text-2">From farmhouse-rustic to sleek and simple — including cutting the necessary indention for rock and stone fireplaces.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-mantels">Explore mantels</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Fireplace Mantels</h3>
+              <p class="offering-card__desc" data-edit-field="text">From farmhouse-rustic to sleek and simple — including cutting the necessary indention for rock and stone fireplaces.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore mantels</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#commercial" data-reveal>
+          <a class="offering-card" data-edit-item="commercial-spaces" href="services.html#commercial" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">07</span>
-              <img src="assets/showcase/commercial-reception-sm.webp" width="720" height="540" loading="lazy" alt="Custom wood commercial reception desk and office cabinetry" data-edit="home.photo.commercial-reception" />
+              <img src="assets/showcase/commercial-reception-sm.webp" width="720" height="540" loading="lazy" alt="Custom wood commercial reception desk and office cabinetry" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.commercial-spaces.title">Commercial Spaces</h3>
-              <p class="offering-card__desc" data-edit="home.commercial-spaces.text">Custom trim, cabinetry, shelving, and reception desks crafted for companies and businesses around the Hays area.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-commercial">Explore commercial</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Commercial Spaces</h3>
+              <p class="offering-card__desc" data-edit-field="text">Custom trim, cabinetry, shelving, and reception desks crafted for companies and businesses around the Hays area.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore commercial</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
 
-          <a class="offering-card" href="services.html#tables" data-reveal>
+          <a class="offering-card" data-edit-item="custom-tables" href="services.html#tables" data-edit-field-href="href">
             <div class="offering-card__media">
-              <span class="offering-card__num tabular-nums">08</span>
-              <img src="assets/showcase/banquette-table-sm.webp" width="720" height="540" loading="lazy" alt="Custom hardwood dining table and built-in banquette bench" data-edit="home.photo.banquette-table-2" />
+              <img src="assets/showcase/banquette-table-sm.webp" width="720" height="540" loading="lazy" alt="Custom hardwood dining table and built-in banquette bench" data-edit-field="photo" />
             </div>
             <div class="offering-card__body">
-              <h3 class="offering-card__title" data-edit="home.custom-tables.title">Custom Tables</h3>
-              <p class="offering-card__desc" data-edit="home.custom-tables.text">Whether a kitchen table for family meals, a live-edge slab, or a conference table — functional and built to endure.</p>
-              <span class="offering-card__link"><span data-edit="cards.explore-tables">Explore tables</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <h3 class="offering-card__title" data-edit-field="title">Custom Tables</h3>
+              <p class="offering-card__desc" data-edit-field="text">Whether a kitchen table for family meals, a live-edge slab, or a conference table — functional and built to endure.</p>
+              <span class="offering-card__link"><span data-edit-field="linkText">Explore tables</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </div>
           </a>
         </div>
@@ -564,21 +578,21 @@
 
             <ul class="story-pillars" data-story-pillars>
               <li class="is-active" data-story-panel="0">
-                <span class="story-pillars__num tabular-nums">01</span>
+                <span class="story-pillars__num tabular-nums" aria-hidden="true">01</span>
                 <div>
                   <h3 data-edit="home.built-right-the.title">Built Right the First Time</h3>
                   <p data-edit="home.built-right-the.text">Time spent on tight joinery, clean finishes, and lasting durability — backed directly by our shop if you ever have a concern.</p>
                 </div>
               </li>
               <li data-story-panel="1">
-                <span class="story-pillars__num tabular-nums">02</span>
+                <span class="story-pillars__num tabular-nums" aria-hidden="true">02</span>
                 <div>
                   <h3 data-edit="home.shaped-around-your.title">Shaped Around Your Space</h3>
                   <p data-edit="home.shaped-around-your.text">Bring your drawings or start from room dimensions — woods, door profiles, hardware, stains, and paint colors tailored to order.</p>
                 </div>
               </li>
               <li data-story-panel="2">
-                <span class="story-pillars__num tabular-nums">03</span>
+                <span class="story-pillars__num tabular-nums" aria-hidden="true">03</span>
                 <div>
                   <h3 data-edit="home.direct-shop-communication.title">Direct Shop Communication</h3>
                   <p data-edit="home.direct-shop-communication.text">You work directly with the people building your project, from first measurement through final installation across midwest Kansas.</p>
@@ -615,7 +629,7 @@
                 <span data-edit="buttons.quote">Request a Quote</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
-              <a class="btn btn--outline" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call-or-text">Call or Text</span> <span data-edit="business.phone">785-829-0504</span></a>
+              <a class="btn btn--outline" href="tel:7858290504" data-edit-href="business.phone"><span data-edit="buttons.call-or-text">Call or Text 785-829-0504</span></a>
             </div>
           </div>
 
@@ -684,7 +698,7 @@
         <div class="footer-col">
           <h3 data-edit="footer.heading.contact">Contact &amp; Hours</h3>
           <ul>
-            <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> (Call or Text)</li>
+            <li><a href="tel:7858290504" data-edit="business.phone" data-edit-href="business.phone">785-829-0504</a> <span data-edit="footer.phone-note">(Call or Text)</span></li>
             <li><a href="mailto:khwoodworksco@gmail.com" data-edit="business.email" data-edit-href="business.email">khwoodworksco@gmail.com</a></li>
             <li data-edit="business.location">Catharine, Kansas</li>
             <li data-edit="business.hours.weekdays">Mon – Saturday: 8:00 am – 7:00 pm</li>
