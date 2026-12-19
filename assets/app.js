@@ -1848,6 +1848,21 @@
         }
         if (spotLeadTrigger) {
           spotLeadTrigger.setAttribute("aria-label", `Inspect ${item.title} full-screen`);
+          if (lead.hidden) {
+            spotLeadTrigger.removeAttribute("data-lb-src");
+          } else {
+            spotLeadTrigger.setAttribute("data-lb-src", lead.src);
+          }
+          spotLeadTrigger.setAttribute("data-lb-title", item.title);
+          spotLeadTrigger.setAttribute("data-lb-cat", item.kicker);
+          spotLeadTrigger.setAttribute("data-lb-desc", item.desc);
+          spotLeadTrigger.setAttribute("data-lb-project", item.title);
+          if (item.titleKey) spotLeadTrigger.setAttribute("data-lb-key-title", item.titleKey);
+          else spotLeadTrigger.removeAttribute("data-lb-key-title");
+          if (item.kickerKey) spotLeadTrigger.setAttribute("data-lb-key-cat", item.kickerKey);
+          else spotLeadTrigger.removeAttribute("data-lb-key-cat");
+          if (item.descKey) spotLeadTrigger.setAttribute("data-lb-key-desc", item.descKey);
+          else spotLeadTrigger.removeAttribute("data-lb-key-desc");
         }
         if (spotKicker) {
           bindEdit(spotKicker, item.kickerKey);
@@ -2011,15 +2026,6 @@
       const initIdx = hashId ? serviceData.findIndex((s) => s.id === hashId) : 0;
       renderServiceView(initIdx >= 0 ? initIdx : 0, { scrollChip: initIdx > 0 });
 
-      if (spotLeadTrigger) {
-        spotLeadTrigger.removeAttribute("data-lb-src");
-        spotLeadTrigger.addEventListener("click", () => {
-          const item = serviceData[activeServiceIdx];
-          const activeGrid = item && spotlightStage ? spotlightStage.querySelector('[data-service-grid="' + item.id + '"]') : null;
-          const firstCardTrigger = activeGrid ? activeGrid.querySelector("[data-lb-src]") : null;
-          if (firstCardTrigger) firstCardTrigger.click();
-        });
-      }
       if (spotGrids && window.MutationObserver) {
         let gridsQueued = false;
         new MutationObserver(() => {
@@ -2442,6 +2448,10 @@
     function collectVisibleTriggers() {
       return Array.from(document.querySelectorAll("[data-lb-src]")).filter((el) => {
         if (el.closest("[hidden]")) return false;
+        if (el.hasAttribute("data-spot-lead-trigger")) {
+          const leadImg = el.querySelector("[data-spot-img]");
+          if (leadImg && leadImg.hasAttribute("hidden")) return false;
+        }
         const card = el.closest("[data-gallery-card]");
         return !card || !card.classList.contains("is-hidden");
       });
@@ -2451,21 +2461,24 @@
       if (!items.length) return;
       activeIdx = (idx + items.length) % items.length;
       const el = items[activeIdx];
+      const isSpotLead = el.hasAttribute("data-spot-lead-trigger");
+      const spotLeadImg = isSpotLead ? el.querySelector("[data-spot-img]") : null;
       const itemEl = el.closest("[data-edit-item]");
       const listEl = itemEl ? itemEl.closest("[data-edit-list]") : null;
       const listName = listEl ? listEl.getAttribute("data-edit-list") : "";
       const itemId = itemEl ? itemEl.getAttribute("data-edit-item") : "";
 
-      const src = el.getAttribute("data-lb-src") || "";
-      const liveTitleEl = itemEl
-        ? itemEl.querySelector('[data-edit-field="title"]')
-        : el.querySelector(".triptych__title");
-      const liveCatEl = itemEl
-        ? itemEl.querySelector('[data-edit-field="category"]')
-        : el.querySelector(".triptych__cat");
+      const src = (spotLeadImg && spotLeadImg.getAttribute("src")) || el.getAttribute("data-lb-src") || "";
+      const liveTitleEl = isSpotLead
+        ? document.querySelector("[data-spot-title]")
+        : (itemEl ? itemEl.querySelector('[data-edit-field="title"]') : el.querySelector(".triptych__title"));
+      const liveCatEl = isSpotLead
+        ? document.querySelector("[data-spot-kicker]")
+        : (itemEl ? itemEl.querySelector('[data-edit-field="category"]') : el.querySelector(".triptych__cat"));
+      const liveDescEl = isSpotLead ? document.querySelector("[data-spot-desc]") : null;
       const title = (liveTitleEl && liveTitleEl.textContent.trim()) || el.getAttribute("data-lb-title") || "";
       const cat = (liveCatEl && liveCatEl.textContent.trim()) || el.getAttribute("data-lb-cat") || "";
-      const desc = el.getAttribute("data-lb-desc") || "";
+      const desc = (liveDescEl && liveDescEl.textContent.replace(/\s+/g, " ").trim()) || el.getAttribute("data-lb-desc") || "";
       const proj = el.getAttribute("data-lb-project") || cat;
 
       clearLbBindings();
@@ -2497,7 +2510,12 @@
     }
 
     function openLb(trigger) {
+      if (trigger && trigger.hasAttribute("data-spot-lead-trigger")) {
+        const leadImg = trigger.querySelector("[data-spot-img]");
+        if (leadImg && leadImg.hasAttribute("hidden")) return;
+      }
       items = collectVisibleTriggers();
+      if (!items.length) return;
       const idx = Math.max(0, items.indexOf(trigger));
       lbFocusReturn = document.activeElement;
       lb.hidden = false;
@@ -2576,6 +2594,27 @@
     const el = document.querySelector('[data-edit="' + key + '"]');
     const txt = el && el.textContent.trim();
     return txt || fallback;
+  }
+
+  /* Keep every Call / Call-or-Text button's displayed phone number synced with business.phone
+     while leaving each button with a single [data-edit] label binding for unified 1-click editing. */
+  function syncLiveBusinessPhone() {
+    const phoneNodes = Array.from(document.querySelectorAll('[data-edit="business.phone"]'));
+    const active = phoneNodes.find((n) => n.isContentEditable && n.textContent.trim());
+    const src = active || phoneNodes.find((n) => n.textContent.trim());
+    const live = (src && src.textContent.trim()) || "785-829-0504";
+    document.querySelectorAll("[data-live-phone]").forEach((el) => {
+      if (el.textContent !== live) el.textContent = live;
+    });
+  }
+  syncLiveBusinessPhone();
+  window.addEventListener("ownerkit:content", syncLiveBusinessPhone);
+  onOkEditChange(syncLiveBusinessPhone);
+  if (window.MutationObserver) {
+    const phoneMo = new MutationObserver(syncLiveBusinessPhone);
+    document.querySelectorAll('[data-edit="business.phone"]').forEach((el) => {
+      phoneMo.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["contenteditable"] });
+    });
   }
 
   function showToast(msg) {
