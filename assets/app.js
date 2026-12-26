@@ -1813,7 +1813,7 @@
       return fig;
     }
 
-    function renderDesktopFolderDetail(item, projIdx, scrollIntoView) {
+    function renderDesktopFolderDetail(item, projIdx, scrollIntoView, focusTarget) {
       if (!spotlightStage || !spotFolderDetail) return;
       const proj = item.projects[projIdx];
       if (!proj) return;
@@ -1831,6 +1831,7 @@
         folderInquire.textContent = "Inquire About Similar";
       }
 
+      let activePillEl = null;
       if (folderSwitcher) {
         folderSwitcher.innerHTML = "";
         const multiProjects = item.projects.map((p, i) => ({ p, i })).filter(({ p }) => p.photos.length > 1);
@@ -1842,7 +1843,8 @@
             pill.className = "folder-switch-pill" + (i === projIdx ? " is-active" : "");
             pill.textContent = p.title;
             pill.setAttribute("aria-pressed", i === projIdx ? "true" : "false");
-            pill.addEventListener("click", () => openProjectFolder(i, { scrollIntoView: false, updateHash: true }));
+            pill.addEventListener("click", () => openProjectFolder(i, { scrollIntoView: false, updateHash: true, focusTarget: "pill" }));
+            if (i === projIdx) activePillEl = pill;
             folderSwitcher.appendChild(pill);
           });
         } else {
@@ -1861,6 +1863,13 @@
 
       if (scrollIntoView && window.innerWidth >= 768) {
         spotFolderDetail.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+      }
+      if (window.innerWidth >= 768) {
+        if (focusTarget === "pill" && activePillEl) {
+          activePillEl.focus({ preventScroll: true });
+        } else if (focusTarget === "back" && folderBackTop) {
+          folderBackTop.focus({ preventScroll: true });
+        }
       }
       scheduleGeometryRefresh();
     }
@@ -2092,13 +2101,19 @@
       const options = opts || {};
       const item = getActiveService();
       if (!item || !item.projects[projIdx]) return;
+      const wasOpen = openFolderIdx !== null;
       openFolderIdx = projIdx;
       activePhotoIdx = 0;
       const proj = item.projects[projIdx];
-      renderDesktopFolderDetail(item, projIdx, Boolean(options.scrollIntoView));
+      renderDesktopFolderDetail(item, projIdx, Boolean(options.scrollIntoView), options.focusTarget || null);
       renderMobileStage(item, Boolean(options.scrollIntoView));
-      if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
-        window.history.replaceState(null, "", `#${item.id}/${proj.id}`);
+      if (options.updateHash && window.history) {
+        const nextHash = `#${item.id}/${proj.id}`;
+        if (!wasOpen && typeof window.history.pushState === "function") {
+          window.history.pushState({ svcId: item.id, folderId: proj.id }, "", nextHash);
+        } else if (typeof window.history.replaceState === "function") {
+          window.history.replaceState({ svcId: item.id, folderId: proj.id }, "", nextHash);
+        }
       }
     }
 
@@ -2106,16 +2121,26 @@
       const options = opts || {};
       const item = getActiveService();
       if (!item) return;
+      const closedProj = openFolderIdx !== null && item.projects[openFolderIdx] ? item.projects[openFolderIdx] : null;
       openFolderIdx = null;
       activePhotoIdx = 0;
       if (spotFoldersView) spotFoldersView.hidden = false;
       if (spotFolderDetail) spotFolderDetail.hidden = true;
       renderMobileStage(item, false);
       if (options.updateHash && window.history && typeof window.history.replaceState === "function") {
-        window.history.replaceState(null, "", `#${item.id}`);
+        window.history.replaceState({ svcId: item.id, folderId: "" }, "", `#${item.id}`);
       }
       if (options.scrollIntoView && window.innerWidth >= 768 && spotFoldersView) {
         spotFoldersView.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+      }
+      if (options.restoreFocus && closedProj) {
+        if (window.innerWidth >= 768 && spotGallery) {
+          const cardBtn = spotGallery.querySelector(`[data-project-folder="${closedProj.id}"]`);
+          if (cardBtn) cardBtn.focus({ preventScroll: true });
+        } else if (window.innerWidth <= 767 && mobileFoldersGrid) {
+          const mobBtn = mobileFoldersGrid.querySelector(`[data-mobile-project-folder="${closedProj.id}"]`);
+          if (mobBtn) mobBtn.focus({ preventScroll: true });
+        }
       }
       scheduleGeometryRefresh();
     }
@@ -2243,7 +2268,7 @@
               cardBtn.appendChild(inner);
 
               cardBtn.addEventListener("click", () => {
-                openProjectFolder(pIdx, { scrollIntoView: true, updateHash: true });
+                openProjectFolder(pIdx, { scrollIntoView: true, updateHash: true, focusTarget: "back" });
               });
               spotGallery.appendChild(cardBtn);
             } else {
@@ -2303,7 +2328,7 @@
         spotLeadTrigger.addEventListener("click", () => {
           const svc = getActiveService();
           if (svc && svc.projects[0] && svc.projects[0].photos.length > 1) {
-            openProjectFolder(0, { scrollIntoView: true, updateHash: true });
+            openProjectFolder(0, { scrollIntoView: true, updateHash: true, focusTarget: "back" });
             return;
           }
           const firstCardTrigger = spotGallery ? spotGallery.querySelector("[data-lb-src]") : null;
@@ -2311,10 +2336,10 @@
         });
       }
       if (folderBackTop) {
-        folderBackTop.addEventListener("click", () => closeProjectFolder({ updateHash: true, scrollIntoView: true }));
+        folderBackTop.addEventListener("click", () => closeProjectFolder({ updateHash: true, scrollIntoView: true, restoreFocus: true }));
       }
       if (folderBackBottom) {
-        folderBackBottom.addEventListener("click", () => closeProjectFolder({ updateHash: true, scrollIntoView: true }));
+        folderBackBottom.addEventListener("click", () => closeProjectFolder({ updateHash: true, scrollIntoView: true, restoreFocus: true }));
       }
       if (spotPrev) {
         spotPrev.addEventListener("click", () => renderServiceView(activeServiceIdx - 1, { scrollChip: true, updateHash: true, scrollTop: true }));
@@ -2325,7 +2350,7 @@
 
       if (flipStage) {
         if (mobileFolderBack) {
-          mobileFolderBack.addEventListener("click", () => closeProjectFolder({ updateHash: true }));
+          mobileFolderBack.addEventListener("click", () => closeProjectFolder({ updateHash: true, restoreFocus: true }));
         }
         if (flipZoomBtn) {
           flipZoomBtn.addEventListener("click", (e) => {
@@ -2346,6 +2371,7 @@
           });
           if (el.getAttribute("role") === "button") {
             el.addEventListener("keydown", (e) => {
+              if (e.target && e.target.closest && e.target.closest("button, a, [data-flip-zoom]")) return;
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 setCardFlipped(!isCardFlipped);
@@ -2544,18 +2570,36 @@
         });
       });
 
-      /* Handle clicks on Services dropdown or footer #anchor links while already on services.html */
-      window.addEventListener("hashchange", () => {
+      /* Sync service + open folder state on Browser Back/Forward and #anchor clicks */
+      function syncFromLocationHash() {
         const parsed = parseServiceHash();
-        const nextIdx = serviceData.findIndex((s) => s.id === parsed.svcId);
-        if (nextIdx >= 0) {
-          renderServiceView(nextIdx, {
-            scrollChip: true,
-            scrollTop: !parsed.folderId,
-            openFolderId: parsed.folderId,
-          });
+        const targetIdx = parsed.svcId
+          ? serviceData.findIndex((s) => s.id === parsed.svcId)
+          : activeServiceIdx;
+        const resolvedIdx = targetIdx >= 0 ? targetIdx : 0;
+        const targetSvc = serviceData[resolvedIdx];
+        const targetFolderIdx = parsed.folderId && targetSvc
+          ? targetSvc.projects.findIndex((p) => p.id === parsed.folderId && p.photos.length > 1)
+          : -1;
+        const desiredFolderIdx = targetFolderIdx >= 0 ? targetFolderIdx : null;
+
+        if (resolvedIdx === activeServiceIdx) {
+          if (desiredFolderIdx === openFolderIdx) return;
+          if (desiredFolderIdx === null) {
+            closeProjectFolder({ updateHash: false, scrollIntoView: false, restoreFocus: true });
+          } else {
+            openProjectFolder(desiredFolderIdx, { scrollIntoView: false, updateHash: false, focusTarget: "back" });
+          }
+          return;
         }
-      });
+        renderServiceView(resolvedIdx, {
+          scrollChip: true,
+          scrollTop: !parsed.folderId,
+          openFolderId: parsed.folderId,
+        });
+      }
+      window.addEventListener("popstate", syncFromLocationHash);
+      window.addEventListener("hashchange", syncFromLocationHash);
     }
   }
 

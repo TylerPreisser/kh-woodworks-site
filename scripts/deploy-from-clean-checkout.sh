@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy origin/main to Cloudflare Pages (project kh-woodworks -> https://kh-woodworks.pages.dev) from this machine.
+# Deploy origin/main to Cloudflare Pages (project kh-woodworks -> https://kh-woodworks.pages.dev and https://kh-woodworks-dev.preissersolutions.com) from this machine.
 # Stages only the public static site files (root 5 pages + assets) so repo metadata (.claude, CLAUDE.md,
 # DECISIONS, plans, scripts, graphify-out) is never served.
 # Usage: _workspace/tools/deploy.sh <repo dir> <sha> [--dry-run]
@@ -18,6 +18,7 @@ done
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 PROJECT="kh-woodworks"
 HOST="https://kh-woodworks.pages.dev"
+DEV_HOST="https://kh-woodworks-dev.preissersolutions.com"
 GH_REPO="TylerPreisser/kh-woodworks-site"
 WRANGLER="wrangler@4.53.0"
 : "${CLOUDFLARE_API_TOKEN:?FATAL: CLOUDFLARE_API_TOKEN is unset; run through _workspace/tools/deploy.sh}"
@@ -107,7 +108,7 @@ echo "ROLLBACK command: $ROLLBACK"
 
 if [ "$DRY" = 1 ]; then
   echo "== DRY RUN: would run: $WRANGLER pages deploy $STAGE --project-name $PROJECT --branch main --commit-hash $BUILD_SHA --commit-message \"deploy $VERSION_TAG\" --commit-dirty=false"
-  echo "== DRY RUN: would then verify $HOST/ (index sha256 $INDEX_SHA), /services (sha256 $SERVICES_SHA), /gallery, /about, /contact, and 404 on /CLAUDE.md and /plans/"
+  echo "== DRY RUN: would then verify $HOST and $DEV_HOST (/ index sha256 $INDEX_SHA, /services sha256 $SERVICES_SHA, /gallery, /about, /contact, key assets, and 404 on /CLAUDE.md, /plans/, /DECISIONS/, /assets/nonexistent-404-check.js)"
   echo "DRY-RUN COMPLETE for $BUILD_SHA: $REFUSALS gate(s) would refuse; nothing was deployed. Rollback: $ROLLBACK"
   exit 0
 fi
@@ -116,42 +117,57 @@ fi
 # ---- ROLLOUT (a separate command from staging above) -------------------------------------------------------------------
 wr pages deploy "$STAGE" --project-name "$PROJECT" --branch main --commit-hash "$BUILD_SHA" --commit-message "deploy $VERSION_TAG" --commit-dirty=false
 
-# ---- prove the LIVE host serves this build -----------------------------------------------------------------------------
+# ---- prove BOTH LIVE hosts serve this exact build ----------------------------------------------------------------------
 fail() { echo "FAILED: $1" >&2; echo "ROLLBACK: $ROLLBACK" >&2; exit 1; }
-ok=0
-for i in $(seq 1 12); do
-  code="$(curl -sS -o "$SCRATCH/live-index.html" -w '%{http_code}' -H 'cache-control: no-cache' "$HOST/?v=$TS-$i" || echo 000)"
-  got_index="$(sha256sum "$SCRATCH/live-index.html" | cut -d' ' -f1)"
-  svc_code="$(curl -sS -o "$SCRATCH/live-services.html" -w '%{http_code}' -H 'cache-control: no-cache' "$HOST/services?v=$TS-$i" || echo 000)"
-  got_svc="$(sha256sum "$SCRATCH/live-services.html" | cut -d' ' -f1)"
-  echo "attempt $i: / -> HTTP $code (match=$([ "$got_index" = "$INDEX_SHA" ] && echo yes || echo no)), /services -> HTTP $svc_code (match=$([ "$got_svc" = "$SERVICES_SHA" ] && echo yes || echo no))"
-  if [ "$code" = "200" ] && [ "$got_index" = "$INDEX_SHA" ] && [ "$svc_code" = "200" ] && [ "$got_svc" = "$SERVICES_SHA" ]; then
-    ok=1
-    break
-  fi
-  sleep 5
-done
-[ "$ok" = 1 ] || fail "$HOST did not serve exact index.html ($INDEX_SHA) and services.html ($SERVICES_SHA)"
 
-for route in \
-  / /services /gallery /about /contact \
-  /assets/styles.css /assets/app.js /assets/nav-wood-grain.webp \
-  /assets/hero-loop-720.mp4 /assets/hero-loop-mobile-1080.mp4 \
-  /assets/hero-poster.webp /assets/hero-poster-mobile.webp \
-  /assets/kh-logo-dark.webp /assets/kh-logo-light.webp \
-  /assets/favicon.svg /assets/favicon-32.png /assets/apple-touch-icon.png /assets/social-share.png \
-  /assets/showcase/millwork-trim.webp /assets/showcase/green-island-kitchen.webp \
-  /assets/showcase/oak-mantel-closeup.webp /assets/showcase/banquette-table.webp \
-  /robots.txt /sitemap.xml; do
-  rcode="$(curl -sS -o /dev/null -w '%{http_code}' -H 'cache-control: no-cache' "$HOST$route" || echo 000)"
-  [ "$rcode" = "200" ] || fail "$HOST$route returned HTTP $rcode (expected 200)"
-done
+verify_live_host() {
+  local target="$1"
+  local ok=0
+  for i in $(seq 1 12); do
+    code="$(curl -sS -o "$SCRATCH/live-index.html" -w '%{http_code}' -H 'cache-control: no-cache' "$target/?v=$TS-$i" || echo 000)"
+    got_index="$(sha256sum "$SCRATCH/live-index.html" | cut -d' ' -f1)"
+    svc_code="$(curl -sS -o "$SCRATCH/live-services.html" -w '%{http_code}' -H 'cache-control: no-cache' "$target/services?v=$TS-$i" || echo 000)"
+    got_svc="$(sha256sum "$SCRATCH/live-services.html" | cut -d' ' -f1)"
+    echo "[$target] attempt $i: / -> HTTP $code (match=$([ "$got_index" = "$INDEX_SHA" ] && echo yes || echo no)), /services -> HTTP $svc_code (match=$([ "$got_svc" = "$SERVICES_SHA" ] && echo yes || echo no))"
+    if [ "$code" = "200" ] && [ "$got_index" = "$INDEX_SHA" ] && [ "$svc_code" = "200" ] && [ "$got_svc" = "$SERVICES_SHA" ]; then
+      ok=1
+      break
+    fi
+    sleep 5
+  done
+  [ "$ok" = 1 ] || fail "$target did not serve exact index.html ($INDEX_SHA) and services.html ($SERVICES_SHA)"
 
-for leak in /CLAUDE.md /plans/UNIFIED-FLAGSHIP-PLAN.md /DECISIONS/0002-unified-flagship-brand-and-honesty-standard.md; do
-  leak_code="$(curl -sS -o /dev/null -w '%{http_code}' "$HOST$leak" || echo 000)"
-  [ "$leak_code" = "404" ] || fail "$HOST$leak returned HTTP $leak_code (expected 404 — repo metadata must not be published)"
-done
+  for route in \
+    / /services /gallery /about /contact \
+    /assets/styles.css /assets/app.js /assets/nav-wood-grain.webp \
+    /assets/hero-loop-720.mp4 /assets/hero-loop-mobile-1080.mp4 \
+    /assets/hero-poster.webp /assets/hero-poster-mobile.webp \
+    /assets/kh-logo-dark.webp /assets/kh-logo-light.webp \
+    /assets/favicon.svg /assets/favicon-32.png /assets/apple-touch-icon.png /assets/social-share.png \
+    /assets/showcase/craftsman-slab.webp /assets/showcase/millwork-trim.webp \
+    /assets/showcase/oak-mantel-closeup.webp /assets/showcase/banquette-table.webp \
+    /assets/showcase/projects/warm-white-oak-kitchen/range-corner-wall.webp \
+    /assets/showcase/projects/warm-farmhouse-kitchen/corner-floating-shelves.webp \
+    /assets/showcase/projects/butcher-block-laundry/laundry-wide-counter.webp \
+    /robots.txt /sitemap.xml; do
+    rcode="$(curl -sS -o /dev/null -w '%{http_code}' -H 'cache-control: no-cache' "$target$route" || echo 000)"
+    [ "$rcode" = "200" ] || fail "$target$route returned HTTP $rcode (expected 200)"
+  done
 
-echo "LIVE OK: $HOST serves exact build $BUILD_SHA (all 5 routes + assets 200, metadata 404)"
-echo "DEPLOYED $BUILD_SHA ($VERSION_TAG) to $HOST; previous deployment $PREV_ID"
+  for leak in \
+    /CLAUDE.md \
+    /plans/UNIFIED-FLAGSHIP-PLAN.md \
+    /DECISIONS/0002-unified-flagship-brand-and-honesty-standard.md \
+    /assets/nonexistent-404-check.js; do
+    leak_code="$(curl -sS -o /dev/null -w '%{http_code}' -H 'cache-control: no-cache' "$target$leak" || echo 000)"
+    [ "$leak_code" = "404" ] || fail "$target$leak returned HTTP $leak_code (expected 404 — repo metadata/missing assets must return 404)"
+  done
+
+  echo "LIVE OK: $target serves exact build $BUILD_SHA (all 5 routes + assets 200, metadata/missing assets 404)"
+}
+
+verify_live_host "$HOST"
+verify_live_host "$DEV_HOST"
+
+echo "DEPLOYED $BUILD_SHA ($VERSION_TAG) to $HOST and $DEV_HOST; previous deployment $PREV_ID"
 echo "ROLLBACK: $ROLLBACK"
