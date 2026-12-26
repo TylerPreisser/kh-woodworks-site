@@ -1359,6 +1359,7 @@
     const flipNext = flipStage ? flipStage.querySelector("[data-flip-next]") : null;
     const mobileFoldersWrap = flipStage ? flipStage.querySelector("[data-mobile-folders-wrap]") : null;
     const mobileFoldersTitle = flipStage ? flipStage.querySelector("[data-mobile-folders-title]") : null;
+    const mobileFoldersHint = flipStage ? flipStage.querySelector("[data-mobile-folders-hint]") : null;
     const mobileFoldersGrid = flipStage ? flipStage.querySelector("[data-mobile-folders-grid]") : null;
     const mobileFolderGallery = flipStage ? flipStage.querySelector("[data-mobile-folder-gallery]") : null;
     const mobileFolderGalleryTitle = flipStage ? flipStage.querySelector("[data-mobile-folder-gallery-title]") : null;
@@ -2007,12 +2008,17 @@
                 ? `${item.labelPlural}`
                 : `Featured ${item.title}`;
             }
+            if (mobileFoldersHint) {
+              mobileFoldersHint.textContent = item.hasFolders
+                ? "Tap a folder for all photos"
+                : "Tap any photo to zoom";
+            }
             mobileFoldersGrid.innerHTML = "";
             item.projects.forEach((proj, pIdx) => {
               const isFolder = proj.photos.length > 1;
               const btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "mobile-folder-card";
+              btn.className = isFolder ? "mobile-folder-card is-folder" : "mobile-folder-card";
               btn.setAttribute("data-mobile-project-folder", proj.id);
 
               if (!isFolder) {
@@ -2644,7 +2650,13 @@
       }
       if (lbCat) lbCat.textContent = cat;
       if (lbTitle) lbTitle.textContent = title;
-      if (lbDesc) lbDesc.textContent = desc;
+      if (lbDesc) {
+        const normTitle = title.trim().toLowerCase();
+        const normDesc = desc.trim().toLowerCase();
+        const hideDesc = !normDesc || normDesc === normTitle;
+        lbDesc.textContent = hideDesc ? "" : desc;
+        lbDesc.hidden = hideDesc;
+      }
       if (lbCounter) {
         lbCounter.textContent = folderTitle
           ? `Photo ${activeIdx + 1} of ${items.length} · ${folderTitle}`

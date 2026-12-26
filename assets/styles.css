@@ -1127,7 +1127,7 @@ body.is-on-dark .arch-menu__call {
   background: var(--charcoal);
 }
 
-/* KHW-03: Matching subtle brightness lift on both fallback poster and desktop video for zero-snap transition */
+/* KHW-03: Matching brightness lift on both fallback poster and desktop video for zero-snap transition */
 .hero__fallback {
   position: absolute;
   inset: 0;
@@ -1136,7 +1136,7 @@ body.is-on-dark .arch-menu__call {
   object-fit: cover;
   object-position: center center;
   z-index: 1;
-  filter: brightness(1.16) contrast(1.04);
+  filter: brightness(1.22) contrast(1.04);
 }
 
 .hero__video {
@@ -1148,7 +1148,7 @@ body.is-on-dark .arch-menu__call {
   object-position: center center;
   z-index: 2;
   opacity: 0;
-  filter: brightness(1.16) contrast(1.04);
+  filter: brightness(1.22) contrast(1.04);
   transition: opacity 0.7s var(--ease-arch);
   pointer-events: none;
 }
@@ -1163,7 +1163,7 @@ body.is-on-dark .arch-menu__call {
   display: none;
 }
 
-/* KHW-03: Clear upper/middle showcase window (0%..60% completely unobscured) + localized bottom edge contrast hold */
+/* KHW-03: Clear upper/middle showcase window (0%..60% strictly 0 scrim alpha) + localized bottom edge contrast hold */
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -1174,20 +1174,20 @@ body.is-on-dark .arch-menu__call {
       to bottom,
       rgba(18, 16, 13, 0) 0%,
       rgba(18, 16, 13, 0) 60%,
-      rgba(16, 14, 11, 0.28) 73%,
-      rgba(14, 12, 10, 0.62) 88%,
-      rgba(14, 12, 10, 0.76) 100%
+      rgba(16, 14, 11, 0.26) 68%,
+      rgba(14, 12, 10, 0.56) 82%,
+      rgba(14, 12, 10, 0.78) 100%
     ),
     radial-gradient(
-      ellipse 54% 38% at 20% 85%,
-      rgba(14, 12, 10, 0.46) 0%,
-      rgba(14, 12, 10, 0.18) 52%,
+      ellipse 54% 26% at 22% 86%,
+      rgba(14, 12, 10, 0.52) 0%,
+      rgba(14, 12, 10, 0.24) 56%,
       rgba(14, 12, 10, 0) 100%
     ),
     radial-gradient(
-      ellipse 40% 28% at 84% 90%,
-      rgba(14, 12, 10, 0.36) 0%,
-      rgba(14, 12, 10, 0.12) 56%,
+      ellipse 40% 26% at 84% 88%,
+      rgba(14, 12, 10, 0.4) 0%,
+      rgba(14, 12, 10, 0.14) 56%,
       rgba(14, 12, 10, 0) 100%
     );
 }
@@ -1240,16 +1240,16 @@ body.is-on-dark .arch-menu__call {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #E6D4C4;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+  color: #F5ECE2;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.78);
   margin-bottom: clamp(10px, 1.6vh, 16px);
 }
 .hero__kicker::before {
   content: "";
   width: 24px;
   height: 1px;
-  background: #E6D4C4;
-  opacity: 0.82;
+  background: #F5ECE2;
+  opacity: 0.86;
 }
 
 .hero__title {
@@ -2340,7 +2340,36 @@ html.js-ready .services-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .service-spotlight__grid.is-single {
-  grid-template-columns: minmax(0, 560px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.service-spotlight__grid.is-single .project-folder-card__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+}
+.service-spotlight__grid.is-single .project-folder-card__media {
+  aspect-ratio: 16 / 10;
+  height: 100%;
+  min-height: 300px;
+  max-height: 380px;
+}
+.service-spotlight__grid.is-single .project-folder-card__body {
+  padding: clamp(24px, 3vw, 36px);
+  justify-content: center;
+  gap: 10px;
+}
+.service-spotlight__grid.is-single .project-folder-card__title {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+.service-spotlight__grid.is-single .project-folder-card__sub {
+  font-size: 0.94rem;
+  -webkit-line-clamp: 4;
+}
+.service-spotlight__grid.is-single .project-folder-card__cta {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
 }
 
 .service-spotlight__card {
@@ -4300,22 +4329,24 @@ body.is-on-dark .mobile-dock__quote {
     flex-direction: column;
     width: 100%;
     padding: 0;
-    padding-top: 8px;
     border: 0;
     background: transparent;
     text-align: left;
     color: inherit;
     touch-action: manipulation;
   }
-  .mobile-folder-card::before,
-  .mobile-folder-card::after {
+  .mobile-folder-card.is-folder {
+    padding-top: 8px;
+  }
+  .mobile-folder-card.is-folder::before,
+  .mobile-folder-card.is-folder::after {
     content: "";
     position: absolute;
     height: 12px;
     border-radius: 9px 9px 0 0;
     pointer-events: none;
   }
-  .mobile-folder-card::before {
+  .mobile-folder-card.is-folder::before {
     top: 0;
     left: 16px;
     right: 16px;
@@ -4323,7 +4354,7 @@ body.is-on-dark .mobile-dock__quote {
     border: 1px solid rgba(92, 68, 51, 0.16);
     z-index: 0;
   }
-  .mobile-folder-card::after {
+  .mobile-folder-card.is-folder::after {
     top: 4px;
     left: 9px;
     right: 9px;
@@ -4416,12 +4447,17 @@ body.is-on-dark .mobile-dock__quote {
     aspect-ratio: 4 / 3;
   }
   .mobile-folder-photo__cap {
-    padding: 8px 9px 9px;
+    margin: 8px 9px 9px;
+    padding: 0;
     font-family: var(--font-display);
     font-size: 0.76rem;
     font-weight: 600;
-    line-height: 1.22;
+    line-height: 1.24;
     color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .service-flip.is-flipped .service-flip__inner {
     transform: rotateY(180deg);
