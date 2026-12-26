@@ -105,11 +105,11 @@
   <div class="arch-menu-backdrop" data-menu-backdrop aria-hidden="true"></div>
   <div class="arch-menu" id="archMenu" data-arch-menu aria-hidden="true" inert role="navigation" aria-label="Site navigation">
     <ul class="arch-menu__links">
-      <li><a class="arch-menu__link" href="index.html"><span>Home</span><span class="arch-menu__num tabular-nums">01</span></a></li>
-      <li><a class="arch-menu__link" href="services.html" aria-current="page"><span>Services</span><span class="arch-menu__num tabular-nums">02</span></a></li>
-      <li><a class="arch-menu__link" href="gallery.html"><span>Gallery</span><span class="arch-menu__num tabular-nums">03</span></a></li>
-      <li><a class="arch-menu__link" href="about.html"><span>Our Story</span><span class="arch-menu__num tabular-nums">04</span></a></li>
-      <li><a class="arch-menu__link" href="contact.html"><span>Contact</span><span class="arch-menu__num tabular-nums">05</span></a></li>
+      <li><a class="arch-menu__link" href="index.html"><span>Home</span></a></li>
+      <li><a class="arch-menu__link" href="services.html" aria-current="page"><span>Services</span></a></li>
+      <li><a class="arch-menu__link" href="gallery.html"><span>Gallery</span></a></li>
+      <li><a class="arch-menu__link" href="about.html"><span>Our Story</span></a></li>
+      <li><a class="arch-menu__link" href="contact.html"><span>Contact</span></a></li>
     </ul>
     <div class="arch-menu__foot">
       <div class="arch-menu__cta-row">
@@ -130,11 +130,11 @@
           </div>
           <div class="page-hero__aside">
             <p class="page-hero__lead">
-              Select a category below to review wood &amp; finish options alongside our completed projects in that category — or view every build together in our full portfolio.
+              Select a category below to review wood &amp; finish options alongside dedicated project folders for our completed builds — or explore our full portfolio.
             </p>
             <div class="page-hero__actions">
               <a class="btn btn--dark btn--sm" href="contact.html">Request a Quote</a>
-              <a class="btn btn--outline btn--sm" href="gallery.html">Full 24-Build Portfolio</a>
+              <a class="btn btn--outline btn--sm" href="gallery.html">Browse Full Gallery</a>
             </div>
           </div>
         </div>
@@ -144,43 +144,69 @@
     <div class="rail-wrap">
       <div class="wrap">
         <nav class="rail" aria-label="Select a service">
-          <a class="rail-chip is-active" href="#kitchens" data-service-chip aria-current="location">01 Kitchens</a>
-          <a class="rail-chip" href="#millwork" data-service-chip>02 Millwork &amp; Trim</a>
-          <a class="rail-chip" href="#vanities" data-service-chip>03 Vanities</a>
-          <a class="rail-chip" href="#built-ins" data-service-chip>04 Built-Ins</a>
-          <a class="rail-chip" href="#laundry" data-service-chip>05 Laundry &amp; Mudrooms</a>
-          <a class="rail-chip" href="#mantels" data-service-chip>06 Mantels</a>
-          <a class="rail-chip" href="#commercial" data-service-chip>07 Commercial</a>
-          <a class="rail-chip" href="#tables" data-service-chip>08 Custom Tables</a>
+          <a class="rail-chip is-active" href="#kitchens" data-service-chip aria-current="location">Kitchens</a>
+          <a class="rail-chip" href="#millwork" data-service-chip>Millwork &amp; Trim</a>
+          <a class="rail-chip" href="#vanities" data-service-chip>Vanities</a>
+          <a class="rail-chip" href="#built-ins" data-service-chip>Built-Ins</a>
+          <a class="rail-chip" href="#laundry" data-service-chip>Laundry &amp; Mudrooms</a>
+          <a class="rail-chip" href="#mantels" data-service-chip>Mantels</a>
+          <a class="rail-chip" href="#commercial" data-service-chip>Commercial</a>
+          <a class="rail-chip" href="#tables" data-service-chip>Custom Tables</a>
         </nav>
       </div>
     </div>
 
-    <!-- DESKTOP FOCUSED SERVICE SHOWCASE (Displays selected service + ALL real builds for that category) -->
+    <!-- DESKTOP FOCUSED SERVICE SHOWCASE (Displays selected service + Individual Multi-Photo Project Folders) -->
     <section class="service-spotlight" data-service-spotlight data-ambient="gallery-light" aria-label="Selected service showcase">
       <div class="wrap">
         <div class="service-spotlight__hero">
-          <button class="service-spotlight__media" type="button" data-spot-lead-trigger data-lb-src="assets/showcase/green-island-kitchen.webp" data-lb-title="Custom Painted Island Kitchen" data-lb-cat="Kitchen Cabinets" data-lb-project="Kitchen Cabinets" data-lb-desc="Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home." aria-label="Inspect full-screen photo">
-            <img data-spot-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
+          <button class="service-spotlight__media" type="button" data-spot-lead-trigger aria-label="Open featured project folder">
+            <img data-spot-img src="assets/showcase/warm-oak-kitchen.webp" alt="Warm white-oak custom kitchen cabinetry crafted by KH Woodworks" />
+            <span class="service-spotlight__lead-pill" data-spot-lead-pill hidden></span>
             <span class="gallery-card__zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
           </button>
           <div class="service-spotlight__body">
-            <span class="kicker" data-spot-kicker>01 / 08 · Kitchens</span>
+            <span class="kicker" data-spot-kicker>Kitchens</span>
             <h2 class="service-spotlight__title" data-spot-title>Kitchen Cabinets</h2>
             <p class="service-spotlight__desc" data-spot-desc></p>
             <ul class="service-feature__tags" data-spot-tags></ul>
             <div class="service-feature__foot">
               <a class="btn btn--dark btn--sm" data-spot-inquire href="contact.html?project=Kitchen%20Cabinets">Inquire About Kitchens</a>
-              <a class="btn btn--outline btn--sm" href="gallery.html">View All 24 Builds</a>
+              <a class="btn btn--outline btn--sm" href="gallery.html">View Full Gallery</a>
             </div>
           </div>
         </div>
 
-        <div class="service-spotlight__gallery-head">
-          <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading>Completed Kitchen Cabinets Builds</h3>
-          <span class="service-spotlight__gallery-note">Select any photo to inspect full-screen</span>
+        <div class="service-folders-overview" data-spot-folders-view>
+          <div class="service-spotlight__gallery-head">
+            <h3 class="service-spotlight__gallery-title" data-spot-gallery-heading>Kitchen Project Folders</h3>
+            <span class="service-spotlight__gallery-note" data-spot-gallery-note>Select any project folder to view all photos</span>
+          </div>
+          <div class="service-spotlight__grid" data-spot-gallery></div>
         </div>
-        <div class="service-spotlight__grid" data-spot-gallery></div>
+
+        <div class="project-folder-view" data-spot-folder-detail hidden aria-live="polite">
+          <div class="project-folder-view__bar">
+            <button class="btn btn--outline btn--sm project-folder-view__back" type="button" data-folder-back>← All Kitchen Projects</button>
+            <div class="project-folder-view__switcher" data-folder-switcher role="navigation" aria-label="Switch project folder"></div>
+          </div>
+          <div class="project-folder-view__header">
+            <div class="project-folder-view__title-block">
+              <div class="project-folder-view__eyebrow-row">
+                <span class="project-folder-view__badge" data-folder-count></span>
+                <span class="project-folder-view__service-label" data-folder-service-label></span>
+              </div>
+              <h3 class="project-folder-view__title" data-folder-title></h3>
+              <p class="project-folder-view__sub" data-folder-sub></p>
+            </div>
+            <a class="btn btn--dark btn--sm project-folder-view__inquire" data-folder-inquire href="contact.html">Inquire About Similar</a>
+          </div>
+          <div class="project-folder-view__grid" data-folder-photos></div>
+          <div class="project-folder-view__foot">
+            <button class="btn btn--outline btn--sm" type="button" data-folder-back-bottom>← Back to All Projects</button>
+            <span class="project-folder-view__hint">Select any photograph to inspect full-screen</span>
+          </div>
+        </div>
 
         <div class="service-spotlight__pager">
           <button class="btn btn--outline btn--sm" type="button" data-spot-prev>← Previous Service</button>
@@ -189,15 +215,23 @@
       </div>
     </section>
 
-    <!-- MOBILE INTERACTIVE MULTI-PHOTO 3D TAP-TO-FLIP SERVICE STAGE -->
+    <!-- MOBILE INTERACTIVE PROJECT FOLDERS & 120FPS 3D SERVICE STAGE -->
     <section class="service-flip-stage" data-service-flip-stage data-ambient="gallery-light" aria-label="Interactive service showcase">
       <div class="wrap">
+        <div class="mobile-folder-bar" data-mobile-folder-bar hidden>
+          <button class="mobile-folder-bar__back" type="button" data-mobile-folder-back>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            <span data-mobile-folder-back-label>All Kitchen Projects</span>
+          </button>
+          <span class="mobile-folder-bar__count tabular-nums" data-mobile-folder-count></span>
+        </div>
+
         <div class="service-flip" data-service-flip>
           <div class="service-flip__inner">
             <div class="service-flip__face service-flip__front" role="button" tabindex="0" data-flip-toggle aria-label="Tap to view service details">
               <div class="service-flip__media-stage" data-flip-media-stage aria-hidden="true">
                 <div class="service-flip__slide is-active" data-flip-slide="0">
-                  <img class="service-flip__img" data-flip-img src="assets/showcase/green-island-kitchen.webp" alt="Custom white kitchen cabinetry paired with a painted center island" />
+                  <img class="service-flip__img" data-flip-img src="assets/showcase/warm-oak-kitchen.webp" alt="Warm white-oak custom kitchen cabinetry crafted by KH Woodworks" />
                 </div>
                 <div class="service-flip__slide" data-flip-slide="1">
                   <img class="service-flip__img" data-flip-img-next src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
@@ -205,22 +239,27 @@
               </div>
               <div class="service-flip__scrim" aria-hidden="true"></div>
               <div class="service-flip__front-top">
-                <span class="service-flip__badge tabular-nums" data-flip-num>Photo 1 / 8</span>
-                <span class="service-flip__hint-pill">
-                  <span>Tap for details</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-                </span>
+                <span class="service-flip__badge tabular-nums" data-flip-num></span>
+                <div class="service-flip__top-right">
+                  <button class="service-flip__zoom-btn" type="button" data-flip-zoom hidden aria-label="Inspect photo full-screen">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                  </button>
+                  <span class="service-flip__hint-pill">
+                    <span>Tap for details</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+                  </span>
+                </div>
               </div>
               <div class="service-flip__front-body">
-                <span class="service-flip__kicker" data-flip-kicker>01 / 08 · Kitchens</span>
+                <span class="service-flip__kicker" data-flip-kicker>Kitchens</span>
                 <h2 class="service-flip__title" data-flip-title>Kitchen Cabinets</h2>
-                <span class="service-flip__photo-cap" data-flip-photo-title>Custom Painted Island Kitchen</span>
+                <span class="service-flip__photo-cap" data-flip-photo-title>Warm White-Oak Kitchen</span>
               </div>
             </div>
 
             <div class="service-flip__face service-flip__back" aria-hidden="true" inert>
               <div class="service-flip__back-top">
-                <span class="kicker" data-flip-back-kicker>01 / 08 · Kitchens</span>
+                <span class="kicker" data-flip-back-kicker>Kitchens</span>
                 <button class="service-flip__unflip" type="button" data-flip-toggle aria-label="Flip back to photo">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
                   <span>Photo</span>
@@ -231,22 +270,38 @@
               <ul class="service-feature__tags service-flip__tags" data-flip-tags></ul>
               <div class="service-flip__actions">
                 <a class="btn btn--dark btn--sm" data-flip-inquire href="contact.html?project=Kitchen%20Cabinets">Request Quote</a>
-                <a class="btn btn--outline btn--sm" data-flip-photos href="gallery.html?cat=kitchens">See Photos</a>
+                <a class="btn btn--outline btn--sm" data-flip-photos href="gallery.html?cat=kitchens">See Gallery</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="service-flip__thumbs" data-flip-thumbs role="group" aria-label="Completed project photos for this service"></div>
+        <div class="service-flip__thumbs" data-flip-thumbs role="group" aria-label="Photos in this project folder" hidden></div>
 
-        <div class="service-flip__controls">
-          <button class="service-flip__nav" type="button" data-flip-prev aria-label="Previous service">
+        <div class="service-flip__controls" data-flip-controls>
+          <button class="service-flip__nav" type="button" data-flip-prev aria-label="Previous">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           </button>
-          <span class="service-flip__meta tabular-nums" data-flip-counter>01 / 08 · Swipe photos or tap card</span>
-          <button class="service-flip__nav" type="button" data-flip-next aria-label="Next service">
+          <span class="service-flip__meta" data-flip-counter>Tap a folder below or tap card for details</span>
+          <button class="service-flip__nav" type="button" data-flip-next aria-label="Next">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
           </button>
+        </div>
+
+        <div class="mobile-folders" data-mobile-folders-wrap hidden>
+          <div class="mobile-folders__head">
+            <h3 class="mobile-folders__title" data-mobile-folders-title>Kitchen Project Folders</h3>
+            <span class="mobile-folders__hint">Tap a folder for all photos</span>
+          </div>
+          <div class="mobile-folders__grid" data-mobile-folders-grid></div>
+        </div>
+
+        <div class="mobile-folder-gallery" data-mobile-folder-gallery hidden>
+          <div class="mobile-folder-gallery__head">
+            <h3 class="mobile-folder-gallery__title" data-mobile-folder-gallery-title>All Project Photos</h3>
+            <span class="mobile-folder-gallery__hint">Tap any photo to zoom</span>
+          </div>
+          <div class="mobile-folder-gallery__grid" data-mobile-folder-photos></div>
         </div>
       </div>
     </section>
@@ -254,10 +309,10 @@
     <section class="wrap services-list" data-ambient="gallery-light" aria-label="Detailed KH Woodworks services">
       <article class="service-feature" id="kitchens">
         <div class="service-feature__media">
-          <img src="assets/showcase/green-island-kitchen.webp" srcset="assets/showcase/green-island-kitchen-sm.webp 540w, assets/showcase/green-island-kitchen.webp 864w" sizes="(max-width: 1023px) 100vw, 52vw" width="864" height="1152" fetchpriority="high" alt="Custom white kitchen cabinetry paired with a painted center island" style="object-position: center 62%;" />
+          <img src="assets/showcase/warm-oak-kitchen.webp" srcset="assets/showcase/warm-oak-kitchen-sm.webp 720w, assets/showcase/warm-oak-kitchen.webp 1344w" sizes="(max-width: 1023px) 100vw, 52vw" width="1344" height="756" fetchpriority="high" alt="Warm white-oak custom kitchen cabinetry crafted by KH Woodworks" style="object-position: center center;" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">01 / 08 · Kitchens</span>
+          <span class="kicker">Kitchens</span>
           <h2 class="service-feature__title">Kitchen Cabinets</h2>
           <p class="service-feature__desc">
             We create custom cabinets utilizing a variety of fine woods including cherry, hickory, ash, maple, oak, and more. We also offer a variety of door fronts, customized stains, and paint colors to help you achieve your perfect look. Contact us to discover your options for your space.
@@ -279,7 +334,7 @@
           <img src="assets/showcase/millwork-trim.webp" srcset="assets/showcase/millwork-trim-sm.webp 720w, assets/showcase/millwork-trim.webp 1152w" sizes="(max-width: 1023px) 100vw, 52vw" width="1152" height="864" loading="lazy" alt="Custom stained mitered baseboard and architectural wood millwork" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">02 / 08 · Architectural Trim</span>
+          <span class="kicker">Architectural Trim</span>
           <h2 class="service-feature__title">Millwork &amp; Trim</h2>
           <p class="service-feature__desc">
             Customized trim might be exactly what you need to bring a finishing touch to your space. We offer unlimited profiles and shapes to cater to a wide variety of residential and commercial styles across Hays and Ellis County.
@@ -301,7 +356,7 @@
           <img src="assets/showcase/honey-oak-vanity.webp" srcset="assets/showcase/honey-oak-vanity-sm.webp 720w, assets/showcase/honey-oak-vanity.webp 1152w" sizes="(max-width: 1023px) 100vw, 52vw" width="1152" height="864" loading="lazy" alt="Custom natural hardwood bathroom vanity with drawers and slatted lower shelf" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">03 / 08 · Bathrooms</span>
+          <span class="kicker">Bathrooms</span>
           <h2 class="service-feature__title">Bathroom Vanities</h2>
           <p class="service-feature__desc">
             Bathroom vanities are offered with a variety of different style options — single or double basins, open lower shelving, custom drawer banks, and tailored finishes sized directly for your bathroom layout.
@@ -323,7 +378,7 @@
           <img src="assets/showcase/window-builtins.webp" srcset="assets/showcase/window-builtins-sm.webp 720w, assets/showcase/window-builtins.webp 1344w" sizes="(max-width: 1023px) 100vw, 52vw" width="1344" height="756" loading="lazy" alt="Custom symmetrical white-oak window built-ins flanking a hearth" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">04 / 08 · Built-Ins</span>
+          <span class="kicker">Built-Ins</span>
           <h2 class="service-feature__title">Built-In Furniture</h2>
           <p class="service-feature__desc">
             We offer a wide variety of built-in furniture — from library shelving, hidden pantries, and roll-out storage to window seating and entertainment centers — designed and built around your room's exact footprint.
@@ -342,10 +397,10 @@
 
       <article class="service-feature" id="laundry" data-reveal>
         <div class="service-feature__media">
-          <img src="assets/showcase/laundry-mudroom.webp" srcset="assets/showcase/laundry-mudroom-sm.webp 540w, assets/showcase/laundry-mudroom.webp 864w" sizes="(max-width: 1023px) 100vw, 52vw" width="864" height="1152" loading="lazy" alt="Custom laundry room cabinetry with sink, floating wood shelves, and upper storage" style="object-position: center 45%;" />
+          <img src="assets/showcase/projects/butcher-block-laundry/laundry-wide-counter.webp" srcset="assets/showcase/projects/butcher-block-laundry/laundry-wide-counter-sm.webp 640w, assets/showcase/projects/butcher-block-laundry/laundry-wide-counter.webp 1600w" sizes="(max-width: 1023px) 100vw, 52vw" width="1600" height="1066" loading="lazy" alt="Custom dark-stained laundry room cabinetry and butcher-block counter wrapping front-load appliances" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">05 / 08 · Utility &amp; Entry</span>
+          <span class="kicker">Utility &amp; Entry</span>
           <h2 class="service-feature__title">Laundry Rooms &amp; Mudrooms</h2>
           <p class="service-feature__desc">
             In small spaces, organization is key. We work with your exact room footprint and appliances to help you achieve style and everyday functionality inside your laundry room or mudroom.
@@ -367,7 +422,7 @@
           <img src="assets/showcase/fireplace-mantel-white.webp" srcset="assets/showcase/fireplace-mantel-white-sm.webp 720w, assets/showcase/fireplace-mantel-white.webp 1248w" sizes="(max-width: 1023px) 100vw, 52vw" width="1248" height="832" loading="lazy" alt="Custom white painted fireplace mantel with stepped crown profile" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">06 / 08 · Hearth</span>
+          <span class="kicker">Hearth</span>
           <h2 class="service-feature__title">Fireplace Mantels</h2>
           <p class="service-feature__desc">
             From farmhouse-rustic to sleek and simple, we will create a mantel that fits your space cleanly — even taking care to cut out the necessary indention for rock and stone fireplaces.
@@ -389,7 +444,7 @@
           <img src="assets/showcase/commercial-reception.webp" srcset="assets/showcase/commercial-reception-sm.webp 720w, assets/showcase/commercial-reception.webp 1152w" sizes="(max-width: 1023px) 100vw, 52vw" width="1152" height="864" loading="lazy" alt="Custom two-tier commercial reception desk built by KH Woodworks" style="object-position: center 54%;" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">07 / 08 · Commercial</span>
+          <span class="kicker">Commercial</span>
           <h2 class="service-feature__title">Commercial Spaces</h2>
           <p class="service-feature__desc">
             Needing trim, cabinetry, shelving, or desks for your business or commercial space? We craft durable, welcoming custom woodwork for companies and offices around the Hays, Kansas area.
@@ -408,17 +463,17 @@
 
       <article class="service-feature service-feature--reverse" id="tables" data-reveal>
         <div class="service-feature__media">
-          <img src="assets/showcase/live-edge-river-table.webp" srcset="assets/showcase/live-edge-river-table-sm.webp 720w, assets/showcase/live-edge-river-table.webp 1152w" sizes="(max-width: 1023px) 100vw, 52vw" width="1152" height="864" loading="lazy" alt="Custom live-edge black walnut and epoxy river table crafted by KH Woodworks" />
+          <img src="assets/showcase/banquette-table.webp" srcset="assets/showcase/banquette-table-sm.webp 720w, assets/showcase/banquette-table.webp 1152w" sizes="(max-width: 1023px) 100vw, 52vw" width="1152" height="864" loading="lazy" alt="Custom hardwood X-base dining table and built-in corner banquette crafted by KH Woodworks" />
         </div>
         <div class="service-feature__body">
-          <span class="kicker">08 / 08 · Furniture</span>
+          <span class="kicker">Furniture</span>
           <h2 class="service-feature__title">Custom Tables</h2>
           <p class="service-feature__desc">
-            Whether you're hoping for a kitchen table large enough for family meals, a built-in banquette, a live-edge hardwood piece, or a conference table for your business, we strive to make your space both functional and beautiful.
+            Whether you're hoping for a kitchen table large enough for family meals, a built-in banquette, or a conference table for your business, we strive to make your space both functional and beautiful.
           </p>
           <ul class="service-feature__tags">
             <li>Family Dining Tables &amp; Banquettes</li>
-            <li>Live-Edge Hardwood Slabs</li>
+            <li>Solid Hardwood Tops &amp; Custom Bases</li>
             <li>Conference &amp; Coffee Tables</li>
           </ul>
           <div class="service-feature__foot">
@@ -516,7 +571,7 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
     <div class="lightbox__top">
-      <span class="lightbox__counter tabular-nums" data-lb-counter>01 / 08</span>
+      <span class="lightbox__counter tabular-nums" data-lb-counter>Photo 1</span>
       <div class="lightbox__top-actions">
         <button class="lightbox__top-nav" type="button" data-lb-prev aria-label="Previous photo">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
@@ -549,47 +604,1006 @@
   </div>
 
   <script id="serviceCatalogData" type="application/json">
-  {
-    "kitchens": [
-      {"src":"assets/showcase/green-island-kitchen.webp","thumb":"assets/showcase/green-island-kitchen-sm.webp","title":"Custom Painted Island Kitchen","desc":"Custom white perimeter cabinetry paired with a deep painted center island crafted for a Hays-area home.","pos":"center 55%"},
-      {"src":"assets/showcase/warm-oak-kitchen.webp","thumb":"assets/showcase/warm-oak-kitchen-sm.webp","title":"Warm White-Oak Kitchen","desc":"Natural white-oak cabinetry, matching range hood, and custom island crafted for an open Kansas kitchen.","pos":"center center"},
-      {"src":"assets/showcase/hickory-black-island.webp","thumb":"assets/showcase/hickory-black-island-sm.webp","title":"Knotty Hickory & Black Island","desc":"Warm knotty hickory perimeter cabinetry paired with a matte black island and tailored crown detail.","pos":"center 42%"},
-      {"src":"assets/showcase/walnut-bar-pantry.webp","thumb":"assets/showcase/walnut-bar-pantry-sm.webp","title":"Stained Bar & Pantry Wall","desc":"Dark-stained glass-front bar cabinetry, beverage cooler alcove, and tall pantry doors built to fit the room.","pos":"center 48%"},
-      {"src":"assets/showcase/farmhouse-kitchen.webp","thumb":"assets/showcase/farmhouse-kitchen-sm.webp","title":"Warm Farmhouse Kitchen","desc":"Custom stained hardwood kitchen cabinets paired with floating open wood shelving.","pos":"center center"},
-      {"src":"assets/showcase/wood-kitchen.webp","thumb":"assets/showcase/wood-kitchen-sm.webp","title":"Natural Hardwood Kitchen","desc":"Warm stained natural wood kitchen cabinetry tailored to the room's ceiling height and layout.","pos":"center center"},
-      {"src":"assets/showcase/espresso-kitchen.webp","thumb":"assets/showcase/espresso-kitchen-sm.webp","title":"Espresso Custom Kitchen","desc":"Rich espresso-stained cabinetry with clean modern lines and coordinated hardware.","pos":"center center"},
-      {"src":"assets/showcase/oak-range-hood.webp","thumb":"assets/showcase/oak-range-hood-sm.webp","title":"Custom Wood Range Hood","desc":"Grain-matched white-oak range hood integrated cleanly between upper kitchen cabinets.","pos":"center center"}
-    ],
-    "millwork": [
-      {"src":"assets/showcase/millwork-trim.webp","thumb":"assets/showcase/millwork-trim-sm.webp","title":"Mitered Architectural Baseboard & Trim","desc":"Custom stained hardwood trim and baseboard profiles mitered cleanly to match the room's architecture.","pos":"center center"}
-    ],
-    "vanities": [
-      {"src":"assets/showcase/honey-oak-vanity.webp","thumb":"assets/showcase/honey-oak-vanity-sm.webp","title":"Honey Oak Bathroom Vanity","desc":"Natural stained hardwood bathroom vanity featuring full-height drawers and a slatted open lower shelf.","pos":"center center"},
-      {"src":"assets/showcase/dark-bath-vanity.webp","thumb":"assets/showcase/dark-bath-vanity-sm.webp","title":"Dark-Stained Double Vanity","desc":"Custom double-basin bathroom vanity with centered linen drawers and tailored stain finish.","pos":"center 62%"}
-    ],
-    "built-ins": [
-      {"src":"assets/showcase/window-builtins.webp","thumb":"assets/showcase/window-builtins-sm.webp","title":"Symmetrical Hearth & Window Built-Ins","desc":"Custom white-oak living room built-ins flanking the fireplace hearth and windows.","pos":"center center"},
-      {"src":"assets/showcase/hidden-pantry.webp","thumb":"assets/showcase/hidden-pantry-sm.webp","title":"Concealed Walk-In Pantry Entry","desc":"Full-height cabinet door concealing a walk-in kitchen pantry with custom interior shelving.","pos":"center center"},
-      {"src":"assets/showcase/pantry-pullout.webp","thumb":"assets/showcase/pantry-pullout-sm.webp","title":"Pantry Roll-Out Wood Trays","desc":"Tall stained pantry cabinet fitted with four full-extension wooden roll-out storage trays.","pos":"center center"},
-      {"src":"assets/showcase/drawer-storage.webp","thumb":"assets/showcase/drawer-storage-sm.webp","title":"Two-Tier Divided Base Pull-Out","desc":"Custom two-tier wooden pull-out drawer with upper sliding tray and lower partitioned storage.","pos":"center center"},
-      {"src":"assets/showcase/spice-pullout.webp","thumb":"assets/showcase/spice-pullout-sm.webp","title":"Pull-Out Spice Organizer","desc":"Narrow custom pull-out wooden spice rack built cleanly beside the kitchen range.","pos":"center center"},
-      {"src":"assets/showcase/sink-pullout.webp","thumb":"assets/showcase/sink-pullout-sm.webp","title":"Integrated Pull-Out Waste Cabinet","desc":"Custom under-counter pull-out waste cabinet matched seamlessly to surrounding door fronts.","pos":"center center"}
-    ],
-    "laundry": [
-      {"src":"assets/showcase/laundry-mudroom.webp","thumb":"assets/showcase/laundry-mudroom-sm.webp","title":"Custom Laundry & Utility Cabinetry","desc":"Stained base and upper utility cabinetry, floating oak shelves, sink base, and integrated washer/dryer counter.","pos":"center 45%"}
-    ],
-    "mantels": [
-      {"src":"assets/showcase/fireplace-mantel-white.webp","thumb":"assets/showcase/fireplace-mantel-white-sm.webp","title":"Stepped-Crown Painted Mantel","desc":"White painted fireplace surround featuring stepped crown molding and balanced recessed panel proportions.","pos":"center center"},
-      {"src":"assets/showcase/oak-mantel-closeup.webp","thumb":"assets/showcase/oak-mantel-closeup-sm.webp","title":"Natural Oak Fireplace Surround","desc":"Clean modern oak fireplace mantel crafted cleanly around a tiled hearth.","pos":"center center"}
-    ],
-    "commercial": [
-      {"src":"assets/showcase/commercial-reception.webp","thumb":"assets/showcase/commercial-reception-sm.webp","title":"Two-Tier Commercial Reception Desk","desc":"Custom L-shaped commercial reception counter with matte black risers, drawer bank, and matching rolling file pedestal.","pos":"center center"}
-    ],
-    "tables": [
-      {"src":"assets/showcase/live-edge-river-table.webp","thumb":"assets/showcase/live-edge-river-table-sm.webp","title":"Live-Edge Walnut River Table","desc":"Bookmatched black walnut live-edge slabs poured with dark translucent epoxy on a custom steel base.","pos":"center center"},
-      {"src":"assets/showcase/banquette-table.webp","thumb":"assets/showcase/banquette-table-sm.webp","title":"Custom X-Base Table & Built-In Banquette","desc":"Solid warm-honey hardwood dining table with intersecting X-base paired with a custom L-shaped corner banquette.","pos":"center center"},
-      {"src":"assets/showcase/craftsman-slab.webp","thumb":"assets/showcase/craftsman-slab-sm.webp","title":"Hand-Shaped Live-Edge Hardwood Slab","desc":"Hand-shaping a natural live-edge walnut tabletop slab inside our Catharine, KS workshop.","pos":"center 22%"}
-    ]
+      {
+    "kitchens": {
+      "labelPlural": "Kitchen Projects",
+      "projects": [
+        {
+          "id": "warm-white-oak-kitchen",
+          "title": "Warm White-Oak Kitchen",
+          "subtitle": "Natural white-oak cabinetry, grain-matched corner hood, island, and custom pull-out storage",
+          "cover": "assets/showcase/warm-oak-kitchen.webp",
+          "coverSm": "assets/showcase/warm-oak-kitchen-sm.webp",
+          "pos": "center 52%",
+          "photos": [
+            {
+              "src": "assets/showcase/warm-oak-kitchen.webp",
+              "thumb": "assets/showcase/warm-oak-kitchen-sm.webp",
+              "title": "Sunlit natural white-oak kitchen cabinetry with apron-front sink and brass faucet",
+              "desc": "Sunlit natural white-oak kitchen cabinetry with apron-front sink and brass faucet",
+              "pos": "center 52%"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/full-room-island.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/full-room-island-sm.webp",
+              "title": "Full kitchen layout showing perimeter white-oak cabinetry, island seating, and corner hood",
+              "desc": "Full kitchen layout showing perimeter white-oak cabinetry, island seating, and corner hood",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/reverse-island-view.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/reverse-island-view-sm.webp",
+              "title": "Across-island view toward twin black-framed windows and range wall",
+              "desc": "Across-island view toward twin black-framed windows and range wall",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/sink-pantry-wall.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/sink-pantry-wall-sm.webp",
+              "title": "Vertical view along the farmhouse sink run, microwave alcove, and tall pantry",
+              "desc": "Vertical view along the farmhouse sink run, microwave alcove, and tall pantry",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/range-corner-wall.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/range-corner-wall-sm.webp",
+              "title": "Custom white-oak corner range hood and perimeter cabinetry beside the range",
+              "desc": "Custom white-oak corner range hood and perimeter cabinetry beside the range",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/oak-range-hood.webp",
+              "thumb": "assets/showcase/oak-range-hood-sm.webp",
+              "title": "Grain-matched white-oak corner range hood with stainless insert",
+              "desc": "Grain-matched white-oak corner range hood with stainless insert",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/hood-crown-detail.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/hood-crown-detail-sm.webp",
+              "title": "Close-up of white-oak range hood grain alignment and crown molding",
+              "desc": "Close-up of white-oak range hood grain alignment and crown molding",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/pullout-pantry-open.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/pullout-pantry-open-sm.webp",
+              "title": "Tall white-oak pantry opened to reveal custom full-extension wooden roll-out trays",
+              "desc": "Tall white-oak pantry opened to reveal custom full-extension wooden roll-out trays",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/toe-kick-drawer.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/toe-kick-drawer-sm.webp",
+              "title": "Hidden toe-kick pull-out drawer built cleanly beneath the base cabinetry",
+              "desc": "Hidden toe-kick pull-out drawer built cleanly beneath the base cabinetry",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/island-pot-rack.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/island-pot-rack-sm.webp",
+              "title": "Island base cabinet fitted with a pull-out hanging pot and pan organizer",
+              "desc": "Island base cabinet fitted with a pull-out hanging pot and pan organizer",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/tray-divider-pullout.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/tray-divider-pullout-sm.webp",
+              "title": "Two-tier baking sheet and cutting board divider pull-out with nesting upper tray",
+              "desc": "Two-tier baking sheet and cutting board divider pull-out with nesting upper tray",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/drawer-storage.webp",
+              "thumb": "assets/showcase/drawer-storage-sm.webp",
+              "title": "Two-tier divided base pull-out cabinet built for bottles and tall storage",
+              "desc": "Two-tier divided base pull-out cabinet built for bottles and tall storage",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/spice-pullout.webp",
+              "thumb": "assets/showcase/spice-pullout-sm.webp",
+              "title": "Narrow pull-out wooden spice organizer built beside the kitchen range",
+              "desc": "Narrow pull-out wooden spice organizer built beside the kitchen range",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/range-spice-pullout.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/range-spice-pullout-sm.webp",
+              "title": "Pull-out spice rack extended right beside the range for daily cooking access",
+              "desc": "Pull-out spice rack extended right beside the range for daily cooking access",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/full-wall-spice-view.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/full-wall-spice-view-sm.webp",
+              "title": "Full perimeter wall view showing upper cabinets, corner hood, and open spice pull-out",
+              "desc": "Full perimeter wall view showing upper cabinets, corner hood, and open spice pull-out",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/sink-window-angle.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/sink-window-angle-sm.webp",
+              "title": "White-oak upper cabinets, window valance cabinet, and apron sink bay",
+              "desc": "White-oak upper cabinets, window valance cabinet, and apron sink bay",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/lower-drawer-bank.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/lower-drawer-bank-sm.webp",
+              "title": "Base cabinet run with custom shaker doors and recessed drawer stack",
+              "desc": "Base cabinet run with custom shaker doors and recessed drawer stack",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/door-knob-detail.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/door-knob-detail-sm.webp",
+              "title": "Close-up of white-oak shaker door stiles and brass-accented round knobs",
+              "desc": "Close-up of white-oak shaker door stiles and brass-accented round knobs",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/drawer-pull-detail.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/drawer-pull-detail-sm.webp",
+              "title": "Precision drawer front joinery with matte-black bar pull and matching door knobs",
+              "desc": "Precision drawer front joinery with matte-black bar pull and matching door knobs",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-white-oak-kitchen/pantry-grain-detail.webp",
+              "thumb": "assets/showcase/projects/warm-white-oak-kitchen/pantry-grain-detail-sm.webp",
+              "title": "Matched vertical white-oak grain across tall double pantry doors",
+              "desc": "Matched vertical white-oak grain across tall double pantry doors",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "warm-farmhouse-kitchen",
+          "title": "Warm Farmhouse Kitchen",
+          "subtitle": "Stained hardwood cabinetry, white shiplap and brick backsplashes, floating shelves, and roll-out pantry",
+          "cover": "assets/showcase/farmhouse-kitchen.webp",
+          "coverSm": "assets/showcase/farmhouse-kitchen-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/farmhouse-kitchen.webp",
+              "thumb": "assets/showcase/farmhouse-kitchen-sm.webp",
+              "title": "Warm stained farmhouse kitchen cabinetry with floating wood shelves and apron-front sink",
+              "desc": "Warm stained farmhouse kitchen cabinetry with floating wood shelves and apron-front sink",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/wide-corner-overview.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/wide-corner-overview-sm.webp",
+              "title": "Full corner view uniting the whitewashed brick window wall, shiplap sink run, and fridge surround",
+              "desc": "Full corner view uniting the whitewashed brick window wall, shiplap sink run, and fridge surround",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/wood-kitchen.webp",
+              "thumb": "assets/showcase/wood-kitchen-sm.webp",
+              "title": "U-shaped stained wood kitchen cabinetry fitted cleanly beneath the window",
+              "desc": "U-shaped stained wood kitchen cabinetry fitted cleanly beneath the window",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/range-pot-filler.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/range-pot-filler-sm.webp",
+              "title": "Stained upper and base cabinets framing the stainless range, hood, and wall pot filler",
+              "desc": "Stained upper and base cabinets framing the stainless range, hood, and wall pot filler",
+              "pos": "50% 42%"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/pantry-range-angle.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/pantry-range-angle-sm.webp",
+              "title": "Tall stained pantry cabinet alongside the range wall and whitewashed brick backsplash",
+              "desc": "Tall stained pantry cabinet alongside the range wall and whitewashed brick backsplash",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/range-rollout-drawers.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/range-rollout-drawers-sm.webp",
+              "title": "Custom base cabinet beside the range with smooth wooden roll-out storage trays",
+              "desc": "Custom base cabinet beside the range with smooth wooden roll-out storage trays",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/corner-floating-shelves.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/corner-floating-shelves-sm.webp",
+              "title": "Diagonal corner upper cabinet paired with three custom thick stained floating wood shelves",
+              "desc": "Diagonal corner upper cabinet paired with three custom thick stained floating wood shelves",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/corner-bifold-cabinet.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/corner-bifold-cabinet-sm.webp",
+              "title": "Bi-fold corner base cabinet opening to reveal full-access lazy-susan storage",
+              "desc": "Bi-fold corner base cabinet opening to reveal full-access lazy-susan storage",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/pantry-pullout.webp",
+              "thumb": "assets/showcase/pantry-pullout-sm.webp",
+              "title": "Tall stained pantry cabinet fitted with four full-extension wooden roll-out trays",
+              "desc": "Tall stained pantry cabinet fitted with four full-extension wooden roll-out trays",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/sink-pullout.webp",
+              "thumb": "assets/showcase/sink-pullout-sm.webp",
+              "title": "Integrated pull-out waste cabinet built seamlessly beside the apron-front sink",
+              "desc": "Integrated pull-out waste cabinet built seamlessly beside the apron-front sink",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/narrow-spice-pullout.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/narrow-spice-pullout-sm.webp",
+              "title": "Slim four-tier stained pull-out spice organizer on full-extension slides",
+              "desc": "Slim four-tier stained pull-out spice organizer on full-extension slides",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/tall-pantry-elevation.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/tall-pantry-elevation-sm.webp",
+              "title": "Full-height stained pantry cabinet matching adjacent crown and door profiles",
+              "desc": "Full-height stained pantry cabinet matching adjacent crown and door profiles",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/hood-pantry-side.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/hood-pantry-side-sm.webp",
+              "title": "Clean flush joinery between tall pantry enclosure, upper cabinets, and range hood",
+              "desc": "Clean flush joinery between tall pantry enclosure, upper cabinets, and range hood",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/drawer-pull-detail.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/drawer-pull-detail-sm.webp",
+              "title": "Close-up of warm stained shaker drawer front and matte-black arch hardware",
+              "desc": "Close-up of warm stained shaker drawer front and matte-black arch hardware",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/corner-door-grain.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/corner-door-grain-sm.webp",
+              "title": "Diagonal corner base cabinet highlighting natural stained hardwood grain",
+              "desc": "Diagonal corner base cabinet highlighting natural stained hardwood grain",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/warm-farmhouse-kitchen/upper-door-detail.webp",
+              "thumb": "assets/showcase/projects/warm-farmhouse-kitchen/upper-door-detail-sm.webp",
+              "title": "Tightly fitted upper shaker door frame and matte-black round knob",
+              "desc": "Tightly fitted upper shaker door frame and matte-black round knob",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "espresso-custom-kitchen",
+          "title": "Espresso Custom Kitchen",
+          "subtitle": "Rich espresso-stained cabinetry, concealed walk-in pantry, seating island, and built-in pet station",
+          "cover": "assets/showcase/espresso-kitchen.webp",
+          "coverSm": "assets/showcase/espresso-kitchen-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/espresso-kitchen.webp",
+              "thumb": "assets/showcase/espresso-kitchen-sm.webp",
+              "title": "Espresso-stained custom perimeter cabinetry and seating island with veined granite counter",
+              "desc": "Espresso-stained custom perimeter cabinetry and seating island with veined granite counter",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/full-wide-chandelier.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/full-wide-chandelier-sm.webp",
+              "title": "Full wide kitchen view with four-seat island, fridge enclosure, and concealed pantry wall",
+              "desc": "Full wide kitchen view with four-seat island, fridge enclosure, and concealed pantry wall",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/hidden-pantry.webp",
+              "thumb": "assets/showcase/hidden-pantry-sm.webp",
+              "title": "Full-height cabinet door concealing a walk-in kitchen pantry with custom corner shelving",
+              "desc": "Full-height cabinet door concealing a walk-in kitchen pantry with custom corner shelving",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/perimeter-open-pantry.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/perimeter-open-pantry-sm.webp",
+              "title": "Wide angle showing open walk-in pantry entry alongside the range wall and island",
+              "desc": "Wide angle showing open walk-in pantry entry alongside the range wall and island",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/range-wall-elevation.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/range-wall-elevation-sm.webp",
+              "title": "Espresso upper and lower cabinets surrounding the stainless range and mosaic backsplash",
+              "desc": "Espresso upper and lower cabinets surrounding the stainless range and mosaic backsplash",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/granite-hood-angle.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/granite-hood-angle-sm.webp",
+              "title": "View across the granite island toward angled corner upper cabinets and range hood",
+              "desc": "View across the granite island toward angled corner upper cabinets and range hood",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/island-pet-station-wide.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/island-pet-station-wide-sm.webp",
+              "title": "Custom recessed pet feeding station with dedicated water filler built into the island end",
+              "desc": "Custom recessed pet feeding station with dedicated water filler built into the island end",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/pet-water-niche-detail.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/pet-water-niche-detail-sm.webp",
+              "title": "Close-up of custom granite pet bowl shelf and wall-mounted filler inside the espresso island",
+              "desc": "Close-up of custom granite pet bowl shelf and wall-mounted filler inside the espresso island",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/upper-spice-pullout.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/upper-spice-pullout-sm.webp",
+              "title": "Concealed narrow upper pull-out spice organizer tucked beside the range hood",
+              "desc": "Concealed narrow upper pull-out spice organizer tucked beside the range hood",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/hood-cabinet-grain.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/hood-cabinet-grain-sm.webp",
+              "title": "Close-up of stainless range hood flanked by rich espresso shaker doors and brushed pulls",
+              "desc": "Close-up of stainless range hood flanked by rich espresso shaker doors and brushed pulls",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/espresso-custom-kitchen/range-base-detail.webp",
+              "thumb": "assets/showcase/projects/espresso-custom-kitchen/range-base-detail-sm.webp",
+              "title": "Base cabinets flanking the stainless gas range with clean brushed-nickel pulls",
+              "desc": "Base cabinets flanking the stainless gas range with clean brushed-nickel pulls",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "walnut-bar-pantry",
+          "title": "Dark Walnut Bar & Pantry Kitchen",
+          "subtitle": "Custom dark-stained beverage bar, concealed antler-handle walk-in pantry, and curved wood hood",
+          "cover": "assets/showcase/walnut-bar-pantry.webp",
+          "coverSm": "assets/showcase/walnut-bar-pantry-sm.webp",
+          "pos": "center 48%",
+          "photos": [
+            {
+              "src": "assets/showcase/walnut-bar-pantry.webp",
+              "thumb": "assets/showcase/walnut-bar-pantry-sm.webp",
+              "title": "Dark-stained glass-front beverage bar, cooler alcove, and tall antler-handle pantry wall",
+              "desc": "Dark-stained glass-front beverage bar, cooler alcove, and tall antler-handle pantry wall",
+              "pos": "center 48%"
+            },
+            {
+              "src": "assets/showcase/projects/walnut-bar-pantry/open-walkin-pantry.webp",
+              "thumb": "assets/showcase/projects/walnut-bar-pantry/open-walkin-pantry-sm.webp",
+              "title": "Double antler-handle doors swung open to reveal a seamless walk-in hidden pantry",
+              "desc": "Double antler-handle doors swung open to reveal a seamless walk-in hidden pantry",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/walnut-bar-pantry/glass-upper-drawers.webp",
+              "thumb": "assets/showcase/projects/walnut-bar-pantry/glass-upper-drawers-sm.webp",
+              "title": "Counter-to-ceiling glass-front upper cabinet over a deep dark-stained drawer bank",
+              "desc": "Counter-to-ceiling glass-front upper cabinet over a deep dark-stained drawer bank",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/walnut-bar-pantry/curved-wood-hood.webp",
+              "thumb": "assets/showcase/projects/walnut-bar-pantry/curved-wood-hood-sm.webp",
+              "title": "Custom curved dark-stained wood range hood paired with stacked glass-front cabinetry",
+              "desc": "Custom curved dark-stained wood range hood paired with stacked glass-front cabinetry",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/walnut-bar-pantry/matching-walnut-island.webp",
+              "thumb": "assets/showcase/projects/walnut-bar-pantry/matching-walnut-island-sm.webp",
+              "title": "Matching dark-stained custom kitchen island with white stone top overlooking the great room",
+              "desc": "Matching dark-stained custom kitchen island with white stone top overlooking the great room",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "hickory-black-island",
+          "title": "Knotty Hickory & Black Island Kitchen",
+          "subtitle": "Natural knotty hickory perimeter cabinetry paired with a contrasting matte-black center island",
+          "cover": "assets/showcase/hickory-black-island.webp",
+          "coverSm": "assets/showcase/hickory-black-island-sm.webp",
+          "pos": "center 42%",
+          "photos": [
+            {
+              "src": "assets/showcase/hickory-black-island.webp",
+              "thumb": "assets/showcase/hickory-black-island-sm.webp",
+              "title": "Natural knotty hickory custom perimeter cabinetry contrasted with a matte-black island",
+              "desc": "Natural knotty hickory custom perimeter cabinetry contrasted with a matte-black island",
+              "pos": "center 42%"
+            },
+            {
+              "src": "assets/showcase/projects/hickory-black-island/opposite-island-view.webp",
+              "thumb": "assets/showcase/projects/hickory-black-island/opposite-island-view-sm.webp",
+              "title": "Reverse angle showcasing the matte-black island drawer bank and hickory perimeter cabinets",
+              "desc": "Reverse angle showcasing the matte-black island drawer bank and hickory perimeter cabinets",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/hickory-black-island/wall-oven-range-run.webp",
+              "thumb": "assets/showcase/projects/hickory-black-island/wall-oven-range-run-sm.webp",
+              "title": "Full-height knotty hickory oven tower, range drawers, and matching wood door casing",
+              "desc": "Full-height knotty hickory oven tower, range drawers, and matching wood door casing",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/hickory-black-island/window-sink-corner.webp",
+              "thumb": "assets/showcase/projects/hickory-black-island/window-sink-corner-sm.webp",
+              "title": "Knotty hickory corner uppers, under-cabinet lighting, and trimmed window sink bay",
+              "desc": "Knotty hickory corner uppers, under-cabinet lighting, and trimmed window sink bay",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/hickory-black-island/perimeter-l-view.webp",
+              "thumb": "assets/showcase/projects/hickory-black-island/perimeter-l-view-sm.webp",
+              "title": "L-shaped hickory cabinetry layout with custom crown molding and island walkway",
+              "desc": "L-shaped hickory cabinetry layout with custom crown molding and island walkway",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "painted-island-kitchen",
+          "title": "Painted Island Kitchen",
+          "subtitle": "Crisp white perimeter shaker cabinetry paired with a deep-teal painted center island",
+          "cover": "assets/showcase/green-island-kitchen.webp",
+          "coverSm": "assets/showcase/green-island-kitchen-sm.webp",
+          "pos": "center 55%",
+          "photos": [
+            {
+              "src": "assets/showcase/green-island-kitchen.webp",
+              "thumb": "assets/showcase/green-island-kitchen-sm.webp",
+              "title": "Custom white perimeter cabinetry paired with a deep-teal painted center island",
+              "desc": "Custom white perimeter cabinetry paired with a deep-teal painted center island",
+              "pos": "center 55%"
+            },
+            {
+              "src": "assets/showcase/projects/painted-island-kitchen/wide-island-sink-wall.webp",
+              "thumb": "assets/showcase/projects/painted-island-kitchen/wide-island-sink-wall-sm.webp",
+              "title": "Wide kitchen perspective showing the painted teal island, white perimeter cabinets, and farmhouse sink",
+              "desc": "Wide kitchen perspective showing the painted teal island, white perimeter cabinets, and farmhouse sink",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/painted-island-kitchen/straight-perimeter-view.webp",
+              "thumb": "assets/showcase/projects/painted-island-kitchen/straight-perimeter-view-sm.webp",
+              "title": "Straight-on view of the white shaker upper and base run beside the painted center island",
+              "desc": "Straight-on view of the white shaker upper and base run beside the painted center island",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "millwork": {
+      "labelPlural": "Millwork Projects",
+      "projects": [
+        {
+          "id": "custom-doors-baseboard-millwork",
+          "title": "Custom Doors & Architectural Baseboard",
+          "subtitle": "Precision-mitered stained hardwood baseboard profiles paired with custom arched wood doors and casings",
+          "cover": "assets/showcase/millwork-trim.webp",
+          "coverSm": "assets/showcase/millwork-trim-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/millwork-trim.webp",
+              "thumb": "assets/showcase/millwork-trim-sm.webp",
+              "title": "Custom stained hardwood baseboard mitered cleanly around an interior corner",
+              "desc": "Custom stained hardwood baseboard mitered cleanly around an interior corner",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/custom-doors-baseboard-millwork/arched-interior-door.webp",
+              "thumb": "assets/showcase/projects/custom-doors-baseboard-millwork/arched-interior-door-sm.webp",
+              "title": "Custom stained arched solid-wood interior door with fluted architectural casing",
+              "desc": "Custom stained arched solid-wood interior door with fluted architectural casing",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/custom-doors-baseboard-millwork/hallway-baseboard-run.webp",
+              "thumb": "assets/showcase/projects/custom-doors-baseboard-millwork/hallway-baseboard-run-sm.webp",
+              "title": "Continuous stained hardwood hallway baseboard matching the wood flooring",
+              "desc": "Continuous stained hardwood hallway baseboard matching the wood flooring",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/custom-doors-baseboard-millwork/twin-arched-doors.webp",
+              "thumb": "assets/showcase/projects/custom-doors-baseboard-millwork/twin-arched-doors-sm.webp",
+              "title": "Coordinated arched stained interior and entry doors with custom mitered trim",
+              "desc": "Coordinated arched stained interior and entry doors with custom mitered trim",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "vanities": {
+      "labelPlural": "Vanity Projects",
+      "projects": [
+        {
+          "id": "honey-oak-vanity",
+          "title": "Honey Oak Bathroom Vanity",
+          "subtitle": "Natural stained hardwood vanity with twin drawer banks, brass pulls, and slatted lower shelf",
+          "cover": "assets/showcase/honey-oak-vanity.webp",
+          "coverSm": "assets/showcase/honey-oak-vanity-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/honey-oak-vanity.webp",
+              "thumb": "assets/showcase/honey-oak-vanity-sm.webp",
+              "title": "Natural hardwood bathroom vanity with full-height drawers and open lower slatted shelf",
+              "desc": "Natural hardwood bathroom vanity with full-height drawers and open lower slatted shelf",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/honey-oak-vanity/vessel-sink-angle.webp",
+              "thumb": "assets/showcase/projects/honey-oak-vanity/vessel-sink-angle-sm.webp",
+              "title": "Three-quarter view of honey oak vanity, butcher-block top, brass faucet, and vessel sink",
+              "desc": "Three-quarter view of honey oak vanity, butcher-block top, brass faucet, and vessel sink",
+              "pos": "50% 45%"
+            }
+          ]
+        },
+        {
+          "id": "dark-double-vanity",
+          "title": "Dark-Stained Double Vanity",
+          "subtitle": "Custom espresso-stained double-basin vanity with centered drawer stack and matching door trim",
+          "cover": "assets/showcase/dark-bath-vanity.webp",
+          "coverSm": "assets/showcase/dark-bath-vanity-sm.webp",
+          "pos": "center 62%",
+          "photos": [
+            {
+              "src": "assets/showcase/dark-bath-vanity.webp",
+              "thumb": "assets/showcase/dark-bath-vanity-sm.webp",
+              "title": "Dark-stained double bathroom vanity with brushed-nickel pulls and veined stone top",
+              "desc": "Dark-stained double bathroom vanity with brushed-nickel pulls and veined stone top",
+              "pos": "center 62%"
+            },
+            {
+              "src": "assets/showcase/projects/dark-double-vanity/double-faucet-elevation.webp",
+              "thumb": "assets/showcase/projects/dark-double-vanity/double-faucet-elevation-sm.webp",
+              "title": "Side-angle view across twin basins, brushed-nickel fixtures, and custom drawer banks",
+              "desc": "Side-angle view across twin basins, brushed-nickel fixtures, and custom drawer banks",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/dark-double-vanity/full-bathroom-view.webp",
+              "thumb": "assets/showcase/projects/dark-double-vanity/full-bathroom-view-sm.webp",
+              "title": "Full side view of dark-stained custom vanity, backlit mirror, and matching wood trim",
+              "desc": "Full side view of dark-stained custom vanity, backlit mirror, and matching wood trim",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/dark-double-vanity/drawer-pull-detail.webp",
+              "thumb": "assets/showcase/projects/dark-double-vanity/drawer-pull-detail-sm.webp",
+              "title": "Close-up of dark-stained shaker drawer fronts and brushed-nickel hardware",
+              "desc": "Close-up of dark-stained shaker drawer fronts and brushed-nickel hardware",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/dark-double-vanity/stone-counter-detail.webp",
+              "thumb": "assets/showcase/projects/dark-double-vanity/stone-counter-detail-sm.webp",
+              "title": "Veined dark stone vanity top meeting tightly fitted espresso-stained cabinetry",
+              "desc": "Veined dark stone vanity top meeting tightly fitted espresso-stained cabinetry",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "built-ins": {
+      "labelPlural": "Built-In Projects",
+      "projects": [
+        {
+          "id": "sunlit-bookcase-bench",
+          "title": "Sunlit Built-In Bookcase & Reading Bench",
+          "subtitle": "Floor-to-ceiling painted white bookcase with corner reading bench, wood top, and deep base drawers",
+          "cover": "assets/showcase/projects/sunlit-bookcase-bench/full-bookcase-bench.webp",
+          "coverSm": "assets/showcase/projects/sunlit-bookcase-bench/full-bookcase-bench-sm.webp",
+          "pos": "58% 46%",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/sunlit-bookcase-bench/full-bookcase-bench.webp",
+              "thumb": "assets/showcase/projects/sunlit-bookcase-bench/full-bookcase-bench-sm.webp",
+              "title": "Full wall of custom white built-in shelving, corner window bench, and natural wood top",
+              "desc": "Full wall of custom white built-in shelving, corner window bench, and natural wood top",
+              "pos": "58% 46%"
+            },
+            {
+              "src": "assets/showcase/projects/sunlit-bookcase-bench/angled-shelving-view.webp",
+              "thumb": "assets/showcase/projects/sunlit-bookcase-bench/angled-shelving-view-sm.webp",
+              "title": "Angled view of custom bookcase cubbies, crown molding, and recessed drawer bases",
+              "desc": "Angled view of custom bookcase cubbies, crown molding, and recessed drawer bases",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/sunlit-bookcase-bench/wood-bench-top-detail.webp",
+              "thumb": "assets/showcase/projects/sunlit-bookcase-bench/wood-bench-top-detail-sm.webp",
+              "title": "Close-up of natural solid-wood bench top fitted cleanly around bookcase dividers",
+              "desc": "Close-up of natural solid-wood bench top fitted cleanly around bookcase dividers",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/sunlit-bookcase-bench/open-base-drawer.webp",
+              "thumb": "assets/showcase/projects/sunlit-bookcase-bench/open-base-drawer-sm.webp",
+              "title": "Full-extension wooden storage drawer opened beneath the built-in shelving wall",
+              "desc": "Full-extension wooden storage drawer opened beneath the built-in shelving wall",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/sunlit-bookcase-bench/louvered-base-cabinets.webp",
+              "thumb": "assets/showcase/projects/sunlit-bookcase-bench/louvered-base-cabinets-sm.webp",
+              "title": "Custom lower cabinets with integrated HVAC louver grille and brushed pulls",
+              "desc": "Custom lower cabinets with integrated HVAC louver grille and brushed pulls",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "oak-fireplace-builtins",
+          "title": "Symmetrical Hearth & Window Built-Ins",
+          "subtitle": "Natural white-oak lower cabinets flanking twin black-framed windows and custom fireplace surround",
+          "cover": "assets/showcase/window-builtins.webp",
+          "coverSm": "assets/showcase/window-builtins-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/window-builtins.webp",
+              "thumb": "assets/showcase/window-builtins-sm.webp",
+              "title": "Symmetrical natural white-oak window built-ins flanking the living room fireplace",
+              "desc": "Symmetrical natural white-oak window built-ins flanking the living room fireplace",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/oak-mantel-closeup.webp",
+              "thumb": "assets/showcase/oak-mantel-closeup-sm.webp",
+              "title": "Matching natural oak fireplace surround alongside the custom right-hand window built-ins",
+              "desc": "Matching natural oak fireplace surround alongside the custom right-hand window built-ins",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "stained-library-bookcase",
+          "title": "Stained Hardwood Library Bookcase",
+          "subtitle": "Floor-to-ceiling stained oak bookcase with fluted pilasters and raised-panel lower cabinet doors",
+          "cover": "assets/showcase/projects/stained-library-bookcase/full-library-wall.webp",
+          "coverSm": "assets/showcase/projects/stained-library-bookcase/full-library-wall-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/stained-library-bookcase/full-library-wall.webp",
+              "thumb": "assets/showcase/projects/stained-library-bookcase/full-library-wall-sm.webp",
+              "title": "Full-height stained oak library wall with open adjustable shelves and enclosed base cabinets",
+              "desc": "Full-height stained oak library wall with open adjustable shelves and enclosed base cabinets",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/stained-library-bookcase/shelving-pilaster-detail.webp",
+              "thumb": "assets/showcase/projects/stained-library-bookcase/shelving-pilaster-detail-sm.webp",
+              "title": "Close-up of fluted oak pilasters, crown detail, and hand-finished shelf joinery",
+              "desc": "Close-up of fluted oak pilasters, crown detail, and hand-finished shelf joinery",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/stained-library-bookcase/counter-door-detail.webp",
+              "thumb": "assets/showcase/projects/stained-library-bookcase/counter-door-detail-sm.webp",
+              "title": "Raised-panel lower cabinet doors and stained solid-oak counter ledge",
+              "desc": "Raised-panel lower cabinet doors and stained solid-oak counter ledge",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "master-closet-wardrobe",
+          "title": "Built-In Master Closet Wardrobe",
+          "subtitle": "Full-wall custom stained wardrobe towers, natural-wood drawer banks, and open center shelving",
+          "cover": "assets/showcase/projects/master-closet-wardrobe/full-closet-elevation.webp",
+          "coverSm": "assets/showcase/projects/master-closet-wardrobe/full-closet-elevation-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/master-closet-wardrobe/full-closet-elevation.webp",
+              "thumb": "assets/showcase/projects/master-closet-wardrobe/full-closet-elevation-sm.webp",
+              "title": "Floor-to-ceiling stained built-in closet wall with twelve drawers and upper transom doors",
+              "desc": "Floor-to-ceiling stained built-in closet wall with twelve drawers and upper transom doors",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/master-closet-wardrobe/open-hanging-bay.webp",
+              "thumb": "assets/showcase/projects/master-closet-wardrobe/open-hanging-bay-sm.webp",
+              "title": "Interior view of custom plywood wardrobe bay with chrome hanging rod and upper shelf",
+              "desc": "Interior view of custom plywood wardrobe bay with chrome hanging rod and upper shelf",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/master-closet-wardrobe/angled-wardrobe-view.webp",
+              "thumb": "assets/showcase/projects/master-closet-wardrobe/angled-wardrobe-view-sm.webp",
+              "title": "Angled perspective showing custom crown molding, recessed doors, and drawer banks",
+              "desc": "Angled perspective showing custom crown molding, recessed doors, and drawer banks",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "laundry": {
+      "labelPlural": "Laundry Projects",
+      "projects": [
+        {
+          "id": "butcher-block-laundry",
+          "title": "Butcher-Block Custom Laundry Room",
+          "subtitle": "Dark-stained utility cabinetry, solid butcher-block folding counter, and tall basket storage tower",
+          "cover": "assets/showcase/projects/butcher-block-laundry/laundry-wide-counter.webp",
+          "coverSm": "assets/showcase/projects/butcher-block-laundry/laundry-wide-counter-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/butcher-block-laundry/laundry-wide-counter.webp",
+              "thumb": "assets/showcase/projects/butcher-block-laundry/laundry-wide-counter-sm.webp",
+              "title": "Custom dark-stained laundry cabinetry and butcher-block counter wrapping front-load appliances",
+              "desc": "Custom dark-stained laundry cabinetry and butcher-block counter wrapping front-load appliances",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/butcher-block-laundry/full-laundry-vertical.webp",
+              "thumb": "assets/showcase/projects/butcher-block-laundry/full-laundry-vertical-sm.webp",
+              "title": "Full vertical view showing tall basket storage tower, hanging shelf, and base cabinets",
+              "desc": "Full vertical view showing tall basket storage tower, hanging shelf, and base cabinets",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/butcher-block-laundry/shaker-cabinet-detail.webp",
+              "thumb": "assets/showcase/projects/butcher-block-laundry/shaker-cabinet-detail-sm.webp",
+              "title": "Close-up of dark-stained shaker doors, brushed pulls, and solid wood folding counter",
+              "desc": "Close-up of dark-stained shaker doors, brushed pulls, and solid wood folding counter",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/butcher-block-laundry/butcher-block-edge.webp",
+              "thumb": "assets/showcase/projects/butcher-block-laundry/butcher-block-edge-sm.webp",
+              "title": "Solid butcher-block counter and matching backsplash crafted for daily laundry use",
+              "desc": "Solid butcher-block counter and matching backsplash crafted for daily laundry use",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "mantels": {
+      "labelPlural": "Mantel Projects",
+      "projects": [
+        {
+          "id": "natural-oak-fireplace-surround",
+          "title": "Natural Oak Fireplace Surround",
+          "subtitle": "Clean-lined natural white-oak fireplace surround tailored cleanly to the room",
+          "cover": "assets/showcase/oak-mantel-closeup.webp",
+          "coverSm": "assets/showcase/oak-mantel-closeup-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/oak-mantel-closeup.webp",
+              "thumb": "assets/showcase/oak-mantel-closeup-sm.webp",
+              "title": "Clean modern natural white-oak fireplace mantel surround",
+              "desc": "Clean modern natural white-oak fireplace mantel surround",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "stepped-crown-white-mantel",
+          "title": "Stepped-Crown Painted Fireplace Mantel",
+          "subtitle": "Custom white painted mantel surround with stepped crown profile and recessed hearth framing",
+          "cover": "assets/showcase/fireplace-mantel-white.webp",
+          "coverSm": "assets/showcase/fireplace-mantel-white-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/fireplace-mantel-white.webp",
+              "thumb": "assets/showcase/fireplace-mantel-white-sm.webp",
+              "title": "Custom white painted fireplace mantel with stepped crown molding",
+              "desc": "Custom white painted fireplace mantel with stepped crown molding",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "commercial": {
+      "labelPlural": "Commercial Projects",
+      "projects": [
+        {
+          "id": "commercial-reception-desk",
+          "title": "Commercial Reception Desk",
+          "subtitle": "Two-tier L-shaped reception counter with matching rolling file pedestal for a Hays-area business",
+          "cover": "assets/showcase/commercial-reception.webp",
+          "coverSm": "assets/showcase/commercial-reception-sm.webp",
+          "pos": "center 54%",
+          "photos": [
+            {
+              "src": "assets/showcase/commercial-reception.webp",
+              "thumb": "assets/showcase/commercial-reception-sm.webp",
+              "title": "Custom L-shaped two-tier commercial reception desk and rolling file pedestal",
+              "desc": "Custom L-shaped two-tier commercial reception desk and rolling file pedestal",
+              "pos": "center 54%"
+            }
+          ]
+        },
+        {
+          "id": "commercial-office-breakroom",
+          "title": "Light-Wood Commercial Breakroom",
+          "subtitle": "Durable light-stained commercial office breakroom cabinetry, tall pantry, and heavy-duty drawers",
+          "cover": "assets/showcase/projects/commercial-office-breakroom/breakroom-full-wall.webp",
+          "coverSm": "assets/showcase/projects/commercial-office-breakroom/breakroom-full-wall-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/commercial-office-breakroom/breakroom-full-wall.webp",
+              "thumb": "assets/showcase/projects/commercial-office-breakroom/breakroom-full-wall-sm.webp",
+              "title": "Full commercial breakroom cabinetry run with dark veined counter and black hardware",
+              "desc": "Full commercial breakroom cabinetry run with dark veined counter and black hardware",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/commercial-office-breakroom/breakroom-tall-pantry.webp",
+              "thumb": "assets/showcase/projects/commercial-office-breakroom/breakroom-tall-pantry-sm.webp",
+              "title": "Angled breakroom layout featuring a full-height double-door supply pantry",
+              "desc": "Angled breakroom layout featuring a full-height double-door supply pantry",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/commercial-office-breakroom/heavy-duty-drawers.webp",
+              "thumb": "assets/showcase/projects/commercial-office-breakroom/heavy-duty-drawers-sm.webp",
+              "title": "Full-extension commercial wood drawers built for daily office durability",
+              "desc": "Full-extension commercial wood drawers built for daily office durability",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/commercial-office-breakroom/dual-waste-pullout.webp",
+              "thumb": "assets/showcase/projects/commercial-office-breakroom/dual-waste-pullout-sm.webp",
+              "title": "Integrated dual-bin pull-out waste cabinet built into the breakroom counter",
+              "desc": "Integrated dual-bin pull-out waste cabinet built into the breakroom counter",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    },
+    "tables": {
+      "labelPlural": "Custom Table Projects",
+      "projects": [
+        {
+          "id": "x-base-banquette-table",
+          "title": "X-Base Dining Table & Corner Banquette",
+          "subtitle": "Solid hardwood X-base dining table paired with a custom L-shaped storage banquette bench",
+          "cover": "assets/showcase/banquette-table.webp",
+          "coverSm": "assets/showcase/banquette-table-sm.webp",
+          "pos": "50% 52%",
+          "photos": [
+            {
+              "src": "assets/showcase/banquette-table.webp",
+              "thumb": "assets/showcase/banquette-table-sm.webp",
+              "title": "Custom solid hardwood X-base dining table paired with a built-in corner banquette",
+              "desc": "Custom solid hardwood X-base dining table paired with a built-in corner banquette",
+              "pos": "50% 52%"
+            },
+            {
+              "src": "assets/showcase/projects/x-base-banquette-table/flip-up-bench-storage.webp",
+              "thumb": "assets/showcase/projects/x-base-banquette-table/flip-up-bench-storage-sm.webp",
+              "title": "Hinged solid-wood banquette seat lifted to reveal deep hidden bench storage",
+              "desc": "Hinged solid-wood banquette seat lifted to reveal deep hidden bench storage",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/x-base-banquette-table/table-window-real.webp",
+              "thumb": "assets/showcase/projects/x-base-banquette-table/table-window-real-sm.webp",
+              "title": "Installed X-base solid hardwood dining table and built-in dark banquette by the windows",
+              "desc": "Installed X-base solid hardwood dining table and built-in dark banquette by the windows",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/x-base-banquette-table/corner-banquette-detail.webp",
+              "thumb": "assets/showcase/projects/x-base-banquette-table/corner-banquette-detail-sm.webp",
+              "title": "Recessed-panel dark banquette bench topped with warm solid-wood seating",
+              "desc": "Recessed-panel dark banquette bench topped with warm solid-wood seating",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/x-base-banquette-table/banquette-side-angle.webp",
+              "thumb": "assets/showcase/projects/x-base-banquette-table/banquette-side-angle-sm.webp",
+              "title": "Side perspective showing bench seating depth and solid hardwood X-base joinery",
+              "desc": "Side perspective showing bench seating depth and solid hardwood X-base joinery",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "custom-hhh-timber-table",
+          "title": "Custom Inlaid Hardwood Dining Table & Benches",
+          "subtitle": "Long solid-hardwood gathering table and matching benches with custom inlaid brand emblem",
+          "cover": "assets/showcase/projects/custom-hhh-timber-table/full-lodge-table.webp",
+          "coverSm": "assets/showcase/projects/custom-hhh-timber-table/full-lodge-table-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/custom-hhh-timber-table/full-lodge-table.webp",
+              "thumb": "assets/showcase/projects/custom-hhh-timber-table/full-lodge-table-sm.webp",
+              "title": "Full-length custom solid-hardwood dining table and matching benches crafted for a Kansas lodge",
+              "desc": "Full-length custom solid-hardwood dining table and matching benches crafted for a Kansas lodge",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/custom-hhh-timber-table/table-bench-angle.webp",
+              "thumb": "assets/showcase/projects/custom-hhh-timber-table/table-bench-angle-sm.webp",
+              "title": "Three-quarter view highlighting straight-edge hardwood planks and matching bench",
+              "desc": "Three-quarter view highlighting straight-edge hardwood planks and matching bench",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/custom-hhh-timber-table/custom-inlay-detail.webp",
+              "thumb": "assets/showcase/projects/custom-hhh-timber-table/custom-inlay-detail-sm.webp",
+              "title": "Close-up of flush black custom brand inlay set cleanly into natural hardwood planks",
+              "desc": "Close-up of flush black custom brand inlay set cleanly into natural hardwood planks",
+              "pos": "center center"
+            }
+          ]
+        },
+        {
+          "id": "square-timber-dining-table",
+          "title": "Square Timber Dining Table",
+          "subtitle": "Heavy-timber square hardwood table featuring mortised post legs, corbels, and lower display shelf",
+          "cover": "assets/showcase/projects/square-timber-dining-table/full-dining-setting.webp",
+          "coverSm": "assets/showcase/projects/square-timber-dining-table/full-dining-setting-sm.webp",
+          "pos": "center center",
+          "photos": [
+            {
+              "src": "assets/showcase/projects/square-timber-dining-table/full-dining-setting.webp",
+              "thumb": "assets/showcase/projects/square-timber-dining-table/full-dining-setting-sm.webp",
+              "title": "Custom square solid-hardwood dining table set with four chairs in a timber dining room",
+              "desc": "Custom square solid-hardwood dining table set with four chairs in a timber dining room",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/square-timber-dining-table/overhead-grain-top.webp",
+              "thumb": "assets/showcase/projects/square-timber-dining-table/overhead-grain-top-sm.webp",
+              "title": "Overhead view showcasing rich stained plank grain and mitered apron proportions",
+              "desc": "Overhead view showcasing rich stained plank grain and mitered apron proportions",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/square-timber-dining-table/pedestal-lower-shelf.webp",
+              "thumb": "assets/showcase/projects/square-timber-dining-table/pedestal-lower-shelf-sm.webp",
+              "title": "Chunky solid-timber post legs joined by a framed lower storage shelf",
+              "desc": "Chunky solid-timber post legs joined by a framed lower storage shelf",
+              "pos": "center center"
+            },
+            {
+              "src": "assets/showcase/projects/square-timber-dining-table/under-table-corbels.webp",
+              "thumb": "assets/showcase/projects/square-timber-dining-table/under-table-corbels-sm.webp",
+              "title": "Underside view highlighting hand-fitted structural wood corbels and solid leg joinery",
+              "desc": "Underside view highlighting hand-fitted structural wood corbels and solid leg joinery",
+              "pos": "center center"
+            }
+          ]
+        }
+      ]
+    }
   }
   </script>
 
